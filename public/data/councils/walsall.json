@@ -138,7 +138,7 @@
       ],
       "serviceLabel": "Roads, pavements and parking",
       "route": {
-        "type": "council_service_page",
+        "type": "portal",
         "url": "https://go.walsall.gov.uk/myaccount-online-services/roads-pavements-signs-and-lights"
       },
       "guidance": "Use the roads and highways service page and choose Report a pothole. Check the exact form and any sign-in requirement before submission.",
@@ -168,7 +168,7 @@
       ],
       "serviceLabel": "Roads, pavements and parking",
       "route": {
-        "type": "council_service_page",
+        "type": "portal",
         "url": "https://go.walsall.gov.uk/myaccount-online-services/roads-pavements-signs-and-lights"
       },
       "guidance": "Choose the relevant road or pavement fault option on the council service page.",
@@ -224,7 +224,7 @@
       ],
       "serviceLabel": "Bins and waste",
       "route": {
-        "type": "council_service_page",
+        "type": "portal",
         "url": "https://go.walsall.gov.uk/myaccount-online-services/bins-and-waste"
       },
       "guidance": "Choose Report a missed bin collection. Walsall indicates that some reporting services require MyAccount sign-in.",
