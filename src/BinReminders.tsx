@@ -60,6 +60,7 @@ function BinReminders({ config }: { config?: BinCollectionConfig }) {
     if (!loaded) return
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(schedules))
+      window.dispatchEvent(new Event('mycouncil-storage-change'))
     } catch {
       // Schedules remain available in this session if storage is unavailable.
     }
