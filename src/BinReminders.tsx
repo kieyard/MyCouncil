@@ -1,4 +1,5 @@
-import { FormEvent, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import type { FormEvent } from 'react'
 
 type BinSchedule = {
   id: string
@@ -17,6 +18,17 @@ function formatDate(date: string) {
 
 function escapeIcs(value: string) {
   return value.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;')
+}
+
+function nextOccurrence(date: string, interval: 1 | 2) {
+  const today = new Date()
+  const todayUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+  const startUtc = Date.parse(`${date}T00:00:00Z`)
+  const stepDays = interval * 7
+  const daysSinceStart = Math.max(0, Math.floor((todayUtc - startUtc) / 86400000))
+  const steps = Math.ceil(daysSinceStart / stepDays)
+  const next = new Date(startUtc + steps * stepDays * 86400000)
+  return next.toISOString().slice(0, 10)
 }
 
 function localDateToIcs(date: string) {
@@ -57,7 +69,7 @@ function BinReminders() {
   function addSchedule(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!nextDate) return
-    const id = typeof crypto !== 'undefined' && 'randomUUID' in crypto
+    const id = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
       ? crypto.randomUUID()
       : `bin-${Date.now()}`
     setSchedules((current) => [...current, { id, binType, nextDate, interval: Number(interval) as 1 | 2 }])
@@ -75,7 +87,7 @@ function BinReminders() {
         'BEGIN:VEVENT',
         `UID:${schedule.id}@mycouncil`,
         `DTSTAMP:${stamp}`,
-        `DTSTART;VALUE=DATE:${localDateToIcs(schedule.nextDate)}`,
+        `DTSTART;VALUE=DATE:${localDateToIcs(nextOccurrence(schedule.nextDate, schedule.interval))}`,
         `SUMMARY:${summary}`,
         `DESCRIPTION:${description}`,
         `RRULE:FREQ=WEEKLY;INTERVAL=${intervalRule}`,
