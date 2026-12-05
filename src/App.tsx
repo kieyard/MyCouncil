@@ -40,7 +40,7 @@ function App() {
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/councils/walsall.json`)
+    fetch(`${import.meta.env.BASE_URL}data/councils/walsall.json?v=20261205-2`)
       .then((response) => {
         if (!response.ok) throw new Error('Could not load the Walsall service directory.')
         return response.json() as Promise<CouncilPack>
@@ -91,6 +91,8 @@ function App() {
         draft.extra ? `\nAdditional details:\n${draft.extra}` : '',
       ].filter(Boolean).join('\n')
     : ''
+
+  const canPrepareReport = Boolean(selected && (selected.route.emailTo || selected.route.type === "direct_form"))
 
   const officialRouteUrl = selected
     ? selected.route.emailTo
@@ -192,15 +194,17 @@ function App() {
             <h2 id="report-title">{selected.title}</h2>
             <p className="guidance">{selected.guidance}</p>
             <div className="official-route"><div><span className="route-label">OFFICIAL COUNCIL ROUTE</span><strong>{selected.route.emailTo ? "Email the council team" : selected.route.type === "official_guidance" ? "Official guidance and contact" : "Official service information"}</strong>{selected.route.emailTo && <span className="route-email">{selected.route.emailTo}</span>}</div><a href={officialRouteUrl} target={selected.route.emailTo ? undefined : "_blank"} rel="noreferrer">{selected.route.actionLabel ?? "Open official service"} ↗</a>{selected.route.emailTo && <a className="route-secondary" href={selected.route.url} target="_blank" rel="noreferrer">View council guidance ↗</a>}{selected.route.additionalRoutes?.map((route) => <a className="route-secondary" key={route.url} href={route.url} target={route.url.startsWith("tel:") ? undefined : "_blank"} rel="noreferrer">{route.label} ↗</a>)}</div>
-            <div className="form-heading"><h3>Prepare your report</h3><span>Saved on this device</span></div>
-            <label className="field-label">Where is the issue? <span>Required</span><input value={draft.location} onChange={(e) => updateDraft('location', e.target.value)} placeholder="Street, nearby landmark or postcode" /></label>
-            <label className="field-label">When did you notice it?<input value={draft.when} onChange={(e) => updateDraft('when', e.target.value)} placeholder="e.g. This morning, or 12 June" /></label>
-            <label className="field-label">Describe what happened <span>Required</span><textarea value={draft.description} onChange={(e) => updateDraft('description', e.target.value)} rows={4} placeholder="Explain what you saw, where it is, and why it needs attention…" /></label>
-            <label className="field-label">Anything else the council should know?<textarea value={draft.extra} onChange={(e) => updateDraft('extra', e.target.value)} rows={3} placeholder="Optional details, hazards, access issues…" /></label>
-            <div className="report-preview"><div className="preview-head"><strong>Your report summary</strong><span>Preview</span></div><pre>{reportText}</pre><button className="copy-button" onClick={copyReport}>{copied ? 'Copied to clipboard ✓' : 'Copy report text'}</button></div>
-            <p className="privacy-note">Your draft is stored only in this browser on this device. MyCouncil does not submit reports or send your information to the council. Review the details and use the official council service to complete your report.</p>
-            <a className="primary-button" href={officialRouteUrl} target={selected.route.emailTo ? undefined : "_blank"} rel="noreferrer">{selected.route.actionLabel ?? "Continue to official council service"} <span>↗</span></a>
-            <button className="delete-draft" onClick={() => { setDraft(emptyDraft); try { localStorage.removeItem(`mycouncil-draft-${selected.id}`) } catch { /* no-op */ } }}>Clear this saved draft</button>
+            {canPrepareReport ? <>
+              <div className="form-heading"><h3>Prepare your report</h3><span>Saved on this device</span></div>
+              <label className="field-label">Where is the issue? <span>Required</span><input value={draft.location} onChange={(e) => updateDraft('location', e.target.value)} placeholder="Street, nearby landmark or postcode" /></label>
+              <label className="field-label">When did you notice it?<input value={draft.when} onChange={(e) => updateDraft('when', e.target.value)} placeholder="e.g. This morning, or 12 June" /></label>
+              <label className="field-label">Describe what happened <span>Required</span><textarea value={draft.description} onChange={(e) => updateDraft('description', e.target.value)} rows={4} placeholder="Explain what you saw, where it is, and why it needs attention…" /></label>
+              <label className="field-label">Anything else the council should know?<textarea value={draft.extra} onChange={(e) => updateDraft('extra', e.target.value)} rows={3} placeholder="Optional details, hazards, access issues…" /></label>
+              <div className="report-preview"><div className="preview-head"><strong>Your report summary</strong><span>Preview</span></div><pre>{reportText}</pre><button className="copy-button" onClick={copyReport}>{copied ? 'Copied to clipboard ✓' : 'Copy report text'}</button></div>
+              <p className="privacy-note">Your draft is stored only in this browser on this device. MyCouncil does not submit reports or send your information to the council. Review the details and use the official council service to complete your report.</p>
+              <a className="primary-button" href={officialRouteUrl} target={selected.route.emailTo ? undefined : "_blank"} rel="noreferrer">{selected.route.actionLabel ?? "Continue to official council service"} <span>↗</span></a>
+              <button className="delete-draft" onClick={() => { setDraft(emptyDraft); try { localStorage.removeItem(`mycouncil-draft-${selected.id}`) } catch { /* no-op */ } }}>Clear this saved draft</button>
+            </> : <div className="contact-only-note"><p><strong>No report form is provided here.</strong></p><p>Use the official contact or guidance links above to report this issue directly. MyCouncil has not asked you to enter details that cannot be handed on.</p></div>}
           </section>
         </div>
       )}
