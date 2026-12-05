@@ -42,7 +42,7 @@ function App() {
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/councils/walsall.json?v=20261205-2`)
+    fetch(`${import.meta.env.BASE_URL}data/councils/walsall.json?v=20261205-3`)
       .then((response) => {
         if (!response.ok) throw new Error('Could not load the Walsall service directory.')
         return response.json() as Promise<CouncilPack>
