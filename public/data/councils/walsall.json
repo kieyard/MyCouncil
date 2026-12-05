@@ -318,9 +318,16 @@
       "serviceLabel": "Roadworks information",
       "route": {
         "type": "information",
-        "url": "https://go.walsall.gov.uk/roads-parking-and-travel/roadworks-and-road-maintenance/roadworks"
+        "url": "https://one.network/",
+        "actionLabel": "Open the live roadworks map",
+        "additionalRoutes": [
+          {
+            "label": "Read Walsall Council roadworks guidance",
+            "url": "https://go.walsall.gov.uk/roads-parking-and-travel/roadworks-and-road-maintenance/roadworks"
+          }
+        ]
       },
-      "guidance": "Walsall's roadworks page links to one.network for the current roadworks map. MyCouncil does not currently aggregate live roadworks.",
+      "guidance": "Walsall Council links to one.network for its live map of active roadworks. The map is provided by one.network, not MyCouncil. For planned Walsall highway maintenance programmes, M6/A5 works managed by National Highways, and A34 Sprint updates, use the council guidance link. MyCouncil does not currently aggregate or verify live roadworks data.",
       "requiredInformation": [
         "location"
       ],
