@@ -15,6 +15,7 @@ type Service = {
   confidence: string
 }
 type CouncilPack = {
+  binCollection?: { binTypes?: string[]; lookup?: { type: 'external' | 'manual'; url?: string; label?: string; instructions?: string } }
   council: { id: string; name: string; officialWebsite: string }
   defaultReportHub: string
   services: Service[]
@@ -174,7 +175,7 @@ function App() {
           )}
         </section>
 
-        <BinReminders />
+        <BinReminders config={pack?.binCollection} />
 
         <section className="how-section">
           <p className="eyebrow">A LITTLE LESS HASSLE</p>
