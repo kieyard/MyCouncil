@@ -181,3 +181,14 @@ footer>a:last-child{color:#536e61;text-decoration:none;font-weight:600}
 .address-suggestions button:hover,.address-suggestions button.active{background:#edf2e9}
 .journey-alerts button{border:0;padding:0;background:none;color:#b56847;font-size:11px;font-weight:700;text-align:left;cursor:pointer}
 .journey-alerts a{color:#557567}
+
+/* Local data management */
+.local-data-section{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:34px 0 42px;border-top:1px solid #e6e8df}
+.local-data-section>div{max-width:650px}
+.local-data-section h2{font-size:clamp(25px,3vw,34px);margin:0 0 10px}
+.local-data-section>div>p:not(.eyebrow){margin:0;color:#78857d;font-size:12px;line-height:1.7}
+.local-data-count{display:block;margin-top:10px;color:#557567;font-size:10px;font-weight:700}
+.local-data-feedback{margin-top:9px!important;color:#426b54!important}
+.local-data-section>button{flex:none;border:1px solid #d8c5bb;border-radius:7px;background:#fff;color:#985d49;padding:12px 15px;font-size:11px;font-weight:700;cursor:pointer}
+.local-data-section>button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:560px){.local-data-section{align-items:flex-start;flex-direction:column;gap:16px}}
