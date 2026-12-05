@@ -61,3 +61,6 @@ MyCouncil links to the most specific official destination that can be verified. 
 - [Bins contact details](https://go.walsall.gov.uk/bins)
 - [Contact the street care and cleaning teams](https://go.walsall.gov.uk/roads-parking-and-travel/street-care-and-cleaning/contact-the-street-care-and-cleaning-teams)
 - [Roadworks information](https://go.walsall.gov.uk/roads-parking-and-travel/roadworks-and-road-maintenance/roadworks)
+
+
+Current roadworks: https://one.network/ (linked by Walsall Council for its live active-works map). Council guidance: https://go.walsall.gov.uk/roads-parking-and-travel/roadworks-and-road-maintenance/roadworks. MyCouncil does not ingest or verify live works data; M6/A5 and A34 Sprint information remains on the relevant authority pages.
