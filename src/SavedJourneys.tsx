@@ -99,7 +99,10 @@ function SavedJourneys() {
 
   useEffect(() => {
     if (!loaded) return
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(journeys)) }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(journeys))
+      window.dispatchEvent(new Event('mycouncil-storage-change'))
+    }
     catch { setPrivacyMessage('Browser storage is unavailable. Your journeys may not be saved after you close this page.') }
   }, [journeys, loaded])
 
