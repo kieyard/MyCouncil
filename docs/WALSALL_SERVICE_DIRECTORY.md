@@ -20,7 +20,7 @@ MyCouncil links to the most specific official destination that can be verified. 
 | Road or pavement fault | [Direct MyAccount form](https://myaccount.walsall.gov.uk/road-or-pavement-fault/) | Service-specific form; potholes use their separate form. Dangerous issue: 01922 650000. |
 | Street light or beacon fault | [Direct MyAccount form](https://myaccount.walsall.gov.uk/street-light-belisha-beacon/) | Service-specific form. Dangerous damage/exposed wiring: 01922 650000. |
 | Missed bin collection | [Direct MyAccount sign-in / report](https://myaccount.walsall.gov.uk/SignIn?ReturnUrl=/missed-bin/) | Account required. Report on the next working day after the scheduled collection and before 11:59pm. General Clean and Green contact: 01922 653344 / CleanAndGreen@walsall.gov.uk, but the online report remains the preferred route. |
-| Current roadworks | [Walsall roadworks information](https://go.walsall.gov.uk/roads-parking-and-travel/roadworks-and-road-maintenance/roadworks) | Information page linking to one.network; not a report form. |
+| Current roadworks | [one.network live map](https://one.network/) | Walsall Council links to one.network for its live active-works map. Keep the [Walsall roadworks guidance](https://go.walsall.gov.uk/roads-parking-and-travel/roadworks-and-road-maintenance/roadworks) as the secondary link for planned maintenance programmes, M6/A5 and A34 Sprint updates. MyCouncil does not ingest or verify live works data. |
 
 ## Routing rules
 
