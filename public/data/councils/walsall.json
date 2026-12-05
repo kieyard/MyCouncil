@@ -1,0 +1,271 @@
+{
+  "schemaVersion": "1.0",
+  "council": {
+    "id": "walsall",
+    "name": "Walsall Council",
+    "country": "GB",
+    "nation": "England",
+    "councilType": "metropolitan_borough",
+    "officialWebsite": "https://go.walsall.gov.uk/",
+    "servicePackVersion": "0.1.0",
+    "lastReviewed": "2026-12-05"
+  },
+  "defaultReportHub": "https://go.walsall.gov.uk/report",
+  "services": [
+    {
+      "id": "walsall-stray-dog",
+      "title": "Stray, lost or dangerous dog",
+      "category": "animals",
+      "aliases": [
+        "stray dog",
+        "loose dog",
+        "dangerous dog",
+        "lost dog"
+      ],
+      "serviceLabel": "Neighbourhood nuisance",
+      "route": {
+        "type": "council_report_hub",
+        "url": "https://go.walsall.gov.uk/report"
+      },
+      "guidance": "On the Walsall report page, choose Neighbourhood nuisance, then Stray, lost or dangerous dogs.",
+      "requiredInformation": [
+        "location",
+        "dateTime",
+        "description",
+        "stillPresent"
+      ],
+      "sourceUrls": [
+        "https://go.walsall.gov.uk/report"
+      ],
+      "checkedAt": "2026-12-05",
+      "status": "verified",
+      "confidence": "high"
+    },
+    {
+      "id": "walsall-trees-public-land",
+      "title": "Tree on public land / fallen tree",
+      "category": "trees_and_parks",
+      "aliases": [
+        "fallen tree",
+        "dangerous tree",
+        "tree down",
+        "tree blocking path",
+        "tree on public land"
+      ],
+      "serviceLabel": "Parks, vegetation and public spaces",
+      "route": {
+        "type": "council_report_hub",
+        "url": "https://go.walsall.gov.uk/report"
+      },
+      "guidance": "Choose Parks, vegetation and public spaces, then Trees on public land. If the tree blocks a road or creates immediate danger, explain the hazard and use emergency guidance where appropriate.",
+      "requiredInformation": [
+        "location",
+        "description",
+        "obstruction",
+        "hazard"
+      ],
+      "sourceUrls": [
+        "https://go.walsall.gov.uk/report"
+      ],
+      "checkedAt": "2026-12-05",
+      "status": "verified",
+      "confidence": "medium"
+    },
+    {
+      "id": "walsall-overgrown-vegetation",
+      "title": "Overgrown vegetation",
+      "category": "trees_and_parks",
+      "aliases": [
+        "overgrown hedge",
+        "overgrown bushes",
+        "vegetation blocking path"
+      ],
+      "serviceLabel": "Parks, vegetation and public spaces",
+      "route": {
+        "type": "council_report_hub",
+        "url": "https://go.walsall.gov.uk/report"
+      },
+      "guidance": "Choose Parks, vegetation and public spaces, then Overgrown vegetation.",
+      "requiredInformation": [
+        "location",
+        "description",
+        "obstruction"
+      ],
+      "sourceUrls": [
+        "https://go.walsall.gov.uk/report"
+      ],
+      "checkedAt": "2026-12-05",
+      "status": "verified",
+      "confidence": "high"
+    },
+    {
+      "id": "walsall-fly-tipping",
+      "title": "Fly-tipping",
+      "category": "waste_and_cleanliness",
+      "aliases": [
+        "dumped rubbish",
+        "illegal dumping",
+        "rubbish dumped"
+      ],
+      "serviceLabel": "Rubbish, waste and fly-tipping",
+      "route": {
+        "type": "council_report_hub",
+        "url": "https://go.walsall.gov.uk/report"
+      },
+      "guidance": "Choose Rubbish, waste and fly-tipping, then select public or private land as appropriate.",
+      "requiredInformation": [
+        "location",
+        "description",
+        "landType",
+        "dateTime"
+      ],
+      "sourceUrls": [
+        "https://go.walsall.gov.uk/report",
+        "https://go.walsall.gov.uk/report/problems-land-we-do-not-manage"
+      ],
+      "checkedAt": "2026-12-05",
+      "status": "verified",
+      "confidence": "high"
+    },
+    {
+      "id": "walsall-pothole",
+      "title": "Pothole",
+      "category": "roads_and_pavements",
+      "aliases": [
+        "road hole",
+        "damaged road",
+        "potholes"
+      ],
+      "serviceLabel": "Roads, pavements and parking",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://go.walsall.gov.uk/myaccount-online-services/roads-pavements-signs-and-lights"
+      },
+      "guidance": "Use the roads and highways service page and choose Report a pothole. Check the exact form and any sign-in requirement before submission.",
+      "requiredInformation": [
+        "location",
+        "description",
+        "approximateSize",
+        "hazard"
+      ],
+      "sourceUrls": [
+        "https://go.walsall.gov.uk/myaccount-online-services/roads-pavements-signs-and-lights",
+        "https://go.walsall.gov.uk/report"
+      ],
+      "checkedAt": "2026-12-05",
+      "status": "verified",
+      "confidence": "high"
+    },
+    {
+      "id": "walsall-road-pavement-fault",
+      "title": "Road or pavement fault",
+      "category": "roads_and_pavements",
+      "aliases": [
+        "broken pavement",
+        "damaged footpath",
+        "uneven pavement",
+        "road defect"
+      ],
+      "serviceLabel": "Roads, pavements and parking",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://go.walsall.gov.uk/myaccount-online-services/roads-pavements-signs-and-lights"
+      },
+      "guidance": "Choose the relevant road or pavement fault option on the council service page.",
+      "requiredInformation": [
+        "location",
+        "description",
+        "hazard"
+      ],
+      "sourceUrls": [
+        "https://go.walsall.gov.uk/myaccount-online-services/roads-pavements-signs-and-lights"
+      ],
+      "checkedAt": "2026-12-05",
+      "status": "verified",
+      "confidence": "high"
+    },
+    {
+      "id": "walsall-street-light",
+      "title": "Street light or beacon fault",
+      "category": "roads_and_pavements",
+      "aliases": [
+        "streetlight broken",
+        "lamp post not working",
+        "street light out"
+      ],
+      "serviceLabel": "Roads, pavements and parking",
+      "route": {
+        "type": "council_report_hub",
+        "url": "https://go.walsall.gov.uk/report"
+      },
+      "guidance": "Choose Roads, pavements and parking, then Street light or Belisha beacon. A specialist reporting route may apply; confirm it from the current council page.",
+      "requiredInformation": [
+        "location",
+        "description",
+        "assetReference"
+      ],
+      "sourceUrls": [
+        "https://go.walsall.gov.uk/report",
+        "https://go.walsall.gov.uk/myaccount-online-services/roads-pavements-signs-and-lights"
+      ],
+      "checkedAt": "2026-12-05",
+      "status": "verified",
+      "confidence": "medium"
+    },
+    {
+      "id": "walsall-missed-bin",
+      "title": "Missed bin collection",
+      "category": "bins_and_waste",
+      "aliases": [
+        "bin not collected",
+        "missed rubbish",
+        "missed recycling",
+        "missed collection"
+      ],
+      "serviceLabel": "Bins and waste",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://go.walsall.gov.uk/myaccount-online-services/bins-and-waste"
+      },
+      "guidance": "Choose Report a missed bin collection. Walsall indicates that some reporting services require MyAccount sign-in.",
+      "requiredInformation": [
+        "address",
+        "binType",
+        "collectionDate"
+      ],
+      "sourceUrls": [
+        "https://go.walsall.gov.uk/myaccount-online-services/bins-and-waste",
+        "https://go.walsall.gov.uk/bins/check-your-bin-collection-dates"
+      ],
+      "checkedAt": "2026-12-05",
+      "status": "verified",
+      "confidence": "high"
+    },
+    {
+      "id": "walsall-roadworks",
+      "title": "Current roadworks",
+      "category": "travel_and_roadworks",
+      "aliases": [
+        "road closure",
+        "temporary traffic lights",
+        "road works",
+        "traffic disruption"
+      ],
+      "serviceLabel": "Roadworks information",
+      "route": {
+        "type": "information",
+        "url": "https://go.walsall.gov.uk/roads-parking-and-travel/roadworks-and-road-maintenance/roadworks"
+      },
+      "guidance": "Walsall's roadworks page links to one.network for the current roadworks map. MyCouncil does not currently aggregate live roadworks.",
+      "requiredInformation": [
+        "location"
+      ],
+      "sourceUrls": [
+        "https://go.walsall.gov.uk/roads-parking-and-travel/roadworks-and-road-maintenance/roadworks"
+      ],
+      "checkedAt": "2026-12-05",
+      "status": "verified",
+      "confidence": "high"
+    }
+  ]
+}
