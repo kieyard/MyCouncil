@@ -10,7 +10,7 @@ MyCouncil links to the most specific official destination that can be verified. 
 
 | MyCouncil issue | Direct destination / contact | Route status / important qualification |
 |---|---|---|
-| Stray, lost or dangerous dog | [Walsall dog guidance](https://go.walsall.gov.uk/people-and-communities/policing-and-public-safety/stray-lost-or-dangerous-dogs) | Guidance page. Lost/found dogs: Clean and Green, 01922 653344 / CleanAndGreen@walsall.gov.uk. Dangerous/out-of-control dogs: West Midlands Police on 101; 999 for immediate danger. Do not send dangerous-dog reports to Clean and Green. |
+| Stray, lost or dangerous dog | Lost/found: [email Clean and Green](mailto:CleanAndGreen@walsall.gov.uk) / 01922 653344. Dangerous/out-of-control: [West Midlands Police online report](https://www.westmidlands.police.uk/ro/report/ocr/af/how-to-report-a-crime/) or 101. | Walsall's guidance sends lost/found dogs to Clean and Green and dangerous/out-of-control dogs to police. Police online page is a general report triage form, not a dog-only form. 999 for immediate danger. |
 | Tree on public land / fallen tree | Email [CleanAndGreen@walsall.gov.uk](mailto:CleanAndGreen@walsall.gov.uk); [tree works management guidance](https://go.walsall.gov.uk/parks-and-green-spaces/managing-and-maintaining-our-parks-and-green-spaces/tree-works-management) | No dedicated online tree report form found. Walsall says to contact Clean and Green about damaged, diseased, dangerous or fallen trees on council-managed land. Phone 01922 653344. Severe hazard to traffic/people: 01922 650000. MyCouncil opens an email draft with the resident's prepared summary; it does not send it. |
 | Overgrown vegetation | [Direct Walsall webform](https://webforms.walsall.gov.uk/form/report-overgrown-vegetation) | Dedicated form for vegetation from private land blocking roads, paths, signs or street lighting. Not the route for trees on council land. |
 | Fly-tipping on public land | [Direct MyAccount form](https://myaccount.walsall.gov.uk/fly-tipping/) | Service-specific form. Walsall says it aims to remove public-land fly-tipping within five working days. Do not touch potentially hazardous waste. |
@@ -28,7 +28,7 @@ MyCouncil links to the most specific official destination that can be verified. 
 - Do not route council-owned trees to the private-land overgrown vegetation form.
 - Do not describe guidance/contact pages as online submission forms.
 - For council-managed trees, offer the published Clean and Green email and phone contact. MyCouncil may prepare an email but must never claim to send it.
-- Keep dangerous-dog instructions separate from lost/found dog contact details.
+- Keep dangerous-dog instructions separate from lost/found dog contact details. Lost/found dogs go to Clean and Green; dangerous/out-of-control dogs go to West Midlands Police on 101 or through its online reporting flow. The police online route is a general report triage page, not a dedicated dog-only form.
 - Preserve urgent contact instructions from the council's service page. MyCouncil does not provide emergency response.
 - Walsall states that missed-bin reports require an account and are only accepted in a defined reporting window.
 - MyCouncil prepares a draft only; the resident must review and submit through Walsall's own service or email app.
@@ -37,6 +37,8 @@ MyCouncil links to the most specific official destination that can be verified. 
 
 - [Walsall report index](https://go.walsall.gov.uk/report)
 - [Stray, lost or dangerous dogs](https://go.walsall.gov.uk/people-and-communities/policing-and-public-safety/stray-lost-or-dangerous-dogs)
+- [West Midlands Police dog crime guidance](https://www.westmidlands.police.uk/advice/advice-and-information/ac/what-is-animal-crime/dog-crime/)
+- [West Midlands Police online crime reporting](https://www.westmidlands.police.uk/ro/report/ocr/af/how-to-report-a-crime/)
 - [Contact parks and green spaces](https://go.walsall.gov.uk/parks-and-green-spaces/contact-parks-and-green-spaces)
 - [Tree works management](https://go.walsall.gov.uk/parks-and-green-spaces/managing-and-maintaining-our-parks-and-green-spaces/tree-works-management)
 - [Report overgrown vegetation](https://go.walsall.gov.uk/report/report-overgrown-vegetation)
