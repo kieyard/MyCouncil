@@ -6,7 +6,7 @@ type Service = {
   category: string
   aliases: string[]
   serviceLabel: string
-  route: { type: string; url: string }
+  route: { type: string; url: string; actionLabel?: string }
   guidance: string
   requiredInformation: string[]
   sourceUrls: string[]
@@ -185,7 +185,7 @@ function App() {
             <p className="eyebrow">REPORT PREPARATION · {selected.serviceLabel.toUpperCase()}</p>
             <h2 id="report-title">{selected.title}</h2>
             <p className="guidance">{selected.guidance}</p>
-            <div className="official-route"><div><span className="route-label">OFFICIAL COUNCIL ROUTE</span><strong>Continue to Walsall Council</strong></div><a href={selected.route.url} target="_blank" rel="noreferrer">Open service ↗</a></div>
+            <div className="official-route"><div><span className="route-label">OFFICIAL COUNCIL ROUTE</span><strong>{selected.route.type === "official_guidance" ? "Official guidance and contact" : "Official service information"}</strong></div><a href={selected.route.url} target="_blank" rel="noreferrer">{selected.route.actionLabel ?? "Open official service"} ↗</a></div>
             <div className="form-heading"><h3>Prepare your report</h3><span>Saved on this device</span></div>
             <label className="field-label">Where is the issue? <span>Required</span><input value={draft.location} onChange={(e) => updateDraft('location', e.target.value)} placeholder="Street, nearby landmark or postcode" /></label>
             <label className="field-label">When did you notice it?<input value={draft.when} onChange={(e) => updateDraft('when', e.target.value)} placeholder="e.g. This morning, or 12 June" /></label>
@@ -193,7 +193,7 @@ function App() {
             <label className="field-label">Anything else the council should know?<textarea value={draft.extra} onChange={(e) => updateDraft('extra', e.target.value)} rows={3} placeholder="Optional details, hazards, access issues…" /></label>
             <div className="report-preview"><div className="preview-head"><strong>Your report summary</strong><span>Preview</span></div><pre>{reportText}</pre><button className="copy-button" onClick={copyReport}>{copied ? 'Copied to clipboard ✓' : 'Copy report text'}</button></div>
             <p className="privacy-note">Your draft is stored only in this browser on this device. MyCouncil does not submit reports or send your information to the council. Review the details and use the official council service to complete your report.</p>
-            <a className="primary-button" href={selected.route.url} target="_blank" rel="noreferrer">Continue to official council service <span>↗</span></a>
+            <a className="primary-button" href={selected.route.url} target="_blank" rel="noreferrer">{selected.route.actionLabel ?? "Continue to official council service"} <span>↗</span></a>
             <button className="delete-draft" onClick={() => { setDraft(emptyDraft); try { localStorage.removeItem(`mycouncil-draft-${selected.id}`) } catch { /* no-op */ } }}>Clear this saved draft</button>
           </section>
         </div>
