@@ -4,22 +4,22 @@
 **Last checked:** 2026-12-05.  
 **Authority:** Walsall Council.
 
-MyCouncil should link to the most specific official Walsall page that is supported by the council's own website. A page with instructions is preferable to the general report index when the council provides a service-specific page. A page is not necessarily a submission form: the resident completes any council process on Walsall's site.
+MyCouncil links to the most specific official destination that can be verified. Where a council service publishes a direct webform or MyAccount endpoint, the app should link to that endpoint rather than the general report index. Where no online report form is published, the app should offer the verified team email or phone number and label it as a contact route, not a form.
 
 ## Verified MyCouncil routes
 
-| MyCouncil issue | Official destination | Route status / important qualification |
+| MyCouncil issue | Direct destination / contact | Route status / important qualification |
 |---|---|---|
-| Stray, lost or dangerous dog | [Walsall dog guidance](https://go.walsall.gov.uk/people-and-communities/policing-and-public-safety/stray-lost-or-dangerous-dogs) | Guidance/contact page, not a single online form. Lost/found dogs: Clean and Green team, 01922 653344. Dangerous/out-of-control dogs: West Midlands Police on 101; 999 for immediate danger. |
-| Tree on public land / fallen tree | [Tree works management](https://go.walsall.gov.uk/parks-and-green-spaces/managing-and-maintaining-our-parks-and-green-spaces/tree-works-management) | Guidance/contact page. Walsall lists damaged, diseased, dangerous and fallen trees as matters to contact the council about. No dedicated online tree report form was identified. Severe hazard to traffic/people: 01922 650000. |
-| Overgrown vegetation | [Report overgrown vegetation](https://go.walsall.gov.uk/report/report-overgrown-vegetation) | Dedicated form for vegetation from private land blocking roads, paths, signs or street lighting. Not the route for trees on council land. |
-| Fly-tipping on public land | [Report a fly-tip](https://go.walsall.gov.uk/myaccount-online-services/report-fly-tip) | Service-specific MyAccount page; online report available. Do not touch hazardous waste. |
-| Fly-tipping on private land | [Report a fly-tip on private land](https://go.walsall.gov.uk/report/report-fly-tip-private-land) | Separate private-land guidance/form. Housing association land should be reported to the housing provider first. |
-| Pothole | [Report a pothole](https://go.walsall.gov.uk/myaccount-online-services/report-pothole) | Service-specific MyAccount page. Requires location and approximate width/depth. Dangerous issue: 01922 650000. |
-| Road or pavement fault | [Report a road or pavement fault](https://go.walsall.gov.uk/myaccount-online-services/report-road-or-pavement-fault) | Service-specific MyAccount page; potholes use their separate form. |
-| Street light or beacon fault | [Report a street light or Belisha beacon problem](https://go.walsall.gov.uk/myaccount-online-services/report-problem-street-light-or-belisha-beacon) | Service-specific MyAccount page. Dangerous damage/exposed wiring: 01922 650000. |
-| Missed bin collection | [Report a missed bin collection](https://go.walsall.gov.uk/myaccount-online-services/report-missed-bin-collection) | Service-specific MyAccount page. Account required; report on the next working day after the scheduled collection and before 11:59pm. |
-| Current roadworks | [Roadworks information](https://go.walsall.gov.uk/roads-parking-and-travel/roadworks-and-road-maintenance/roadworks) | Information page linking to one.network; not a report form. |
+| Stray, lost or dangerous dog | [Walsall dog guidance](https://go.walsall.gov.uk/people-and-communities/policing-and-public-safety/stray-lost-or-dangerous-dogs) | Guidance page. Lost/found dogs: Clean and Green, 01922 653344 / CleanAndGreen@walsall.gov.uk. Dangerous/out-of-control dogs: West Midlands Police on 101; 999 for immediate danger. Do not send dangerous-dog reports to Clean and Green. |
+| Tree on public land / fallen tree | Email [CleanAndGreen@walsall.gov.uk](mailto:CleanAndGreen@walsall.gov.uk); [tree works management guidance](https://go.walsall.gov.uk/parks-and-green-spaces/managing-and-maintaining-our-parks-and-green-spaces/tree-works-management) | No dedicated online tree report form found. Walsall says to contact Clean and Green about damaged, diseased, dangerous or fallen trees on council-managed land. Phone 01922 653344. Severe hazard to traffic/people: 01922 650000. MyCouncil opens an email draft with the resident's prepared summary; it does not send it. |
+| Overgrown vegetation | [Direct Walsall webform](https://webforms.walsall.gov.uk/form/report-overgrown-vegetation) | Dedicated form for vegetation from private land blocking roads, paths, signs or street lighting. Not the route for trees on council land. |
+| Fly-tipping on public land | [Direct MyAccount form](https://myaccount.walsall.gov.uk/fly-tipping/) | Service-specific form. Walsall says it aims to remove public-land fly-tipping within five working days. Do not touch potentially hazardous waste. |
+| Fly-tipping on private land | [Direct Walsall webform](https://webforms.walsall.gov.uk/form/report-a-fly-tip-on-private-land) | Separate private-land form. Housing association land should be reported to the housing provider first. For follow-up/evidence, Walsall publishes CommunityProtection@walsall.gov.uk; this is not the primary reporting route. |
+| Pothole | [Direct MyAccount form](https://myaccount.walsall.gov.uk/pothole/) | Service-specific form. Requires location and approximate width/depth. Dangerous issue: 01922 650000. |
+| Road or pavement fault | [Direct MyAccount form](https://myaccount.walsall.gov.uk/road-or-pavement-fault/) | Service-specific form; potholes use their separate form. Dangerous issue: 01922 650000. |
+| Street light or beacon fault | [Direct MyAccount form](https://myaccount.walsall.gov.uk/street-light-belisha-beacon/) | Service-specific form. Dangerous damage/exposed wiring: 01922 650000. |
+| Missed bin collection | [Direct MyAccount sign-in / report](https://myaccount.walsall.gov.uk/SignIn?ReturnUrl=/missed-bin/) | Account required. Report on the next working day after the scheduled collection and before 11:59pm. General Clean and Green contact: 01922 653344 / CleanAndGreen@walsall.gov.uk, but the online report remains the preferred route. |
+| Current roadworks | [Walsall roadworks information](https://go.walsall.gov.uk/roads-parking-and-travel/roadworks-and-road-maintenance/roadworks) | Information page linking to one.network; not a report form. |
 
 ## Routing rules
 
@@ -27,21 +27,33 @@ MyCouncil should link to the most specific official Walsall page that is support
 - Keep public-land and private-land fly-tipping separate.
 - Do not route council-owned trees to the private-land overgrown vegetation form.
 - Do not describe guidance/contact pages as online submission forms.
+- For council-managed trees, offer the published Clean and Green email and phone contact. MyCouncil may prepare an email but must never claim to send it.
+- Keep dangerous-dog instructions separate from lost/found dog contact details.
 - Preserve urgent contact instructions from the council's service page. MyCouncil does not provide emergency response.
 - Walsall states that missed-bin reports require an account and are only accepted in a defined reporting window.
-- MyCouncil prepares a draft only; the resident must review and submit through Walsall's own service.
+- MyCouncil prepares a draft only; the resident must review and submit through Walsall's own service or email app.
 
 ## Sources
 
 - [Walsall report index](https://go.walsall.gov.uk/report)
 - [Stray, lost or dangerous dogs](https://go.walsall.gov.uk/people-and-communities/policing-and-public-safety/stray-lost-or-dangerous-dogs)
+- [Contact parks and green spaces](https://go.walsall.gov.uk/parks-and-green-spaces/contact-parks-and-green-spaces)
 - [Tree works management](https://go.walsall.gov.uk/parks-and-green-spaces/managing-and-maintaining-our-parks-and-green-spaces/tree-works-management)
 - [Report overgrown vegetation](https://go.walsall.gov.uk/report/report-overgrown-vegetation)
+- [Direct overgrown vegetation webform](https://webforms.walsall.gov.uk/form/report-overgrown-vegetation)
 - [Report a fly-tip](https://go.walsall.gov.uk/myaccount-online-services/report-fly-tip)
+- [Direct public-land fly-tip form](https://myaccount.walsall.gov.uk/fly-tipping/)
 - [Report a fly-tip on private land](https://go.walsall.gov.uk/report/report-fly-tip-private-land)
+- [Direct private-land fly-tip webform](https://webforms.walsall.gov.uk/form/report-a-fly-tip-on-private-land)
 - [Problems on land Walsall does not manage](https://go.walsall.gov.uk/report/problems-land-we-do-not-manage)
 - [Report a pothole](https://go.walsall.gov.uk/myaccount-online-services/report-pothole)
+- [Direct pothole form](https://myaccount.walsall.gov.uk/pothole/)
 - [Report a road or pavement fault](https://go.walsall.gov.uk/myaccount-online-services/report-road-or-pavement-fault)
+- [Direct road/pavement form](https://myaccount.walsall.gov.uk/road-or-pavement-fault/)
 - [Report a street light or Belisha beacon problem](https://go.walsall.gov.uk/myaccount-online-services/report-problem-street-light-or-belisha-beacon)
+- [Direct street-light form](https://myaccount.walsall.gov.uk/street-light-belisha-beacon/)
 - [Report a missed bin collection](https://go.walsall.gov.uk/myaccount-online-services/report-missed-bin-collection)
+- [Direct missed-bin sign-in/report](https://myaccount.walsall.gov.uk/SignIn?ReturnUrl=/missed-bin/)
+- [Bins contact details](https://go.walsall.gov.uk/bins)
+- [Contact the street care and cleaning teams](https://go.walsall.gov.uk/roads-parking-and-travel/street-care-and-cleaning/contact-the-street-care-and-cleaning-teams)
 - [Roadworks information](https://go.walsall.gov.uk/roads-parking-and-travel/roadworks-and-road-maintenance/roadworks)
