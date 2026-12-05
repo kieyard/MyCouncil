@@ -1,0 +1,39 @@
+# MyCouncil — Roadmap
+
+## Phase 0 — Foundation
+- [x] Confirm Walsall as pilot.
+- [x] Document product plan, system design and privacy boundaries.
+- [x] Define council/service data model.
+- [x] Create initial Walsall service/source directory.
+- [ ] Scaffold Vite + React + TypeScript.
+- [ ] Add lint, formatting, type-check and test scripts.
+- [ ] Configure GitHub Pages deployment.
+
+## Phase 1 — Walsall reporting MVP
+- [ ] Build responsive application shell.
+- [ ] Implement issue search and category browsing.
+- [ ] Implement postcode/manual council selection and fallback.
+- [ ] Add Walsall service JSON and schema validation.
+- [ ] Build guided flows for initial issue types.
+- [ ] Add typed location and optional geolocation.
+- [ ] Add review, copy and official hand-off screens.
+- [ ] Add local profile and saved drafts in IndexedDB.
+- [ ] Add privacy notice, local-data deletion and emergency signposting.
+- [ ] Add routing/report-generation tests.
+- [ ] Conduct keyboard, screen-reader and mobile testing.
+
+## Phase 2 — Reminders and local information
+- [ ] Investigate bin collection integration; begin with official checker and user-entered schedule.
+- [ ] Add .ics calendar export.
+- [ ] Investigate roadworks feed, licensing and CORS.
+- [ ] Initially link to Walsall's official one.network map.
+- [ ] Add saved areas and watch list only if data is reliable.
+
+## Phase 3 — Neighbouring councils
+- [ ] Choose next authority based on demand and data quality.
+- [ ] Add service pack using the same schema.
+- [ ] Add responsibility rules for county/district/parish and housing providers.
+- [ ] Create repeatable council onboarding and verification checklist.
+
+## Release gates
+Do not label a route verified until its official destination has been opened and checked. Do not promise guaranteed notifications without end-to-end tests on supported platforms. Do not launch publicly until privacy, accessibility, emergency messaging and external links have been reviewed.
