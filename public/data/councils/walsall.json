@@ -362,5 +362,19 @@
       "status": "verified",
       "confidence": "high"
     }
-  ]
+  ],
+  "binCollection": {
+    "binTypes": [
+      "General waste",
+      "Recycling",
+      "Garden waste",
+      "Other"
+    ],
+    "lookup": {
+      "type": "external",
+      "url": "https://cag.walsall.gov.uk/bincollections",
+      "label": "Find your collection dates using Walsall's postcode checker",
+      "instructions": "Walsall provides an official postcode and address checker. Select your property there, then enter the dates shown into MyCouncil. The council's checker remains the source of truth; MyCouncil does not guess collection dates."
+    }
+  }
 }
