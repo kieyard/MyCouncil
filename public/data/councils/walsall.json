@@ -24,11 +24,22 @@
       ],
       "serviceLabel": "Neighbourhood nuisance",
       "route": {
-        "type": "official_guidance",
+        "type": "email",
         "url": "https://go.walsall.gov.uk/people-and-communities/policing-and-public-safety/stray-lost-or-dangerous-dogs",
-        "actionLabel": "View dog guidance and contact options"
+        "emailTo": "CleanAndGreen@walsall.gov.uk",
+        "actionLabel": "Email Clean and Green about a lost or found dog",
+        "additionalRoutes": [
+          {
+            "label": "Report a dog to West Midlands Police online",
+            "url": "https://www.westmidlands.police.uk/ro/report/ocr/af/how-to-report-a-crime/"
+          },
+          {
+            "label": "Call West Midlands Police on 101 about an out-of-control dog",
+            "url": "tel:101"
+          }
+        ]
       },
-      "guidance": "For a lost or found stray dog, Walsall says to contact its Clean and Green team (01922 653344; CleanAndGreen@walsall.gov.uk). If you are concerned about a dangerous or out-of-control dog, contact West Midlands Police on 101. Call 999 if someone is in immediate danger.",
+      "guidance": "Lost or found stray dog: contact Walsall Council's Clean and Green team by email (CleanAndGreen@walsall.gov.uk) or phone (01922 653344). If you find a stray dog, Walsall asks you to look after it safely until the dog warden can collect it; police stations cannot accept lost dogs. Dangerous or out-of-control dog: contact West Midlands Police on 101. Walsall also directs residents to the police online reporting form; use the online link below for non-emergency reporting. Call 999 if someone is in immediate danger. The police website says a dog that is simply loose can be reported online, while a dog that seems out of control should be reported by calling 101.",
       "requiredInformation": [
         "location",
         "dateTime",
@@ -36,7 +47,9 @@
         "stillPresent"
       ],
       "sourceUrls": [
-        "https://go.walsall.gov.uk/people-and-communities/policing-and-public-safety/stray-lost-or-dangerous-dogs"
+        "https://go.walsall.gov.uk/people-and-communities/policing-and-public-safety/stray-lost-or-dangerous-dogs",
+        "https://www.westmidlands.police.uk/advice/advice-and-information/ac/what-is-animal-crime/dog-crime/",
+        "https://www.westmidlands.police.uk/ro/report/ocr/af/how-to-report-a-crime/"
       ],
       "checkedAt": "2026-12-05",
       "status": "verified",
