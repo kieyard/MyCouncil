@@ -6,7 +6,7 @@ type Service = {
   category: string
   aliases: string[]
   serviceLabel: string
-  route: { type: string; url: string; actionLabel?: string; emailTo?: string }
+  route: { type: string; url: string; actionLabel?: string; emailTo?: string; additionalRoutes?: { label: string; url: string }[] }
   guidance: string
   requiredInformation: string[]
   sourceUrls: string[]
@@ -191,7 +191,7 @@ function App() {
             <p className="eyebrow">REPORT PREPARATION · {selected.serviceLabel.toUpperCase()}</p>
             <h2 id="report-title">{selected.title}</h2>
             <p className="guidance">{selected.guidance}</p>
-            <div className="official-route"><div><span className="route-label">OFFICIAL COUNCIL ROUTE</span><strong>{selected.route.emailTo ? "Email the council team" : selected.route.type === "official_guidance" ? "Official guidance and contact" : "Official service information"}</strong>{selected.route.emailTo && <span className="route-email">{selected.route.emailTo}</span>}</div><a href={officialRouteUrl} target={selected.route.emailTo ? undefined : "_blank"} rel="noreferrer">{selected.route.actionLabel ?? "Open official service"} ↗</a>{selected.route.emailTo && <a className="route-secondary" href={selected.route.url} target="_blank" rel="noreferrer">View council guidance ↗</a>}</div>
+            <div className="official-route"><div><span className="route-label">OFFICIAL COUNCIL ROUTE</span><strong>{selected.route.emailTo ? "Email the council team" : selected.route.type === "official_guidance" ? "Official guidance and contact" : "Official service information"}</strong>{selected.route.emailTo && <span className="route-email">{selected.route.emailTo}</span>}</div><a href={officialRouteUrl} target={selected.route.emailTo ? undefined : "_blank"} rel="noreferrer">{selected.route.actionLabel ?? "Open official service"} ↗</a>{selected.route.emailTo && <a className="route-secondary" href={selected.route.url} target="_blank" rel="noreferrer">View council guidance ↗</a>}{selected.route.additionalRoutes?.map((route) => <a className="route-secondary" key={route.url} href={route.url} target={route.url.startsWith("tel:") ? undefined : "_blank"} rel="noreferrer">{route.label} ↗</a>)}</div>
             <div className="form-heading"><h3>Prepare your report</h3><span>Saved on this device</span></div>
             <label className="field-label">Where is the issue? <span>Required</span><input value={draft.location} onChange={(e) => updateDraft('location', e.target.value)} placeholder="Street, nearby landmark or postcode" /></label>
             <label className="field-label">When did you notice it?<input value={draft.when} onChange={(e) => updateDraft('when', e.target.value)} placeholder="e.g. This morning, or 12 June" /></label>
