@@ -57,9 +57,10 @@
       "route": {
         "type": "official_guidance",
         "url": "https://go.walsall.gov.uk/parks-and-green-spaces/managing-and-maintaining-our-parks-and-green-spaces/tree-works-management",
-        "actionLabel": "View tree guidance and contact details"
+        "actionLabel": "Email Clean and Green about this tree",
+        "emailTo": "CleanAndGreen@walsall.gov.uk"
       },
-      "guidance": "For damaged, diseased, dangerous or fallen trees on council-managed land, Walsall directs residents to its tree works management guidance and Clean and Green contact details (01922 653344). There is no dedicated online tree report form on the council page. If a fallen tree is a severe hazard to traffic or people, call 01922 650000.",
+      "guidance": "For damaged, diseased, dangerous or fallen trees on land owned or managed by Walsall Council, email CleanAndGreen@walsall.gov.uk (Clean and Green team) or call 01922 653344. Include the exact location, nearby landmark or house number, what has happened, whether it blocks access/traffic and any safe-to-take photos. There is no dedicated online tree report form. If a fallen tree is a severe hazard to traffic or people, call 01922 650000 instead.",
       "requiredInformation": [
         "location",
         "description",
@@ -86,10 +87,10 @@
       "serviceLabel": "Parks, vegetation and public spaces",
       "route": {
         "type": "official_service_page",
-        "url": "https://go.walsall.gov.uk/report/report-overgrown-vegetation",
-        "actionLabel": "View overgrown vegetation report"
+        "url": "https://webforms.walsall.gov.uk/form/report-overgrown-vegetation",
+        "actionLabel": "Open the overgrown vegetation form"
       },
-      "guidance": "This report is for vegetation growing from private land that blocks a road, path, street sign or street lighting. Walsall asks for the location, what is obstructed and supporting photos. For trees on council-owned land, use the separate tree works management guidance. If a fallen tree is a severe hazard to traffic or people, call 01922 650000.",
+      "guidance": "This report is for vegetation growing from private land that blocks a road, path, street sign or street lighting. Walsall asks for the location, what is obstructed and supporting photos. For trees on council-owned land, use the separate tree works management guidance. If a fallen tree is a severe hazard to traffic or people, call 01922 650000. The Continue button opens the council's direct webform.",
       "requiredInformation": [
         "location",
         "description",
@@ -116,8 +117,8 @@
       "serviceLabel": "Rubbish, waste and fly-tipping",
       "route": {
         "type": "official_service_page",
-        "url": "https://go.walsall.gov.uk/myaccount-online-services/report-fly-tip",
-        "actionLabel": "View public-land fly-tip report"
+        "url": "https://myaccount.walsall.gov.uk/fly-tipping/",
+        "actionLabel": "Open the public-land fly-tip form"
       },
       "guidance": "Use this route only for rubbish dumped on public land. Walsall asks where it is, roughly how large it is and what it contains. Do not touch potentially hazardous waste. For fly-tipping on private land, use the separate private-land service.",
       "requiredInformation": [
@@ -147,8 +148,8 @@
       "serviceLabel": "Roads, pavements and parking",
       "route": {
         "type": "official_service_page",
-        "url": "https://go.walsall.gov.uk/myaccount-online-services/report-pothole",
-        "actionLabel": "View pothole report"
+        "url": "https://myaccount.walsall.gov.uk/pothole/",
+        "actionLabel": "Open the pothole report"
       },
       "guidance": "Use the roads and highways service page and choose Report a pothole. Check the exact form and any sign-in requirement before submission.",
       "requiredInformation": [
@@ -178,8 +179,8 @@
       "serviceLabel": "Roads, pavements and parking",
       "route": {
         "type": "official_service_page",
-        "url": "https://go.walsall.gov.uk/myaccount-online-services/report-road-or-pavement-fault",
-        "actionLabel": "View road or pavement fault report"
+        "url": "https://myaccount.walsall.gov.uk/road-or-pavement-fault/",
+        "actionLabel": "Open the road or pavement fault report"
       },
       "guidance": "Choose the relevant road or pavement fault option on the council service page.",
       "requiredInformation": [
@@ -206,8 +207,8 @@
       "serviceLabel": "Roads, pavements and parking",
       "route": {
         "type": "official_service_page",
-        "url": "https://go.walsall.gov.uk/myaccount-online-services/report-problem-street-light-or-belisha-beacon",
-        "actionLabel": "View street-light report"
+        "url": "https://myaccount.walsall.gov.uk/street-light-belisha-beacon/",
+        "actionLabel": "Open the street-light report"
       },
       "guidance": "Choose Roads, pavements and parking, then Street light or Belisha beacon. A specialist reporting route may apply; confirm it from the current council page.",
       "requiredInformation": [
@@ -236,8 +237,8 @@
       "serviceLabel": "Bins and waste",
       "route": {
         "type": "official_service_page",
-        "url": "https://go.walsall.gov.uk/myaccount-online-services/report-missed-bin-collection",
-        "actionLabel": "View missed-bin report"
+        "url": "https://myaccount.walsall.gov.uk/SignIn?ReturnUrl=/missed-bin/",
+        "actionLabel": "Open missed-bin report sign-in"
       },
       "guidance": "Choose Report a missed bin collection. Walsall indicates that some reporting services require MyAccount sign-in.",
       "requiredInformation": [
@@ -291,8 +292,8 @@
       "serviceLabel": "Rubbish, waste and fly-tipping",
       "route": {
         "type": "official_guidance",
-        "url": "https://go.walsall.gov.uk/report/report-fly-tip-private-land",
-        "actionLabel": "View private-land fly-tip guidance"
+        "url": "https://webforms.walsall.gov.uk/form/report-a-fly-tip-on-private-land",
+        "actionLabel": "Open the private-land fly-tip form"
       },
       "guidance": "Use this route for rubbish dumped on land owned by someone other than Walsall Council. Walsall says housing association land should be reported to the housing provider first. Do not touch potentially hazardous waste.",
       "requiredInformation": [
