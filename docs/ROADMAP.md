@@ -27,7 +27,7 @@
 - [x] Add recurring .ics calendar export with a reminder the day before collection.
 - [ ] Test calendar imports and recurrence behaviour across Apple Calendar, Google Calendar and Outlook.
 - [ ] Investigate roadworks feed, licensing and CORS.
-- [ ] Initially link to Walsall's official one.network map.
+- [x] Link directly to one.network's live map, as recommended by Walsall Council.
 - [ ] Add saved areas and watch list only if data is reliable.
 
 ## Phase 3 — Neighbouring councils
