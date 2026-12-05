@@ -135,3 +135,38 @@ footer>a:last-child{color:#536e61;text-decoration:none;font-weight:600}
 .bin-note{margin:17px 0 0;color:#859188;font-size:10px;line-height:1.7}
 @media(max-width:800px){.bin-layout{grid-template-columns:1fr}.bin-heading{display:block}.bin-heading>p{margin-top:14px}}
 @media(max-width:560px){.bin-reminders{padding:58px 0 65px}.bin-form,.bin-schedule-list{padding:18px}.bin-schedule-card{align-items:flex-start}}
+
+
+/* Saved regular journeys */
+.journeys-section{padding:76px 0 82px;border-top:1px solid #e6e8df}
+.journeys-heading{display:flex;justify-content:space-between;align-items:end;gap:24px}
+.journeys-heading>p{max-width:330px;margin:0 0 4px;color:#78857d;font-size:13px;line-height:1.7}
+.journeys-layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);gap:34px;margin-top:30px}
+.journey-form,.journey-list{background:#fff;border:1px solid #e3e7df;border-radius:10px;padding:23px}
+.journey-form h3,.journey-list h3{font-family:Manrope,sans-serif;font-size:17px;margin:0}
+.journey-field{display:block;margin:14px 0;color:#3e554a;font-size:11px;font-weight:700}
+.journey-field>span{color:#8b978e;font-size:9px;margin-left:5px;text-transform:uppercase}
+.journey-field input,.journey-field select{display:block;width:100%;margin-top:8px;border:1px solid #dfe5dc;border-radius:7px;background:#fff;padding:12px;color:#203a31;font-size:12px;min-width:0}
+.journey-submit{width:100%;margin-top:9px;border:0;border-radius:7px;background:#17483d;color:#fff;padding:12px 15px;font-size:11px;font-weight:700;cursor:pointer}
+.journey-privacy,.journey-footnote{color:#859188;font-size:10px;line-height:1.7;margin:15px 0 0}
+.journey-list{display:flex;flex-direction:column;gap:13px}
+.journey-list-heading,.journey-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.journey-list-heading>span{font-size:10px;color:#7d8d80}
+.journey-empty{padding:22px 14px;text-align:center;color:#7a897e;background:#f5f7f2;border-radius:7px;font-size:12px;line-height:1.6}
+.journey-card{padding:15px;border:1px solid #e7ebe4;border-radius:8px;background:#fcfcf9}
+.journey-card-top strong{font-size:13px}
+.journey-remove,.journey-clear{border:0;background:none;color:#a46750;font-size:10px;text-decoration:underline;cursor:pointer}
+.journey-stops{display:grid;gap:7px;margin:14px 0 9px;padding-left:2px}
+.journey-stops span{display:flex;align-items:center;gap:9px;color:#65766b;font-size:11px;overflow-wrap:anywhere}
+.journey-stops i{width:7px;height:7px;border:2px solid #72927c;border-radius:50%;flex:none}
+.journey-stops span+span i{border-color:#c47a56}
+.journey-mode{display:inline-block;padding:4px 8px;border-radius:99px;background:#edf2e9;color:#6b7e70;font-size:9px;text-transform:capitalize}
+.journey-alerts{display:flex;flex-wrap:wrap;gap:8px 13px;align-items:center;margin-top:14px}
+.journey-alerts a{color:#b56847;font-size:11px;font-weight:700}
+.journey-alerts span{color:#7c8a80;font-size:10px}
+.journey-status{margin:12px 0 0;padding-top:11px;border-top:1px solid #edf0e9;color:#7c887f;font-size:10px;line-height:1.6}
+.journey-status strong{color:#5b6e62}
+.journey-clear{align-self:flex-start;margin-top:2px}
+.journey-feedback{color:#426b54;font-size:11px;margin:12px 0 0}
+@media(max-width:800px){.journeys-layout{grid-template-columns:1fr}.journeys-heading{display:block}.journeys-heading>p{margin-top:14px}}
+@media(max-width:560px){.journeys-section{padding:58px 0 65px}.journey-form,.journey-list{padding:18px}}
