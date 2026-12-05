@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import BinReminders from './BinReminders'
+import SavedJourneys from './SavedJourneys'
 
 type Service = {
   id: string
@@ -176,6 +177,8 @@ function App() {
         </section>
 
         <BinReminders config={pack?.binCollection} />
+
+        <SavedJourneys />
 
         <section className="how-section">
           <p className="eyebrow">A LITTLE LESS HASSLE</p>
