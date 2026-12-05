@@ -20,7 +20,11 @@ function LocalDataControls() {
     setSavedItems(countSavedItems())
     function refresh() { setSavedItems(countSavedItems()) }
     window.addEventListener('storage', refresh)
-    return () => window.removeEventListener('storage', refresh)
+    window.addEventListener('mycouncil-storage-change', refresh)
+    return () => {
+      window.removeEventListener('storage', refresh)
+      window.removeEventListener('mycouncil-storage-change', refresh)
+    }
   }, [])
 
   function clearLocalData() {
@@ -32,6 +36,7 @@ function LocalDataControls() {
         if (key?.startsWith(PREFIX)) keys.push(key)
       }
       keys.forEach((key) => localStorage.removeItem(key))
+      window.dispatchEvent(new Event('mycouncil-storage-change'))
       setSavedItems(0)
       setMessage('All MyCouncil data stored in this browser has been cleared. Refresh the page if another section still shows an old item.')
     } catch {
