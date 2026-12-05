@@ -13,16 +13,17 @@
   "defaultReportHub": "https://go.walsall.gov.uk/report",
   "services": [
     {
-      "id": "walsall-stray-dog",
-      "title": "Stray, lost or dangerous dog",
+      "id": "walsall-lost-found-dog",
+      "title": "Lost or found stray dog",
       "category": "animals",
       "aliases": [
         "stray dog",
         "loose dog",
-        "dangerous dog",
-        "lost dog"
+        "lost dog",
+        "found dog",
+        "found a dog"
       ],
-      "serviceLabel": "Neighbourhood nuisance",
+      "serviceLabel": "Animals",
       "route": {
         "type": "email",
         "url": "https://go.walsall.gov.uk/people-and-communities/policing-and-public-safety/stray-lost-or-dangerous-dogs",
@@ -30,22 +31,59 @@
         "actionLabel": "Email Clean and Green about a lost or found dog",
         "additionalRoutes": [
           {
-            "label": "Report a dog to West Midlands Police online",
-            "url": "https://www.westmidlands.police.uk/ro/report/ocr/af/how-to-report-a-crime/"
+            "label": "Call Clean and Green on 01922 653344",
+            "url": "tel:01922653344"
           },
           {
-            "label": "Call West Midlands Police on 101 about an out-of-control dog",
-            "url": "tel:101"
+            "label": "View Walsall dog guidance",
+            "url": "https://go.walsall.gov.uk/people-and-communities/policing-and-public-safety/stray-lost-or-dangerous-dogs"
           }
         ]
       },
-      "guidance": "Lost or found stray dog: contact Walsall Council's Clean and Green team by email (CleanAndGreen@walsall.gov.uk) or phone (01922 653344). If you find a stray dog, Walsall asks you to look after it safely until the dog warden can collect it; police stations cannot accept lost dogs. Dangerous or out-of-control dog: contact West Midlands Police on 101. Walsall also directs residents to the police online reporting form; use the online link below for non-emergency reporting. Call 999 if someone is in immediate danger. The police website says a dog that is simply loose can be reported online, while a dog that seems out of control should be reported by calling 101.",
+      "guidance": "For a lost or found stray dog, contact Walsall Council's Clean and Green team by email (CleanAndGreen@walsall.gov.uk) or phone (01922 653344). If you find a stray dog, Walsall asks you to look after it safely until the dog warden can collect it; police stations cannot accept lost dogs. Use the email button to prepare a message, review it in your email app and send it yourself.",
       "requiredInformation": [
         "location",
         "dateTime",
-        "description",
-        "stillPresent"
+        "description"
       ],
+      "sourceUrls": [
+        "https://go.walsall.gov.uk/people-and-communities/policing-and-public-safety/stray-lost-or-dangerous-dogs",
+        "https://www.westmidlands.police.uk/advice/advice-and-information/ac/what-is-animal-crime/dog-crime/",
+        "https://www.westmidlands.police.uk/ro/report/ocr/af/how-to-report-a-crime/"
+      ],
+      "checkedAt": "2026-12-05",
+      "status": "verified",
+      "confidence": "high"
+    },
+    {
+      "id": "walsall-dangerous-dog",
+      "title": "Dangerous or out-of-control dog",
+      "category": "animals",
+      "aliases": [
+        "dangerous dog",
+        "out of control dog",
+        "aggressive dog",
+        "dog attack",
+        "dog threatening people"
+      ],
+      "serviceLabel": "Animals",
+      "route": {
+        "type": "official_guidance",
+        "url": "https://go.walsall.gov.uk/people-and-communities/policing-and-public-safety/stray-lost-or-dangerous-dogs",
+        "actionLabel": "View Walsall dangerous-dog guidance",
+        "additionalRoutes": [
+          {
+            "label": "Call West Midlands Police on 101",
+            "url": "tel:101"
+          },
+          {
+            "label": "Use West Midlands Police online reporting",
+            "url": "https://www.westmidlands.police.uk/ro/report/ocr/af/how-to-report-a-crime/"
+          }
+        ]
+      },
+      "guidance": "For a dangerous or out-of-control dog, contact West Midlands Police on 101. Walsall also links to the police online reporting route for non-emergencies; this is a general police report triage form, not a dedicated dog-report form. If someone is in immediate danger, call 999. MyCouncil does not collect a report for this issue: use the police contact routes directly.",
+      "requiredInformation": [],
       "sourceUrls": [
         "https://go.walsall.gov.uk/people-and-communities/policing-and-public-safety/stray-lost-or-dangerous-dogs",
         "https://www.westmidlands.police.uk/advice/advice-and-information/ac/what-is-animal-crime/dog-crime/",
@@ -99,7 +137,7 @@
       ],
       "serviceLabel": "Parks, vegetation and public spaces",
       "route": {
-        "type": "official_service_page",
+        "type": "direct_form",
         "url": "https://webforms.walsall.gov.uk/form/report-overgrown-vegetation",
         "actionLabel": "Open the overgrown vegetation form"
       },
@@ -129,7 +167,7 @@
       ],
       "serviceLabel": "Rubbish, waste and fly-tipping",
       "route": {
-        "type": "official_service_page",
+        "type": "direct_form",
         "url": "https://myaccount.walsall.gov.uk/fly-tipping/",
         "actionLabel": "Open the public-land fly-tip form"
       },
@@ -160,7 +198,7 @@
       ],
       "serviceLabel": "Roads, pavements and parking",
       "route": {
-        "type": "official_service_page",
+        "type": "direct_form",
         "url": "https://myaccount.walsall.gov.uk/pothole/",
         "actionLabel": "Open the pothole report"
       },
@@ -191,7 +229,7 @@
       ],
       "serviceLabel": "Roads, pavements and parking",
       "route": {
-        "type": "official_service_page",
+        "type": "direct_form",
         "url": "https://myaccount.walsall.gov.uk/road-or-pavement-fault/",
         "actionLabel": "Open the road or pavement fault report"
       },
@@ -219,7 +257,7 @@
       ],
       "serviceLabel": "Roads, pavements and parking",
       "route": {
-        "type": "official_service_page",
+        "type": "direct_form",
         "url": "https://myaccount.walsall.gov.uk/street-light-belisha-beacon/",
         "actionLabel": "Open the street-light report"
       },
@@ -249,7 +287,7 @@
       ],
       "serviceLabel": "Bins and waste",
       "route": {
-        "type": "official_service_page",
+        "type": "direct_form",
         "url": "https://myaccount.walsall.gov.uk/SignIn?ReturnUrl=/missed-bin/",
         "actionLabel": "Open missed-bin report sign-in"
       },
