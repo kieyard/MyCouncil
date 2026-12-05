@@ -170,3 +170,14 @@ footer>a:last-child{color:#536e61;text-decoration:none;font-weight:600}
 .journey-feedback{color:#426b54;font-size:11px;margin:12px 0 0}
 @media(max-width:800px){.journeys-layout{grid-template-columns:1fr}.journeys-heading{display:block}.journeys-heading>p{margin-top:14px}}
 @media(max-width:560px){.journeys-section{padding:58px 0 65px}.journey-form,.journey-list{padding:18px}}
+
+
+/* Address autocomplete suggestions */
+.journey-autocomplete{position:relative}
+.journey-autocomplete input:focus{outline:none;border-color:#7d9e87;box-shadow:0 0 0 3px #7d9e871a}
+.address-search-status{display:block;margin-top:6px;color:#829087;font-size:10px;font-weight:400}
+.address-suggestions{position:absolute;z-index:5;top:100%;left:0;right:0;margin-top:3px;padding:5px;background:#fff;border:1px solid #dfe5dc;border-radius:8px;box-shadow:0 12px 28px #203d3020;max-height:230px;overflow-y:auto}
+.address-suggestions button{display:block;width:100%;padding:10px;text-align:left;border:0;border-radius:5px;background:#fff;color:#40584c;font-size:11px;line-height:1.45;cursor:pointer}
+.address-suggestions button:hover,.address-suggestions button.active{background:#edf2e9}
+.journey-alerts button{border:0;padding:0;background:none;color:#b56847;font-size:11px;font-weight:700;text-align:left;cursor:pointer}
+.journey-alerts a{color:#557567}
