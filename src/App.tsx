@@ -69,6 +69,7 @@ function App() {
     if (!selected) return
     try {
       localStorage.setItem(`mycouncil-draft-${selected.id}`, JSON.stringify(draft))
+      window.dispatchEvent(new Event('mycouncil-storage-change'))
     } catch {
       // Storage is optional; the report can still be prepared in this session.
     }
