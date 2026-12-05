@@ -27,6 +27,9 @@
 - [x] Add recurring .ics calendar export with a reminder the day before collection.
 - [ ] Test calendar imports and recurrence behaviour across Apple Calendar, Google Calendar and Outlook.
 - [ ] Investigate roadworks feed, licensing and CORS.
+- [x] Add locally saved named journeys with typed origin/destination addresses and travel mode.
+- [x] Add a one.network hand-off for manual roadworks checks and external route/area alert setup.
+- [ ] Connect a reliable roadworks feed and perform route matching for in-app alerts; do not enable until data coverage and privacy are verified.
 - [x] Link directly to one.network's live map, as recommended by Walsall Council.
 - [ ] Add saved areas and watch list only if data is reliable.
 
