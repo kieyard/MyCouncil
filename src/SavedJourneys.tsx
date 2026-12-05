@@ -130,7 +130,7 @@ function SavedJourneys() {
   }
 
   function googleMapsUrl(journey: Journey) {
-    const params = new URLSearchParams({ api: '1', origin: journey.origin, destination: journey.destination, travelmode: journey.mode === 'public transport' ? 'transit' : journey.mode })
+    const params = new URLSearchParams({ api: '1', origin: journey.origin, destination: journey.destination, travelmode: journey.mode === 'public transport' ? 'transit' : journey.mode === 'cycling' ? 'bicycling' : journey.mode })
     return `https://www.google.com/maps/dir/?${params.toString()}`
   }
 
@@ -151,7 +151,7 @@ function SavedJourneys() {
           <div className="journey-card-top"><strong>{journey.name}</strong><button type="button" className="journey-remove" onClick={() => removeJourney(journey.id)}>Remove</button></div>
           <div className="journey-stops"><span><i />{journey.origin}</span><span><i />{journey.destination}</span></div>
           <span className="journey-mode">{journey.mode}</span>
-          <div className="journey-alerts"><button type="button" onClick={() => void openRoadworks(journey)}>Check roadworks on one.network ↗</button><a href={googleMapsUrl(journey)} target="_blank" rel="noreferrer">View full route in Google Maps ↗</a></div>
+          <div className="journey-alerts"><button type="button" onClick={() => void openRoadworks(journey)}>Copy journey & open one.network ↗</button><a href={googleMapsUrl(journey)} target="_blank" rel="noreferrer">View full route in Google Maps ↗</a></div>
           <p className="journey-status"><strong>Roadworks alerts:</strong> one.network opens its map and the route text is copied for you. Its public map does not currently offer a documented URL hand-off for loading a complete origin-to-destination route, so you need to search each end there. You can then set an alert for a searched location or map area.</p>
         </article>)}
         {journeys.length > 0 && <button type="button" className="journey-clear" onClick={clearJourneys}>Clear all saved journeys</button>}
