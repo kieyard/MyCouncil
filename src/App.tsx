@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import BinReminders from './BinReminders'
 
 type Service = {
   id: string
@@ -172,6 +173,8 @@ function App() {
             </div>
           )}
         </section>
+
+        <BinReminders />
 
         <section className="how-section">
           <p className="eyebrow">A LITTLE LESS HASSLE</p>
