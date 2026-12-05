@@ -9,7 +9,7 @@ type BinSchedule = {
 }
 
 const STORAGE_KEY = 'mycouncil-bin-schedules'
-const BIN_TYPES = ['General waste', 'Recycling', 'Garden waste', 'Food waste', 'Other']
+const DEFAULT_BIN_TYPES = ['General waste', 'Recycling', 'Garden waste', 'Other']
 
 function formatDate(date: string) {
   if (!date) return ''
@@ -35,9 +35,13 @@ function localDateToIcs(date: string) {
   return date.replace(/-/g, '')
 }
 
-function BinReminders() {
+type BinCollectionConfig = { lookup?: { type: 'external' | 'manual'; url?: string; label?: string; instructions?: string }; binTypes?: string[] }
+
+function BinReminders({ config }: { config?: BinCollectionConfig }) {
+  const binTypes = config?.binTypes?.length ? config.binTypes : DEFAULT_BIN_TYPES
+  const lookup = config?.lookup
   const [schedules, setSchedules] = useState<BinSchedule[]>([])
-  const [binType, setBinType] = useState(BIN_TYPES[0])
+  const [binType, setBinType] = useState(binTypes[0])
   const [nextDate, setNextDate] = useState('')
   const [interval, setInterval] = useState<'1' | '2'>('2')
   const [loaded, setLoaded] = useState(false)
@@ -130,7 +134,7 @@ function BinReminders() {
           <h3>Add a collection</h3>
           <label className="bin-field">Which bin is it?
             <select value={binType} onChange={(event) => setBinType(event.target.value)}>
-              {BIN_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}
+              {binTypes.map((type) => <option key={type} value={type}>{type}</option>)}
             </select>
           </label>
           <label className="bin-field">Next collection date
@@ -157,10 +161,11 @@ function BinReminders() {
             ))}
           <div className="bin-actions">
             <button className="ics-button" type="button" onClick={exportCalendar} disabled={!sortedSchedules.length}>Export calendar reminders (.ics)</button>
-            <a href="https://go.walsall.gov.uk/bins/check-your-bin-collection-dates" target="_blank" rel="noreferrer">Check Walsall collection dates ↗</a>
+            {lookup?.type === 'external' && lookup.url && <a href={lookup.url} target="_blank" rel="noreferrer">{lookup.label ?? 'Find collection dates'} ↗</a>}
           </div>
         </div>
       </div>
+      {lookup?.instructions && <p className="bin-note">{lookup.instructions}</p>}
       <p className="bin-note">Calendar export creates recurring all-day events with a reminder the day before. Import the file into your calendar app and check the imported dates. MyCouncil does not send notifications itself; if your collection schedule changes, update it here and export the calendar again.</p>
     </section>
   )
