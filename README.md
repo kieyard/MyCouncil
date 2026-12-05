@@ -1,31 +1,48 @@
 # MyCouncil
 
-A simpler front door to local council services. The first pilot is Walsall Council, with neighbouring authorities to follow.
+A low-cost, client-side-first council services helper. The first pilot is Walsall.
 
-## Project status
-Discovery and foundation. Product brief, architecture, data model, Walsall source directory and roadmap are documented before implementation.
+## Current status
 
-## Principles
-- Guide residents to the right service without requiring knowledge of council departments.
-- Prefer official council reporting forms and portals; use email only where a verified public route is appropriate.
-- Keep resident profile and report data on-device by default.
-- Never claim a report has been sent when the app has only opened a form or email draft.
-- Every route needs an official source, verification date and confidence status.
-- Mobile-first, accessible and plain English.
-- Static-first with no application server or hosted database for the MVP.
+The initial React + TypeScript + Vite app is in place. It currently includes:
 
-## Documentation
+- Search and category filtering over the Walsall service directory
+- Guided report preparation for the starter issue types
+- A report preview with copy-to-clipboard
+- Local browser draft saving, with a clear-draft control
+- Direct hand-off links to official council services
+
+MyCouncil does **not** submit reports, represent the council, or send resident information to a MyCouncil server. Residents complete submissions through the official council route.
+
+## Run locally
+
+Requires Node.js 20 or later.
+
+```bash
+npm install
+npm run dev
+```
+
+Create a production build with:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Hosting
+
+The Vite configuration is prepared for the repository path `/MyCouncil/` on GitHub Pages. The repository is currently private. On GitHub Free, Pages hosting for a private repository may not be available; do not make the repository public without first reviewing the contents and deciding that public source code is acceptable. Once Pages is enabled for this repository, add the deployment job to the GitHub Actions workflow.
+
+## Project documentation
+
 - [Product plan](docs/PRODUCT_PLAN.md)
 - [System design](docs/SYSTEM_DESIGN.md)
 - [Data model](docs/DATA_MODEL.md)
-- [Walsall pilot directory](docs/WALSALL_SERVICE_DIRECTORY.md)
+- [Walsall service directory](docs/WALSALL_SERVICE_DIRECTORY.md)
 - [Roadmap](docs/ROADMAP.md)
-- [ADR 0001: static-first architecture](docs/decisions/0001-static-first-architecture.md)
+- [Architecture decision](docs/decisions/0001-static-first-architecture.md)
 
-## Proposed stack
-Vite, React, TypeScript, versioned JSON council packs, IndexedDB, official council links, user-initiated email drafts and calendar export. GitHub Pages is suitable for a prototype; hosting terms should be reassessed before commercial use.
+## Data quality
 
-## Important limitations
-Runtime scraping of arbitrary council sites is brittle and commonly blocked by browser CORS restrictions. Use a curated source-backed directory instead. Email drafts require the resident to press Send. Reliable background notifications may need additional infrastructure later.
-
-Keep council data separate from UI code. Never commit resident data, API secrets or personal report content.
+Council service routes can change. The Walsall pack records source URLs, review dates, and confidence. Check official council pages before relying on a route, especially where sign-in or a specialist form may be required.
