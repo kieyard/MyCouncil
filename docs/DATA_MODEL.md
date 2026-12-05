@@ -48,6 +48,7 @@ This example links to the report hub, not a specific deep-linked form. The inter
 
 ## Route types
 - council_report_hub
+- council_service_page (official council service landing page)
 - council_form
 - portal
 - email
