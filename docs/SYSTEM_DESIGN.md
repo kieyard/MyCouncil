@@ -1,0 +1,77 @@
+# MyCouncil — System Design
+
+## Design goals
+1. Deliver a useful Walsall pilot at near-zero recurring cost.
+2. Keep resident data on-device by default.
+3. Make council/service data auditable and independently maintainable.
+4. Avoid runtime scraping of council websites.
+5. Make adding neighbouring councils a data task wherever possible.
+6. Explain clearly when the app hands off to an external authority system.
+
+## High-level architecture
+
+    Resident browser
+      ├── React user interface
+      │     ├── issue search and guided report flows
+      │     ├── council/service resolver
+      │     ├── report preview and hand-off
+      │     └── reminders and saved places
+      ├── static JSON council/service packs
+      ├── IndexedDB local profile, drafts and reminders
+      ├── optional browser geolocation
+      └── official council form / portal / email-client hand-off
+
+The deployed application is static. The MVP does not send resident profile or report content to a MyCouncil server. Browser calls to external public APIs must be checked for CORS, terms, privacy, availability and fallback behaviour.
+
+## Proposed stack
+- Build: Vite
+- UI: React + TypeScript
+- Styling: lightweight token-based CSS or CSS modules
+- Persistence: IndexedDB behind a repository abstraction
+- Data: versioned JSON files in the repository
+- Validation: runtime schema validation (e.g. Zod)
+- Tests: Vitest, React Testing Library and Playwright
+- Hosting: GitHub Pages for prototype; reassess terms/hosting before commercial launch
+
+## Council resolution
+Normalize the entered postcode, query a documented postcode-to-authority source where permitted, and treat the result as a suggestion. Two-tier and boundary responsibilities can be complex. Show the selected council and allow manual correction. If lookup fails, do not block the report journey.
+
+## Issue resolution
+Search aliases, keywords and category labels against the static catalogue. Use deterministic matching initially. If several services match, ask the resident to clarify rather than silently selecting one. Return official route, required fields, warnings and source metadata.
+
+## Report preparation
+Use short conditional questions. Capture the issue location separately from the home postcode. Offer manual address/landmark and optional GPS/map pin. Validate required fields, then generate an editable preview. Never claim submission has happened.
+
+## Handoff priority
+1. Official council report form.
+2. Official council service portal.
+3. Verified public service email via a mailto draft.
+4. General council contact page as fallback.
+
+For portal hand-off, preserve a copyable report summary because forms may not accept prefilled values. For email, the resident's mail client opens and the resident presses Send. Long reports and attachments may exceed mailto limits; provide copy/paste fallback.
+
+## Local persistence
+IndexedDB stores optional profile, selected council, saved places, report drafts, reminder preferences and collection schedules. Avoid saving exact GPS coordinates unless the user explicitly asks. Provide deletion controls. Browser storage is not encrypted by default and shared-device risks must be explained.
+
+## Data quality
+Each route includes stable ID, council ID, issue category, aliases, service label, route type, official destination, ownership/eligibility notes, source URLs, checked date, confidence and status. No route is verified without a current official source. Do not infer email addresses from naming conventions or historic documents.
+
+## External integration constraints
+- Postcode lookup: use documented source, review terms/CORS/freshness; manual council selection is fallback.
+- Council websites: no runtime scraping; curate official links and verify them.
+- Email: user-initiated mailto only; no silent sending.
+- Maps/geolocation: permission-based, HTTPS, optional, with an accessible text alternative.
+- Bin reminders: begin with user-entered schedule and .ics calendar export; browser notifications are best-effort only.
+- Roadworks: Walsall currently links to one.network for live works. Link there until a permitted, reliable feed is proven.
+
+## Security and privacy
+HTTPS only; no frontend secrets; validate and escape user input; render JSON as text, never HTML; safe external links; no third-party analytics by default; no external LLM processing of reports; low dependency count; no personal data in source control.
+
+## Accessibility
+Target WCAG 2.2 AA: semantic landmarks, keyboard access, visible focus, labels and useful validation, sufficient contrast, scalable text, reduced motion, accessible map alternative, large touch targets and plain English.
+
+## Deployment
+Build static assets with Vite, configure repository base path, deploy with GitHub Actions from main. Do not launch publicly until privacy, accessibility, emergency signposting and route verification are reviewed.
+
+## Backend decision gate
+Consider a backend only for a proven requirement such as reliable push delivery, approved API proxying, scheduled feed caching or moderated community corrections. Document purpose, data collected, retention, security and recurring cost before implementation.
