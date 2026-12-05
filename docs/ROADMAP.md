@@ -23,8 +23,9 @@
 - [ ] Conduct keyboard, screen-reader and mobile testing.
 
 ## Phase 2 — Reminders and local information
-- [ ] Investigate bin collection integration; begin with official checker and user-entered schedule.
-- [ ] Add .ics calendar export.
+- [x] Add user-entered bin collection schedules stored locally in the browser.
+- [x] Add recurring .ics calendar export with a reminder the day before collection.
+- [ ] Test calendar imports and recurrence behaviour across Apple Calendar, Google Calendar and Outlook.
 - [ ] Investigate roadworks feed, licensing and CORS.
 - [ ] Initially link to Walsall's official one.network map.
 - [ ] Add saved areas and watch list only if data is reliable.
