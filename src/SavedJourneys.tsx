@@ -22,6 +22,7 @@ type LiveRoadworkEntry = {
   detail: string
   kind: 'section58' | 'potentialWorks' | 'other'
   dates: string[]
+  impact?: string
   links: Array<{ text: string; href: string }>
 }
 type LiveRoadTestResult = {
@@ -176,24 +177,39 @@ function SavedJourneys() {
         })
         const roadworkEntries: LiveRoadworkEntry[] = structuredItems.map((name) => {
           const normalizedName = name.toLowerCase().replace(/\s+/g, ' ').trim()
-          const candidates = Array.from(parsed.body?.querySelectorAll('*') ?? []).filter((element) => {
+          const datePattern = /\b(?:\d{1,2}[\/-]\d{1,2}[\/-]20\d{2}|\d{1,2}\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+20\d{2}|20\d{2}-\d{2}-\d{2})\b/i
+          const body = parsed.body
+          const cardCandidates = Array.from(body?.querySelectorAll('li, article, [class*="card"], [class*="work"], a[href]') ?? [])
+          const contextualCandidates: Element[] = []
+          for (const element of cardCandidates) {
+            let current: Element | null = element
+            for (let depth = 0; current && depth < 5 && current !== body; depth += 1, current = current.parentElement) {
+              const text = (current.textContent || '').replace(/\s+/g, ' ').trim()
+              if (text.toLowerCase().includes(normalizedName) && text.length <= 2400 && datePattern.test(text)) {
+                contextualCandidates.push(current)
+                break
+              }
+            }
+          }
+          const candidates = contextualCandidates.length ? contextualCandidates : Array.from(body?.querySelectorAll('*') ?? []).filter((element) => {
             if (/^(SCRIPT|STYLE|NOSCRIPT|NAV|HEADER|FOOTER)$/i.test(element.tagName)) return false
             const text = (element.textContent || '').replace(/\s+/g, ' ').trim()
-            return text.toLowerCase().includes(normalizedName) && text.length >= name.length + 8 && text.length <= 1800
+            return text.toLowerCase().includes(normalizedName) && text.length >= name.length + 8 && text.length <= 2400
           })
-          const withUsefulContext = candidates.filter((element) => /\b(20\d{2}|\d{1,2}\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|start|end|until|from|to |works|closure|permit|restriction|traffic|completed|planned|active)\b/i.test(element.textContent || ''))
-          const pool = withUsefulContext.length ? withUsefulContext : candidates
-          pool.sort((a, b) => (a.textContent || '').length - (b.textContent || '').length)
-          const detail = (pool[0]?.textContent || name).replace(/\s+/g, ' ').trim().slice(0, 1800)
-          const links = Array.from(pool[0]?.querySelectorAll('a[href]') ?? []).map((anchor) => ({
+          candidates.sort((a, b) => (a.textContent || '').length - (b.textContent || '').length)
+          const selected = candidates[0]
+          const detail = (selected?.textContent || name).replace(/\s+/g, ' ').trim().slice(0, 2400)
+          const links = Array.from(selected?.querySelectorAll('a[href]') ?? []).map((anchor) => ({
             text: (anchor.textContent || '').replace(/\s+/g, ' ').trim(),
             href: (anchor as HTMLAnchorElement).href,
           })).filter((link) => link.href.startsWith('http')).slice(0, 5)
           const dates = [...new Set(detail.match(/\b(?:\d{1,2}[\/-]\d{1,2}[\/-]20\d{2}|\d{1,2}\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+20\d{2}|20\d{2}-\d{2}-\d{2})\b/gi) || [])]
-          const kind: LiveRoadworkEntry['kind'] = /section\s*58/i.test(name) ? 'section58' : /utility|works for road|highway improvement|hoarding|scaffolding|street works|road works|carriageway|footway|closure/i.test(name + ' ' + detail) ? 'potentialWorks' : 'other'
-          return { name, detail, kind, dates, links }
+          const impactMatch = detail.match(/\b(high|medium|low)\b/i)
+          const impact = impactMatch?.[1] ? impactMatch[1].charAt(0).toUpperCase() + impactMatch[1].slice(1).toLowerCase() : undefined
+          const kind: LiveRoadworkEntry['kind'] = /section\s*58/i.test(name + ' ' + detail) ? 'section58' : /utility|works for road|highway improvement|hoarding|scaffolding|street works|road works|carriageway|footway|closure/i.test(name + ' ' + detail) ? 'potentialWorks' : 'other'
+          return { name, detail, kind, dates, impact, links }
         })
-        results.push({ council: page.council, status: response.ok ? 'success' : 'error', message: response.ok ? 'The browser can read this public page.' : 'The page responded with HTTP ' + response.status + '.', title: parsed.title || '(No page title returned)', contentType: response.headers.get('content-type') || 'Not supplied', textLength: pageText.length, preview: pageText.slice(0, 1000) || 'The response contained no readable page text.', relevantLinks, dataHints, scriptHints, structuredItems, structuredItemCount: structuredItems.length, roadworkEntries })
+        results.push({ council: page.council, status: response.ok ? 'success' : 'error', message: response.ok ? 'The browser can read this public page and inspect its visible listing.' : 'The page responded with HTTP ' + response.status + '.', title: parsed.title || '(No page title returned)', contentType: response.headers.get('content-type') || 'Not supplied', textLength: pageText.length, preview: pageText.slice(0, 1000) || 'The response contained no readable page text.', relevantLinks, dataHints, scriptHints, structuredItems, structuredItemCount: structuredItems.length, roadworkEntries })
       } catch (error) {
         const timedOut = error instanceof DOMException && error.name === 'AbortError'
         results.push({ council: page.council, status: 'blocked', message: timedOut ? 'The request timed out. The page may be blocking browser access or responding too slowly.' : 'The browser could not read this page. This is commonly caused by cross-origin (CORS) restrictions, but may also be a network error.' })
@@ -261,7 +277,7 @@ function SavedJourneys() {
               <ol>{result.roadworkEntries.map((entry, index) => <li className={`liveroad-entry liveroad-entry-${entry.kind}`} key={index}>
                 <strong>{entry.kind === 'section58' ? 'Section 58 restriction · ' : entry.kind === 'potentialWorks' ? 'Potential works · ' : 'Unclassified · '}{entry.name}</strong>
                 <p>{entry.detail}</p>
-                {entry.dates.length > 0 && <span><b>Dates found:</b> {entry.dates.join(', ')}</span>}
+                {entry.dates.length > 0 && <span><b>Dates found:</b> {entry.dates.join(' → ')}</span>}{entry.impact && <span><b>Impact:</b> {entry.impact}</span>}
                 {entry.links.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.text || 'Open record'} ↗</a>)}
               </li>)}</ol>
             </div>}
