@@ -24,6 +24,17 @@ type CouncilPack = {
 }
 type Draft = { location: string; description: string; when: string; extra: string }
 type AreaStatus = 'walsall' | 'other' | 'unknown'
+type PostcodeArea = {
+  postcode: string
+  country: string
+  district: string | null
+  districtCode: string | null
+  county: string | null
+  countyCode: string | null
+  ward: string | null
+  parish: string | null
+  structure: 'single-tier' | 'two-tier' | 'unknown'
+}
 
 const emptyDraft: Draft = { location: '', description: '', when: '', extra: '' }
 const categories: Record<string, string> = {
@@ -48,6 +59,7 @@ function App() {
   const [detectedCouncil, setDetectedCouncil] = useState('')
   const [areaMessage, setAreaMessage] = useState('Walsall is the current pilot area. Check a postcode to see whether this directory covers your address.')
   const [lookingUp, setLookingUp] = useState(false)
+  const [postcodeArea, setPostcodeArea] = useState<PostcodeArea | null>(null)
 
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}data/councils/walsall.json?v=20261205-3`)
@@ -126,14 +138,37 @@ function App() {
       const data = await response.json() as {
         status: number
         error?: string
-        result?: { admin_district?: string; admin_district_code?: string; country?: string }
+        result?: {
+        postcode?: string; country?: string; admin_district?: string | null; admin_county?: string | null
+        admin_ward?: string | null; parish?: string | null
+        codes?: { admin_district?: string | null; admin_county?: string | null }
+      }
       }
       if (!response.ok || data.status !== 200 || !data.result?.admin_district) {
         throw new Error(data.error || 'That postcode could not be found. Check it and try again.')
       }
-      const council = data.result.admin_district
+      const result = data.result
+      const district = result.admin_district ?? null
+      const countyRaw = result.admin_county ?? null
+      const countyCode = result.codes?.admin_county ?? null
+      const county = countyRaw && !countyRaw.toLowerCase().includes('pseudo') && countyCode !== 'E99999999' ? countyRaw : null
+      const districtCode = result.codes?.admin_district ?? null
+      const isEnglandTwoTier = Boolean(result.country === 'England' && county && districtCode?.startsWith('E07'))
+      const area: PostcodeArea = {
+        postcode: result.postcode ?? cleaned,
+        country: result.country ?? 'Unknown',
+        district,
+        districtCode,
+        county,
+        countyCode,
+        ward: result.admin_ward ?? null,
+        parish: result.parish && !result.parish.toLowerCase().includes('unparished area') ? result.parish : null,
+        structure: isEnglandTwoTier ? 'two-tier' : districtCode && (districtCode.startsWith('E06') || districtCode.startsWith('E08') || districtCode.startsWith('E09') || districtCode.startsWith('W06') || districtCode.startsWith('S12') || districtCode.startsWith('N09')) ? 'single-tier' : 'unknown',
+      }
+      setPostcodeArea(area)
+      const council = district ?? county ?? 'Local authority not identified'
       setDetectedCouncil(council)
-      if (council.toLowerCase().includes('walsall')) {
+      if (districtCode === 'E08000030') {
         setAreaStatus('walsall')
         setAreaMessage(`This postcode is in ${council}. The Walsall pilot directory is available for this area.`)
       } else {
@@ -142,6 +177,7 @@ function App() {
         setAreaMessage(`This postcode is in ${council}. MyCouncil does not have a verified service directory for this council yet.`)
       }
     } catch (error) {
+      setPostcodeArea(null)
       setAreaStatus('unknown')
       setAreaMessage(error instanceof Error ? error.message : 'Postcode lookup failed. You can still choose the Walsall pilot directory manually.')
     } finally {
@@ -152,6 +188,8 @@ function App() {
   function useWalsallManually() {
     setAreaStatus('walsall')
     setDetectedCouncil('')
+    setPostcodeArea(null)
+    setPostcodeArea(null)
     setAreaMessage('You have chosen the Walsall pilot directory manually. Check that Walsall Council is responsible for the location before using a service.')
   }
 
@@ -209,6 +247,14 @@ function App() {
               <button type="submit" disabled={lookingUp}>{lookingUp ? 'Checking…' : 'Find my council'}</button>
             </div>
             <p className={areaStatus === 'other' ? 'area-status area-status-warning' : 'area-status'} role="status" aria-live="polite">{areaMessage}</p>
+            {postcodeArea && <div className="authority-summary" aria-label="Local authority details">
+              <strong>Authorities identified</strong>
+              <div className="authority-row"><span>{postcodeArea.structure === 'two-tier' ? 'District / borough council' : 'Local authority'}</span><b>{postcodeArea.district ?? 'Not identified'}</b></div>
+              {postcodeArea.county && <div className="authority-row"><span>County council</span><b>{postcodeArea.county}</b></div>}
+              {postcodeArea.ward && <div className="authority-row"><span>Ward</span><b>{postcodeArea.ward}</b></div>}
+              {postcodeArea.parish && <div className="authority-row"><span>Parish / town council area</span><b>{postcodeArea.parish}</b></div>}
+              <p>{postcodeArea.structure === 'two-tier' ? 'This is a two-tier area. District and county councils share responsibilities; the correct organisation depends on the service.' : postcodeArea.structure === 'single-tier' ? 'This appears to be a single-tier local authority area. Some services may still be provided by regional or joint authorities.' : 'The postcode service returned partial authority information. Check the council website before reporting.'}</p>
+            </div>}
             {areaStatus !== 'walsall' && <button className="area-manual" type="button" onClick={useWalsallManually}>Continue with Walsall pilot directory</button>}
             <p className="area-privacy">Postcode lookup is provided by Postcodes.io. Your postcode is sent to that service for the lookup; MyCouncil does not save it.</p>
           </form>
