@@ -17,6 +17,13 @@ const LIVEROAD_COUNCIL_PAGES = [
   { council: 'Sandwell', url: 'https://liveroad.app/roadworks/sandwell-metropolitan-borough-council' },
 ] as const
 
+type LiveRoadworkEntry = {
+  name: string
+  detail: string
+  kind: 'section58' | 'potentialWorks' | 'other'
+  dates: string[]
+  links: Array<{ text: string; href: string }>
+}
 type LiveRoadTestResult = {
   council: string
   status: 'success' | 'blocked' | 'error'
@@ -30,6 +37,7 @@ type LiveRoadTestResult = {
   scriptHints?: string[]
   structuredItems?: string[]
   structuredItemCount?: number
+  roadworkEntries?: LiveRoadworkEntry[]
 }
 
 function AddressAutocomplete({ label, value, onChange, onSelect, required = false }: {
@@ -166,7 +174,26 @@ function SavedJourneys() {
             })
           } catch { return [] }
         })
-        results.push({ council: page.council, status: response.ok ? 'success' : 'error', message: response.ok ? 'The browser can read this public page.' : 'The page responded with HTTP ' + response.status + '.', title: parsed.title || '(No page title returned)', contentType: response.headers.get('content-type') || 'Not supplied', textLength: pageText.length, preview: pageText.slice(0, 1000) || 'The response contained no readable page text.', relevantLinks, dataHints, scriptHints, structuredItems, structuredItemCount: structuredItems.length })
+        const roadworkEntries: LiveRoadworkEntry[] = structuredItems.map((name) => {
+          const normalizedName = name.toLowerCase().replace(/\\s+/g, ' ').trim()
+          const candidates = Array.from(parsed.body?.querySelectorAll('*') ?? []).filter((element) => {
+            if (/^(SCRIPT|STYLE|NOSCRIPT|NAV|HEADER|FOOTER)$/i.test(element.tagName)) return false
+            const text = (element.textContent || '').replace(/\\s+/g, ' ').trim()
+            return text.toLowerCase().includes(normalizedName) && text.length >= name.length + 8 && text.length <= 1800
+          })
+          const withUsefulContext = candidates.filter((element) => /\\b(20\\d{2}|\\d{1,2}\\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|start|end|until|from|to |works|closure|permit|restriction|traffic|completed|planned|active)\\b/i.test(element.textContent || ''))
+          const pool = withUsefulContext.length ? withUsefulContext : candidates
+          pool.sort((a, b) => (a.textContent || '').length - (b.textContent || '').length)
+          const detail = (pool[0]?.textContent || name).replace(/\\s+/g, ' ').trim().slice(0, 1800)
+          const links = Array.from(pool[0]?.querySelectorAll('a[href]') ?? []).map((anchor) => ({
+            text: (anchor.textContent || '').replace(/\\s+/g, ' ').trim(),
+            href: (anchor as HTMLAnchorElement).href,
+          })).filter((link) => link.href.startsWith('http')).slice(0, 5)
+          const dates = [...new Set(detail.match(/\\b(?:\\d{1,2}[\\/-]\\d{1,2}[\\/-]20\\d{2}|\\d{1,2}\\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\s+20\\d{2}|20\\d{2}-\\d{2}-\\d{2})\\b/gi) || [])]
+          const kind: LiveRoadworkEntry['kind'] = /section\\s*58/i.test(name) ? 'section58' : /utility|works for road|highway improvement|hoarding|scaffolding|street works|road works|carriageway|footway|closure/i.test(name + ' ' + detail) ? 'potentialWorks' : 'other'
+          return { name, detail, kind, dates, links }
+        })
+        results.push({ council: page.council, status: response.ok ? 'success' : 'error', message: response.ok ? 'The browser can read this public page.' : 'The page responded with HTTP ' + response.status + '.', title: parsed.title || '(No page title returned)', contentType: response.headers.get('content-type') || 'Not supplied', textLength: pageText.length, preview: pageText.slice(0, 1000) || 'The response contained no readable page text.', relevantLinks, dataHints, scriptHints, structuredItems, structuredItemCount: structuredItems.length, roadworkEntries })
       } catch (error) {
         const timedOut = error instanceof DOMException && error.name === 'AbortError'
         results.push({ council: page.council, status: 'blocked', message: timedOut ? 'The request timed out. The page may be blocking browser access or responding too slowly.' : 'The browser could not read this page. This is commonly caused by cross-origin (CORS) restrictions, but may also be a network error.' })
@@ -227,10 +254,16 @@ function SavedJourneys() {
           {result.preview && <details><summary>Show returned page text</summary><p className="liveroad-test-preview">{result.preview}</p></details>}
           {result.dataHints && <details><summary>Inspect possible data structures</summary><ul>{result.dataHints.map((hint) => <li key={hint}>{hint}</li>)}</ul>
             {result.relevantLinks && result.relevantLinks.length > 0 && <><b>Relevant page links</b><ul>{result.relevantLinks.map((link) => <li key={link.href}><a href={link.href} target="_blank" rel="noreferrer">{link.text || link.href}</a></li>)}</ul></>}
-            {result.structuredItems && result.structuredItems.length > 0 && <div className="liveroad-structured-list">
-              <b>Extracted roadwork entries ({result.structuredItemCount})</b>
-              <button type="button" onClick={() => { void navigator.clipboard.writeText(result.structuredItems!.join('\\n')).then(() => setPrivacyMessage(`Copied ${result.structuredItems!.length} ${result.council} roadwork entries.`)).catch(() => setPrivacyMessage('Clipboard access was unavailable. You can still select the entries below.')) }}>Copy roadwork list</button>
-              <ol>{result.structuredItems.map((item, index) => <li key={index}>{item}</li>)}</ol>
+            {result.roadworkEntries && result.roadworkEntries.length > 0 && <div className="liveroad-structured-list">
+              <b>Roadwork records inspected ({result.roadworkEntries.length})</b>
+              <p className="liveroad-analysis-summary">{result.roadworkEntries.filter((entry) => entry.kind === 'potentialWorks').length} potential works · {result.roadworkEntries.filter((entry) => entry.kind === 'section58').length} Section 58 restrictions · {result.roadworkEntries.filter((entry) => entry.kind === 'other').length} other or unclear</p>
+              <button type="button" onClick={() => { const exportText = result.roadworkEntries!.map((entry) => `[${entry.kind}] ${entry.name}\\n${entry.detail}${entry.dates.length ? `\\nDates: ${entry.dates.join(', ')}` : ''}${entry.links.length ? `\\nLinks: ${entry.links.map((link) => link.href).join(', ')}` : ''}`).join('\\n\\n'); void navigator.clipboard.writeText(exportText).then(() => setPrivacyMessage(`Copied ${result.roadworkEntries!.length} detailed ${result.council} records.`)).catch(() => setPrivacyMessage('Clipboard access was unavailable. You can still inspect the records below.')) }}>Copy detailed records</button>
+              <ol>{result.roadworkEntries.map((entry, index) => <li className={`liveroad-entry liveroad-entry-${entry.kind}`} key={index}>
+                <strong>{entry.kind === 'section58' ? 'Section 58 restriction · ' : entry.kind === 'potentialWorks' ? 'Potential works · ' : 'Unclassified · '}{entry.name}</strong>
+                <p>{entry.detail}</p>
+                {entry.dates.length > 0 && <span><b>Dates found:</b> {entry.dates.join(', ')}</span>}
+                {entry.links.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.text || 'Open record'} ↗</a>)}
+              </li>)}</ol>
             </div>}
             {result.scriptHints && result.scriptHints.length > 0 && <><b>Matching embedded script snippets</b>{result.scriptHints.map((snippet, index) => <pre className="liveroad-test-preview" key={index}>{snippet}</pre>)}</>}
           </details>}
