@@ -13,6 +13,8 @@
 - [x] Build responsive application shell.
 - [x] Implement issue search and category browsing.
 - [x] Implement postcode-based council lookup with manual Walsall pilot fallback.
+- [x] Display principal authority tiers, ward and parish information where returned by postcode data.
+- [ ] Add verified service-by-service responsibility mappings for two-tier areas before routing residents to additional councils.
 - [x] Add Walsall service JSON and initial curated service routes.
 - [x] Build guided service/report flows for the initial issue types.
 - [x] Add typed location/details to report drafts.
