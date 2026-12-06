@@ -41,8 +41,8 @@ function parseCsv(text: string): DataRow[] {
       else quoted = !quoted
     } else if (char === ',' && !quoted) {
       row.push(cell); cell = ''
-    } else if ((char === '\\n' || char === '\\r') && !quoted) {
-      if (char === '\\r' && text[i + 1] === '\\n') i++
+    } else if ((char === '\n' || char === '\r') && !quoted) {
+      if (char === '\r' && text[i + 1] === '\n') i++
       row.push(cell); rows.push(row); row = []; cell = ''
     } else cell += char
   }
@@ -129,15 +129,15 @@ function RoadworksTest() {
         })
         const records: RecordItem[] = names.map((name) => ({
           name,
-          kind: /section\\s*58/i.test(name) ? 'section58' : /utility|road works|street works|closure|carriageway|footway|highway improvement/i.test(name) ? 'potentialWorks' : 'other',
+          kind: /section\s*58/i.test(name) ? 'section58' : /utility|road works|street works|closure|carriageway|footway|highway improvement/i.test(name) ? 'potentialWorks' : 'other',
         }))
-        const bodyText = (doc.body?.innerText || doc.body?.textContent || '').replace(/\\s+/g, ' ').trim()
+        const bodyText = (doc.body?.innerText || doc.body?.textContent || '').replace(/\s+/g, ' ').trim()
         const counts = [
           `JSON-LD blocks: ${scripts.length}`,
           `JSON-LD roadwork titles: ${names.length}`,
           `Embedded JSON blocks: ${doc.querySelectorAll('script[type="application/json"]').length}`,
           `GeoJSON references: ${(html.match(/geojson/gi) || []).length}`,
-          `Coordinate references: ${(html.match(/latitude|longitude|coordinates|\\blat\\b|\\blng\\b/gi) || []).length}`,
+          `Coordinate references: ${(html.match(/latitude|longitude|coordinates|\blat\b|\blng\b/gi) || []).length}`,
           `Permit references: ${(html.match(/permit|street manager/gi) || []).length}`,
         ]
         const scriptHints = Array.from(doc.querySelectorAll('script')).map((script) => (script.textContent || '').trim())
@@ -169,7 +169,7 @@ function RoadworksTest() {
     setMessage('')
     try {
       const content = await file.text()
-      const isCsv = /\\.csv$/i.test(file.name) || file.type.includes('csv')
+      const isCsv = /\.csv$/i.test(file.name) || file.type.includes('csv')
       const rows = isCsv ? parseCsv(content) : normaliseJson(JSON.parse(content))
       setImportResult(analyseRows(rows, file.name, isCsv ? 'CSV' : 'JSON / GeoJSON'))
     } catch {
@@ -185,7 +185,7 @@ function RoadworksTest() {
   }
 
   async function copyRecords(result: Result) {
-    const text = (result.records || []).map((item) => `[${item.kind}] ${item.name}`).join('\\n')
+    const text = (result.records || []).map((item) => `[${item.kind}] ${item.name}`).join('\n')
     try {
       await navigator.clipboard.writeText(text)
       setMessage(`Copied ${result.records?.length || 0} ${result.council} titles.`)
