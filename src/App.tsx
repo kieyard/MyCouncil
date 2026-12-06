@@ -24,7 +24,7 @@ type CouncilPack = {
   services: Service[]
 }
 type Draft = { location: string; description: string; when: string; extra: string }
-type AreaStatus = 'walsall' | 'other' | 'unknown'
+type AreaStatus = 'walsall' | 'sandwell' | 'other' | 'unknown'
 type PostcodeArea = {
   postcode: string
   country: string
@@ -57,20 +57,28 @@ function App() {
   const [copied, setCopied] = useState(false)
   const [postcode, setPostcode] = useState('')
   const [areaStatus, setAreaStatus] = useState<AreaStatus>('walsall')
+  const [activeCouncilId, setActiveCouncilId] = useState<'walsall' | 'sandwell' | null>('walsall')
   const [detectedCouncil, setDetectedCouncil] = useState('')
   const [areaMessage, setAreaMessage] = useState('Walsall is the current pilot area. Check a postcode to see whether this directory covers your address.')
   const [lookingUp, setLookingUp] = useState(false)
   const [postcodeArea, setPostcodeArea] = useState<PostcodeArea | null>(null)
 
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/councils/walsall.json?v=20261205-3`)
+    if (!activeCouncilId) {
+      setPack(null)
+      setLoadError('')
+      return
+    }
+    setPack(null)
+    setLoadError('')
+    fetch(`${import.meta.env.BASE_URL}data/councils/${activeCouncilId}.json?v=20261206-1`)
       .then((response) => {
-        if (!response.ok) throw new Error('Could not load the Walsall service directory.')
+        if (!response.ok) throw new Error(`Could not load the ${activeCouncilId} service directory.`)
         return response.json() as Promise<CouncilPack>
       })
       .then(setPack)
       .catch((error: Error) => setLoadError(error.message))
-  }, [])
+  }, [activeCouncilId])
 
   useEffect(() => {
     if (!selected) return
@@ -95,14 +103,14 @@ function App() {
   }, [draft, selected])
 
   const filtered = useMemo(() => {
-    if (!pack || areaStatus !== 'walsall') return []
+    if (!pack || !activeCouncilId) return []
     const term = query.trim().toLowerCase()
     return pack.services.filter((service) => {
       const categoryMatch = category === 'all' || service.category === category
       const searchable = [service.title, service.serviceLabel, ...service.aliases].join(' ').toLowerCase()
       return categoryMatch && (!term || searchable.includes(term))
     })
-  }, [pack, query, category, areaStatus])
+  }, [pack, query, category, activeCouncilId])
 
   const reportText = selected
     ? [
@@ -171,15 +179,22 @@ function App() {
       setDetectedCouncil(council)
       if (districtCode === 'E08000030') {
         setAreaStatus('walsall')
-        setAreaMessage(`This postcode is in ${council}. The Walsall pilot directory is available for this area.`)
+        setActiveCouncilId('walsall')
+        setAreaMessage(`This postcode is in ${council}. The Walsall service directory is available for this area.`)
+      } else if (districtCode === 'E08000028') {
+        setAreaStatus('sandwell')
+        setActiveCouncilId('sandwell')
+        setAreaMessage(`This postcode is in ${council}. The Sandwell service directory is available for this area.`)
       } else {
         setAreaStatus('other')
+        setActiveCouncilId(null)
         setSelected(null)
         setAreaMessage(`This postcode is in ${council}. MyCouncil does not have a verified service directory for this council yet.`)
       }
     } catch (error) {
       setPostcodeArea(null)
       setAreaStatus('unknown')
+      setActiveCouncilId(null)
       setAreaMessage(error instanceof Error ? error.message : 'Postcode lookup failed. You can still choose the Walsall pilot directory manually.')
     } finally {
       setLookingUp(false)
@@ -188,8 +203,8 @@ function App() {
 
   function useWalsallManually() {
     setAreaStatus('walsall')
+    setActiveCouncilId('walsall')
     setDetectedCouncil('')
-    setPostcodeArea(null)
     setPostcodeArea(null)
     setAreaMessage('You have chosen the Walsall pilot directory manually. Check that Walsall Council is responsible for the location before using a service.')
   }
@@ -215,7 +230,7 @@ function App() {
         <a className="brand" href="#home" onClick={() => setSelected(null)} aria-label="MyCouncil home">
           <span className="brand-mark">m</span><span>MyCouncil</span>
         </a>
-        <span className="council-chip">{areaStatus === 'walsall' ? 'Pilot area · Walsall' : detectedCouncil ? `Detected · ${detectedCouncil}` : 'Council area not confirmed'}</span>
+        <span className="council-chip">{activeCouncilId ? `Service area · ${activeCouncilId === 'walsall' ? 'Walsall' : 'Sandwell'}` : detectedCouncil ? `Detected · ${detectedCouncil}` : 'Council area not confirmed'}</span>
       </header>
 
       <main id="home">
@@ -266,7 +281,7 @@ function App() {
             <div><p className="eyebrow">START HERE</p><h2>What do you need help with?</h2></div>
             <p className="section-aside">Search in your own words, or browse the common issues below.</p>
           </div>
-          {areaStatus === 'walsall' ? <>
+          {activeCouncilId ? <>
             <label className="search-box">
               <span className="search-icon" aria-hidden="true">⌕</span>
               <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try “pothole”, “missed bin” or “stray dog”" aria-label="Search council services" />
@@ -277,7 +292,7 @@ function App() {
               {Object.entries(categories).map(([id, label]) => <button key={id} className={category === id ? 'filter active' : 'filter'} onClick={() => setCategory(id)}>{label}</button>)}
             </div>
             {loadError && <p className="error-message">{loadError} Please refresh the page to try again.</p>}
-            {!pack && !loadError && <p className="loading">Loading Walsall services…</p>}
+            {!pack && !loadError && <p className="loading">Loading council services…</p>}
             {pack && filtered.length === 0 && <div className="empty-state"><strong>No exact match yet.</strong><span>Try a shorter search, or choose “All services”.</span></div>}
             {pack && filtered.length > 0 && (
               <div className="service-grid">
@@ -294,7 +309,7 @@ function App() {
           </> : <div className="area-not-supported"><strong>{areaStatus === 'other' ? `We haven't added ${detectedCouncil} yet.` : 'Council lookup has not confirmed your area.'}</strong><p>{areaStatus === 'other' ? 'To avoid sending you to the wrong council, Walsall-specific services and bin information are hidden. You can still use the general journey tools while we build support for more councils.' : 'Check the postcode or use the manual Walsall pilot option if Walsall Council is responsible for the location.'}</p></div>}
         </section>
 
-        {areaStatus === 'walsall' && <BinReminders config={pack?.binCollection} />}
+        {activeCouncilId && pack?.binCollection && <BinReminders config={pack.binCollection} councilId={activeCouncilId} />}
 
         <SavedJourneys />
 
@@ -311,9 +326,9 @@ function App() {
         </section>
       </main>
 
-      <footer><a className="brand footer-brand" href="#home"><span className="brand-mark">m</span><span>MyCouncil</span></a><span>Independent helper · Walsall pilot</span><div className="footer-links"><a href="https://github.com/kieyard/MyCouncil/issues/new?template=bug_report.yml" target="_blank" rel="noreferrer">Report a bug ↗</a><a href="https://go.walsall.gov.uk/" target="_blank" rel="noreferrer">Walsall Council website ↗</a></div></footer>
+      <footer><a className="brand footer-brand" href="#home"><span className="brand-mark">m</span><span>MyCouncil</span></a><span>Independent council services helper</span><div className="footer-links"><a href="https://github.com/kieyard/MyCouncil/issues/new?template=bug_report.yml" target="_blank" rel="noreferrer">Report a bug ↗</a>{pack && <a href={pack.council.officialWebsite} target="_blank" rel="noreferrer">{pack.council.name} website ↗</a>}</div></footer>
 
-      {selected && areaStatus === 'walsall' && (
+      {selected && activeCouncilId && (
         <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}>
           <section className="report-panel" role="dialog" aria-modal="true" aria-labelledby="report-title">
             <div className="panel-top"><button className="back-button" onClick={() => setSelected(null)}>← Back to services</button><button className="close-button" onClick={() => setSelected(null)} aria-label="Close">×</button></div>
@@ -321,7 +336,7 @@ function App() {
             <h2 id="report-title">{selected.title}</h2>
             <p className="guidance">{selected.guidance}</p>
             {selected.responsibility && <section className={`responsibility-panel responsibility-${selected.responsibility.status}`} aria-label="Who is responsible for this service?"><div className="responsibility-heading"><span>WHO HANDLES THIS?</span><strong>{selected.responsibility.authorityName}</strong></div><p>{selected.responsibility.notes}</p><span className="responsibility-status">{selected.responsibility.status === 'verified' ? 'Responsibility checked against official guidance' : selected.responsibility.status === 'conditional' ? 'Depends on location, asset ownership or land management' : 'Responsibility not yet confirmed'}</span></section>}
-            <div className="official-route"><div><span className="route-label">OFFICIAL COUNCIL ROUTE</span><strong>{selected.route.emailTo ? 'Email the council team' : selected.route.type === 'direct_form' ? 'Direct official reporting form' : selected.route.type === 'official_guidance' ? 'Official guidance and contact' : 'Official service information'}</strong>{selected.route.emailTo && <span className="route-email">{selected.route.emailTo}</span>}</div><a href={officialRouteUrl} target={selected.route.emailTo ? undefined : '_blank'} rel="noreferrer">{selected.route.actionLabel ?? 'Open official service'} ↗</a>{selected.route.emailTo && <a className="route-secondary" href={selected.route.url} target="_blank" rel="noreferrer">View council guidance ↗</a>}{selected.route.additionalRoutes?.map((route) => <a className="route-secondary" key={route.url} href={route.url} target={route.url.startsWith('tel:') ? undefined : '_blank'} rel="noreferrer">{route.label} ↗</a>)}</div>
+            <div className="official-route"><div><span className="route-label">OFFICIAL COUNCIL ROUTE</span><strong>{selected.route.emailTo ? 'Email the council team' : selected.route.type === 'direct_form' ? 'Direct official reporting form' : selected.route.type === 'official_guidance' ? 'Official guidance and contact' : selected.route.type === 'phone' ? 'Call the council service' : 'Official service information'}</strong>{selected.route.emailTo && <span className="route-email">{selected.route.emailTo}</span>}</div><a href={officialRouteUrl} target={selected.route.emailTo || selected.route.type === 'phone' ? undefined : '_blank'} rel="noreferrer">{selected.route.actionLabel ?? 'Open official service'} ↗</a>{selected.route.emailTo && <a className="route-secondary" href={selected.route.url} target="_blank" rel="noreferrer">View council guidance ↗</a>}{selected.route.additionalRoutes?.map((route) => <a className="route-secondary" key={route.url} href={route.url} target={route.url.startsWith('tel:') ? undefined : '_blank'} rel="noreferrer">{route.label} ↗</a>)}</div>
             {canPrepareReport ? <>
               <div className="form-heading"><h3>Prepare your report</h3><span>Saved on this device</span></div>
               <label className="field-label">Where is the issue? <span>Required</span><input value={draft.location} onChange={(e) => updateDraft('location', e.target.value)} placeholder="Street, nearby landmark or postcode" /></label>
