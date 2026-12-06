@@ -172,7 +172,7 @@ function RoadworksTest() {
       const html = await response.text()
       const doc = new DOMParser().parseFromString(html, 'text/html')
       const scriptUrls = Array.from(doc.querySelectorAll('script[src]')).map((node) => (node as HTMLScriptElement).src).filter(Boolean).slice(0, 12)
-      const links = Array.from(doc.querySelectorAll('a')).map((node) => ((node.textContent || '').trim().replace(/\\s+/g, ' ') + ' — ' + (node as HTMLAnchorElement).href)).filter((value) => value.length > 5).slice(0, 30)
+      const links = Array.from(doc.querySelectorAll('a')).map((node) => ((node.textContent || '').trim().replace(/\s+/g, ' ') + ' — ' + (node as HTMLAnchorElement).href)).filter((value) => value.length > 5).slice(0, 30)
       const sources: string[] = []
       for (const url of scriptUrls.slice(0, 8)) {
         try {
@@ -180,8 +180,8 @@ function RoadworksTest() {
           if (scriptResponse.ok) sources.push(await scriptResponse.text())
         } catch { /* A bundle may disallow cross-origin reads. */ }
       }
-      const combined = sources.join('\\n')
-      const endpointMatches = Array.from(new Set(combined.match(/(?:https?:\\/\\/[^"'\\s<>]+|\\/api\\/[A-Za-z0-9_?&=./{}-]+)/g) || [])).slice(0, 40)
+      const combined = sources.join('\n')
+      const endpointMatches = Array.from(new Set(combined.match(/(?:https?:\/\/[^"' \s<>]+|\/api\/[A-Za-z0-9_?&=./{}-]+)/g) || [])).slice(0, 40)
       const routeHints = Array.from(new Set(combined.match(/.{0,70}(?:roadwork|permit|street.?manager|geojson|export|route|incident).{0,100}/gi) || [])).slice(0, 25)
       setMapProbe({
         status: 'success',
