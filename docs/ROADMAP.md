@@ -5,22 +5,22 @@
 - [x] Document product plan, system design and privacy boundaries.
 - [x] Define council/service data model.
 - [x] Create initial Walsall service/source directory.
-- [ ] Scaffold Vite + React + TypeScript.
+- [x] Scaffold Vite + React + TypeScript.
 - [ ] Add lint, formatting, type-check and test scripts.
-- [ ] Configure GitHub Pages deployment.
+- [x] Configure GitHub Pages deployment.
 
 ## Phase 1 — Walsall reporting MVP
-- [ ] Build responsive application shell.
-- [ ] Implement issue search and category browsing.
-- [ ] Implement postcode/manual council selection and fallback.
-- [ ] Add Walsall service JSON and schema validation.
-- [ ] Build guided flows for initial issue types.
-- [ ] Add typed location and optional geolocation.
-- [ ] Add review, copy and official hand-off screens.
-- [ ] Add local profile and saved drafts in IndexedDB.
-- [ ] Add privacy notice, local-data deletion and emergency signposting.
-- [ ] Add routing/report-generation tests.
-- [ ] Conduct keyboard, screen-reader and mobile testing.
+- [x] Build responsive application shell.
+- [x] Implement issue search and category browsing.
+- [ ] Implement postcode-based council selection; retain manual selection/fallback.
+- [x] Add Walsall service JSON and initial curated service routes.
+- [x] Build guided service/report flows for the initial issue types.
+- [x] Add typed location/details to report drafts.
+- [x] Add review, copy and official hand-off options.
+- [x] Add locally saved report drafts in browser storage.
+- [x] Add privacy information, local-data deletion and emergency signposting.
+- [ ] Add automated routing/report-generation tests.
+- [ ] Conduct keyboard, screen-reader and mobile accessibility testing.
 
 ## Phase 2 — Reminders and local information
 - [x] Add user-entered bin collection schedules stored locally in the browser.
@@ -33,7 +33,13 @@
 - [x] Link directly to one.network's live map, as recommended by Walsall Council.
 - [ ] Add saved areas and watch list only if data is reliable.
 
-## Phase 3 — Neighbouring councils
+## Phase 3 — Reliability, feedback and maintenance
+- [x] Add a GitHub-hosted bug report template and link from MyCouncil (GitHub sign-in required to submit).
+- [ ] Set up a Cloudflare Worker to accept unauthenticated bug reports and create GitHub issues securely; keep GitHub credentials server-side, add spam protection and avoid collecting unnecessary personal data.
+- [ ] Add linting, formatting, type-checking and automated build/test checks.
+- [ ] Establish a regular review process for council service links and routing accuracy.
+
+## Phase 4 — Neighbouring councils
 - [ ] Choose next authority based on demand and data quality.
 - [ ] Add service pack using the same schema.
 - [ ] Add responsibility rules for county/district/parish and housing providers.
