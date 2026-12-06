@@ -192,3 +192,9 @@ footer>a:last-child{color:#536e61;text-decoration:none;font-weight:600}
 .local-data-section>button{flex:none;border:1px solid #d8c5bb;border-radius:7px;background:#fff;color:#985d49;padding:12px 15px;font-size:11px;font-weight:700;cursor:pointer}
 .local-data-section>button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:560px){.local-data-section{align-items:flex-start;flex-direction:column;gap:16px}}
+
+/* Feedback and bug reporting */
+.footer-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.footer-links a{color:#536e61;text-decoration:none;font-weight:600}
+.footer-links a:hover{text-decoration:underline}
+@media(max-width:560px){.footer-links{gap:14px}}
