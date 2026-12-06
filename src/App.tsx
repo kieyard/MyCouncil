@@ -195,7 +195,7 @@ function App() {
         </section>
       </main>
 
-      <footer><a className="brand footer-brand" href="#home"><span className="brand-mark">m</span><span>MyCouncil</span></a><span>Independent helper · Walsall pilot</span><a href="https://go.walsall.gov.uk/" target="_blank" rel="noreferrer">Walsall Council website ↗</a></footer>
+      <footer><a className="brand footer-brand" href="#home"><span className="brand-mark">m</span><span>MyCouncil</span></a><span>Independent helper · Walsall pilot</span><div className="footer-links"><a href="https://github.com/kieyard/MyCouncil/issues/new?template=bug_report.yml" target="_blank" rel="noreferrer">Report a bug ↗</a><a href="https://go.walsall.gov.uk/" target="_blank" rel="noreferrer">Walsall Council website ↗</a></div></footer>
 
       {selected && (
         <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}>
