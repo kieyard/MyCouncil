@@ -210,7 +210,7 @@ function App() {
       setPostcodeArea(null)
       setAreaStatus('unknown')
       setActiveCouncilId(null)
-      setAreaMessage(error instanceof Error ? error.message : 'Postcode lookup failed. You can still choose the Walsall pilot directory manually.')
+      setAreaMessage(error instanceof Error ? error.message : 'Postcode lookup failed. Please check the postcode and try again.')
     } finally {
       setLookingUp(false)
     }
@@ -255,13 +255,6 @@ function App() {
     }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 })
   }
 
-  function useWalsallManually() {
-    setAreaStatus('walsall')
-    setActiveCouncilId('walsall')
-    setDetectedCouncil('')
-    setPostcodeArea(null)
-    setAreaMessage('You have chosen the Walsall pilot directory manually. Check that Walsall Council is responsible for the location before using a service.')
-  }
 
   async function copyReport() {
     try {
@@ -328,7 +321,6 @@ function App() {
               {postcodeArea.parish && <div className="authority-row"><span>Parish / town council area</span><b>{postcodeArea.parish}</b></div>}
               <p>{postcodeArea.structure === 'two-tier' ? 'This is a two-tier area. District and county councils share responsibilities; the correct organisation depends on the service.' : postcodeArea.structure === 'single-tier' ? 'This appears to be a single-tier local authority area. Some services may still be provided by regional or joint authorities.' : 'The postcode service returned partial authority information. Check the council website before reporting.'}</p>
             </div>}
-            {areaStatus !== 'walsall' && <button className="area-manual" type="button" onClick={useWalsallManually}>Continue with Walsall pilot directory</button>}
             <p className="area-privacy">Location is optional. If you allow it, your browser coordinates are used to find a nearby postcode through Postcodes.io; the coordinates are not saved by MyCouncil. You can also enter a postcode instead. Your council choice is saved in this browser so it is remembered next time.</p>
           </form>
         </section>
@@ -363,7 +355,7 @@ function App() {
                 ))}
               </div>
             )}
-          </> : <div className="area-not-supported"><strong>{areaStatus === 'other' ? `We haven't added ${detectedCouncil} yet.` : 'Council lookup has not confirmed your area.'}</strong><p>{areaStatus === 'other' ? 'To avoid sending you to the wrong council, Walsall-specific services and bin information are hidden. You can still use the general journey tools while we build support for more councils.' : 'Check the postcode or use the manual Walsall pilot option if Walsall Council is responsible for the location.'}</p></div>}
+          </> : <div className="area-not-supported"><strong>{areaStatus === 'other' ? `We haven't added ${detectedCouncil} yet.` : 'Council lookup has not confirmed your area.'}</strong><p>{areaStatus === 'other' ? 'To avoid sending you to the wrong council, Walsall-specific services and bin information are hidden. You can still use the general journey tools while we build support for more councils.' : 'Check the postcode and try again to identify the council covering your area.'}</p></div>}
         </section>
 
         {activeCouncilId && pack?.binCollection && <BinReminders config={pack.binCollection} councilId={activeCouncilId} />}
