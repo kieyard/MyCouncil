@@ -294,3 +294,18 @@ footer>a:last-child{color:#536e61;text-decoration:none;font-weight:600}
 .liveroad-test-blocked{border-color:#e8d8c9;background:#fffdfa}
 .liveroad-test-error{border-color:#e8d8c9}
 @media(max-width:560px){.liveroad-test{grid-template-columns:1fr;padding:14px}.liveroad-test>button{width:100%}}
+
+
+/* LiveRoad record inspection */
+.liveroad-structured-list{margin-top:1rem;padding-top:1rem;border-top:1px solid #dce5df}
+.liveroad-structured-list>button{margin:.45rem 0 .75rem;padding:.65rem .9rem;border:1px solid #b8c9bf;border-radius:9px;background:#fff;color:#18352f;font:inherit;font-weight:700;cursor:pointer}
+.liveroad-analysis-summary{font-size:.88rem;color:#52675e;margin:.45rem 0}
+.liveroad-structured-list ol{padding-left:1.35rem;display:grid;gap:.65rem}
+.liveroad-entry{padding:.75rem .85rem;border:1px solid #dce5df;border-radius:10px;background:#fff}
+.liveroad-entry strong{display:block;font-size:.92rem}
+.liveroad-entry p{margin:.4rem 0;font-size:.86rem;line-height:1.5;color:#52675e;overflow-wrap:anywhere}
+.liveroad-entry span,.liveroad-entry a{display:block;margin-top:.3rem;font-size:.8rem;overflow-wrap:anywhere}
+.liveroad-entry-section58{background:#f5f5f1;border-left:3px solid #9aa69d}
+.liveroad-entry-potentialWorks{background:#f2f8f3;border-left:3px solid #477a5e}
+.liveroad-entry-other{background:#fffaf0;border-left:3px solid #c6a35c}
+@media(max-width:640px){.liveroad-entry{padding:.65rem}.liveroad-structured-list>button{width:100%}}
