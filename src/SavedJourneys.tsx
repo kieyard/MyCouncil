@@ -88,7 +88,7 @@ function SavedJourneys() {
   const [destination, setDestination] = useState('')
   const [mode, setMode] = useState<Journey['mode']>('driving')
   const [privacyMessage, setPrivacyMessage] = useState('')
-  const [aurouteOpenId, setAurouteOpenId] = useState<string | null>(null)
+  const [liveRoadOpenId, setLiveRoadOpenId] = useState<string | null>(null)
 
   useEffect(() => {
     try {
@@ -122,14 +122,14 @@ function SavedJourneys() {
     setPrivacyMessage('All saved journeys have been cleared from this browser.')
   }
 
-  async function checkInAuroute(journey: Journey) {
-    const routeText = `${journey.origin} to ${journey.destination}`
-    setAurouteOpenId((current) => current === journey.id ? null : journey.id)
+  async function checkInLiveRoad(journey: Journey) {
+    const routeText = `${journey.origin}\n${journey.destination}`
+    setLiveRoadOpenId((current) => current === journey.id ? null : journey.id)
     try {
       await navigator.clipboard.writeText(routeText)
-      setPrivacyMessage('Your start and destination have been copied. In the Auroute map, paste a place or road into its search to inspect the area. The route itself is not transferred automatically.')
+      setPrivacyMessage('Your start and destination have been copied on separate lines. Open LiveRoad, choose Route, then paste each address into its matching field. The route is not transferred automatically.')
     } catch {
-      setPrivacyMessage(`Auroute is ready below. Copy these locations into its map search: ${routeText}`)
+      setPrivacyMessage(`Open LiveRoad and enter these two locations separately: ${journey.origin} → ${journey.destination}`)
     }
   }
 
@@ -155,15 +155,15 @@ function SavedJourneys() {
           <div className="journey-card-top"><strong>{journey.name}</strong><button type="button" className="journey-remove" onClick={() => removeJourney(journey.id)}>Remove</button></div>
           <div className="journey-stops"><span><i />{journey.origin}</span><span><i />{journey.destination}</span></div>
           <span className="journey-mode">{journey.mode}</span>
-          <div className="journey-alerts"><button type="button" onClick={() => void checkInAuroute(journey)}>{aurouteOpenId === journey.id ? "Hide Auroute map" : "Check disruption in Auroute ↗"}</button><a href={ROADWORKS_URL} target="_blank" rel="noreferrer">Open one.network ↗</a><a href={googleMapsUrl(journey)} target="_blank" rel="noreferrer">View full route in Google Maps ↗</a></div>
-          <p className="journey-status"><strong>Auroute disruption check:</strong> the public map includes English streetworks and motorway / major A-road closures. MyCouncil copies your journey locations so you can search them in Auroute. It does not currently transfer or overlay your complete route automatically.</p>
-          {aurouteOpenId === journey.id && <div className="auroute-embed-panel"><div className="auroute-embed-heading"><div><strong>Auroute public network map</strong><span>Public map · no resident account required according to Auroute</span></div><a href="https://auroute.uk/map/" target="_blank" rel="noreferrer">Open public map ↗</a></div><p>Your journey locations have been copied. Open the public map and paste a road, place or postcode into its search. Switch on Streetworks and Closures / Diversions as needed. The map currently needs to open in its own tab because its embedded app view is presenting a sign-in screen. MyCouncil cannot yet import the roadworks records or automatically match them to your route.</p></div>}
+          <div className="journey-alerts"><button type="button" onClick={() => void checkInLiveRoad(journey)}>{liveRoadOpenId === journey.id ? "Hide LiveRoad details" : "Check disruption in LiveRoad ↗"}</button><a href={ROADWORKS_URL} target="_blank" rel="noreferrer">Open one.network ↗</a><a href={googleMapsUrl(journey)} target="_blank" rel="noreferrer">View full route in Google Maps ↗</a></div>
+          <p className="journey-status"><strong>LiveRoad disruption check:</strong> use LiveRoad's public map to inspect roadworks and closures. MyCouncil copies your start and destination separately so you can enter them in LiveRoad's Route tool. It does not currently transfer or overlay your complete route automatically.</p>
+          {liveRoadOpenId === journey.id && <div className="liveroad-panel"><div className="liveroad-heading"><div><strong>LiveRoad public roadworks map</strong><span>Browse the map without creating an account; sign-in is for saved places and commute alerts</span></div><a href="https://liveroad.app/app" target="_blank" rel="noreferrer">Open LiveRoad map ↗</a></div><p>Your start and destination have been copied on separate lines. In LiveRoad, select <strong>Route</strong>, paste the start address into Starting point and the destination into Destination, then choose Get Route. You can also use the map's filters for active or planned works. MyCouncil does not receive LiveRoad data or automatically verify whether a work affects your exact journey.</p></div>}
         </article>)}
         {journeys.length > 0 && <button type="button" className="journey-clear" onClick={clearJourneys}>Clear all saved journeys</button>}
       </div>
     </div>
     {privacyMessage && <p className="journey-feedback" role="status">{privacyMessage}</p>}
-    <p className="journey-footnote">MyCouncil does not send your saved journeys to one.network automatically. When you choose to open an external map or geocoder, those providers receive the information you enter or search for. Auroute is an external service. MyCouncil does not receive its map data or verify whether a reported work affects your exact route. Address suggestions © OpenStreetMap contributors, via Photon.</p>
+    <p className="journey-footnote">MyCouncil does not send your saved journeys to one.network automatically. When you choose to open an external map or geocoder, those providers receive the information you enter or search for. LiveRoad is an external service. MyCouncil does not receive its map data or verify whether a reported work affects your exact route. Address suggestions © OpenStreetMap contributors, via Photon.</p>
   </section>
 }
 
