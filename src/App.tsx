@@ -56,12 +56,28 @@ function App() {
   const [draft, setDraft] = useState<Draft>(emptyDraft)
   const [copied, setCopied] = useState(false)
   const [postcode, setPostcode] = useState('')
-  const [areaStatus, setAreaStatus] = useState<AreaStatus>('walsall')
-  const [activeCouncilId, setActiveCouncilId] = useState<'walsall' | 'sandwell' | null>('walsall')
+  const [activeCouncilId, setActiveCouncilId] = useState<'walsall' | 'sandwell' | null>(() => {
+    try {
+      const saved = localStorage.getItem('mycouncil-selected-council')
+      if (saved === 'sandwell' || saved === 'walsall') return saved
+      if (saved === 'none') return null
+    } catch { /* local storage may be unavailable */ }
+    return 'walsall'
+  })
+  const [areaStatus, setAreaStatus] = useState<AreaStatus>(() => activeCouncilId ?? 'unknown')
   const [detectedCouncil, setDetectedCouncil] = useState('')
   const [areaMessage, setAreaMessage] = useState('Walsall is the current pilot area. Check a postcode to see whether this directory covers your address.')
   const [lookingUp, setLookingUp] = useState(false)
+  const [locating, setLocating] = useState(false)
   const [postcodeArea, setPostcodeArea] = useState<PostcodeArea | null>(null)
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('mycouncil-selected-council', activeCouncilId ?? 'none')
+    } catch {
+      // The council choice remains available for this session if storage is disabled.
+    }
+  }, [activeCouncilId])
 
   useEffect(() => {
     if (!activeCouncilId) {
@@ -132,9 +148,8 @@ function App() {
       : selected.route.url
     : '#'
 
-  async function lookupPostcode(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const cleaned = postcode.trim().toUpperCase().replace(/\\s+/g, '')
+  async function lookupPostcodeValue(value: string) {
+    const cleaned = value.trim().toUpperCase().replace(/\\s+/g, '')
     if (!cleaned) {
       setAreaMessage('Enter a UK postcode to check the relevant council area.')
       return
@@ -148,10 +163,10 @@ function App() {
         status: number
         error?: string
         result?: {
-        postcode?: string; country?: string; admin_district?: string | null; admin_county?: string | null
-        admin_ward?: string | null; parish?: string | null
-        codes?: { admin_district?: string | null; admin_county?: string | null }
-      }
+          postcode?: string; country?: string; admin_district?: string | null; admin_county?: string | null
+          admin_ward?: string | null; parish?: string | null
+          codes?: { admin_district?: string | null; admin_county?: string | null }
+        }
       }
       if (!response.ok || data.status !== 200 || !data.result?.admin_district) {
         throw new Error(data.error || 'That postcode could not be found. Check it and try again.')
@@ -199,6 +214,45 @@ function App() {
     } finally {
       setLookingUp(false)
     }
+  }
+
+  async function lookupPostcode(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    await lookupPostcodeValue(postcode)
+  }
+
+  async function useMyLocation() {
+    if (!navigator.geolocation) {
+      setAreaMessage('Location is not available in this browser. You can enter a postcode instead.')
+      return
+    }
+    setLocating(true)
+    setAreaMessage('Waiting for your browser location permission…')
+    navigator.geolocation.getCurrentPosition(async (position) => {
+      try {
+        const response = await fetch(`https://api.postcodes.io/postcodes?lon=${position.coords.longitude}&lat=${position.coords.latitude}`)
+        const data = await response.json() as {
+          status: number
+          error?: string
+          result?: { postcode?: string }[]
+        }
+        const nearestPostcode = data.result?.[0]?.postcode
+        if (!response.ok || data.status !== 200 || !nearestPostcode) {
+          throw new Error(data.error || 'We could not find a nearby postcode. Please enter one instead.')
+        }
+        setPostcode(nearestPostcode)
+        await lookupPostcodeValue(nearestPostcode)
+      } catch (error) {
+        setAreaMessage(error instanceof Error ? error.message : 'Location lookup failed. Please enter a postcode instead.')
+      } finally {
+        setLocating(false)
+      }
+    }, (error) => {
+      setLocating(false)
+      setAreaMessage(error.code === error.PERMISSION_DENIED
+        ? 'Location permission was declined. You can still enter a postcode to find your council.'
+        : 'We could not get your location. Check your device settings or enter a postcode instead.')
+    }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 })
   }
 
   function useWalsallManually() {
@@ -254,14 +308,17 @@ function App() {
           <div className="area-copy">
             <p className="eyebrow">FIND YOUR COUNCIL</p>
             <h2 id="area-title">Which council covers your postcode?</h2>
-            <p>Enter a UK postcode to check its local authority. We only look it up when you press the button.</p>
+            <p>Use your device location or enter a UK postcode to identify the local authority.</p>
           </div>
           <form className="area-lookup" onSubmit={lookupPostcode}>
             <label htmlFor="council-postcode">UK postcode</label>
             <div className="area-input-row">
               <input id="council-postcode" value={postcode} onChange={(event) => setPostcode(event.target.value)} placeholder="e.g. WS1 1TP" autoComplete="postal-code" />
-              <button type="submit" disabled={lookingUp}>{lookingUp ? 'Checking…' : 'Find my council'}</button>
+              <button type="submit" disabled={lookingUp || locating}>{lookingUp ? 'Checking…' : 'Find my council'}</button>
             </div>
+            <button className="area-location-button" type="button" onClick={useMyLocation} disabled={lookingUp || locating}>
+              {locating ? 'Finding your location…' : '◎ Use my location'}
+            </button>
             <p className={areaStatus === 'other' ? 'area-status area-status-warning' : 'area-status'} role="status" aria-live="polite">{areaMessage}</p>
             {postcodeArea && <div className="authority-summary" aria-label="Local authority details">
               <strong>Authorities identified</strong>
@@ -272,7 +329,7 @@ function App() {
               <p>{postcodeArea.structure === 'two-tier' ? 'This is a two-tier area. District and county councils share responsibilities; the correct organisation depends on the service.' : postcodeArea.structure === 'single-tier' ? 'This appears to be a single-tier local authority area. Some services may still be provided by regional or joint authorities.' : 'The postcode service returned partial authority information. Check the council website before reporting.'}</p>
             </div>}
             {areaStatus !== 'walsall' && <button className="area-manual" type="button" onClick={useWalsallManually}>Continue with Walsall pilot directory</button>}
-            <p className="area-privacy">Postcode lookup is provided by Postcodes.io. Your postcode is sent to that service for the lookup; MyCouncil does not save it.</p>
+            <p className="area-privacy">Location is optional. If you allow it, your browser coordinates are used to find a nearby postcode through Postcodes.io; the coordinates are not saved by MyCouncil. You can also enter a postcode instead. Your council choice is saved in this browser so it is remembered next time.</p>
           </form>
         </section>
 
