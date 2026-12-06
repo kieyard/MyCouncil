@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from 'react'
+import { useState } from 'react'
 
 const pages = [
   { council: 'Walsall', url: 'https://liveroad.app/roadworks/walsall-metropolitan-borough-council' },
@@ -6,16 +6,6 @@ const pages = [
 ] as const
 
 type RecordItem = { name: string; kind: 'section58' | 'potentialWorks' | 'other' }
-type DataRow = Record<string, unknown>
-type ImportResult = {
-  fileName: string
-  format: string
-  rowCount: number
-  fields: string[]
-  detected: { location: string[]; dates: string[]; status: string[]; coordinates: string[]; references: string[] }
-  samples: DataRow[]
-  errors: string[]
-}
 type Result = {
   council: string
   status: 'success' | 'blocked' | 'error'
@@ -29,73 +19,12 @@ type Result = {
   scripts?: string[]
 }
 
-function parseCsv(text: string): DataRow[] {
-  const rows: string[][] = []
-  let row: string[] = []
-  let cell = ''
-  let quoted = false
-  for (let i = 0; i < text.length; i++) {
-    const char = text[i]
-    if (char === '"') {
-      if (quoted && text[i + 1] === '"') { cell += '"'; i++ }
-      else quoted = !quoted
-    } else if (char === ',' && !quoted) {
-      row.push(cell); cell = ''
-    } else if ((char === '\n' || char === '\r') && !quoted) {
-      if (char === '\r' && text[i + 1] === '\n') i++
-      row.push(cell); rows.push(row); row = []; cell = ''
-    } else cell += char
-  }
-  if (cell.length || row.length) { row.push(cell); rows.push(row) }
-  const headers = (rows.shift() || []).map((value, index) => value.trim() || `column_${index + 1}`)
-  return rows.filter((values) => values.some((value) => value.trim())).map((values) =>
-    Object.fromEntries(headers.map((header, index) => [header, values[index] ?? ''])))
-}
-
-function normaliseJson(value: unknown): DataRow[] {
-  if (Array.isArray(value)) return value.filter((item): item is DataRow => !!item && typeof item === 'object' && !Array.isArray(item))
-  if (!value || typeof value !== 'object') return []
-  const object = value as Record<string, unknown>
-  if (object.type === 'FeatureCollection' && Array.isArray(object.features)) {
-    return object.features.map((feature) => {
-      const f = feature as Record<string, unknown>
-      return { ...((f.properties && typeof f.properties === 'object') ? f.properties as DataRow : {}), geometry: f.geometry ?? null }
-    })
-  }
-  if (object.type === 'Feature') {
-    return [{ ...((object.properties && typeof object.properties === 'object') ? object.properties as DataRow : {}), geometry: object.geometry ?? null }]
-  }
-  for (const key of ['features', 'records', 'data', 'items', 'results', 'works']) {
-    if (Array.isArray(object[key])) return normaliseJson(object[key])
-  }
-  return [object]
-}
-
-function analyseRows(rows: DataRow[], fileName: string, format: string): ImportResult {
-  const fields = Array.from(new Set(rows.flatMap((row) => Object.keys(row))))
-  const match = (pattern: RegExp) => fields.filter((field) => pattern.test(field))
-  const detected = {
-    location: match(/street|road|location|address|place|town|highway/i),
-    dates: match(/date|start|end|from|to|duration|time/i),
-    status: match(/status|state|progress|traffic.?management|closure|impact|severity/i),
-    coordinates: match(/lat|lon|lng|coord|geometry|easting|northing|shape/i),
-    references: match(/permit|reference|work.?id|notice|record.?id|usrn/i),
-  }
-  const errors = rows.length ? [] : ['No tabular records were found in this file.']
-  if (!detected.location.length) errors.push('No obvious road or location field was detected.')
-  if (!detected.dates.length) errors.push('No obvious date field was detected.')
-  if (!detected.coordinates.length) errors.push('No obvious coordinate or geometry field was detected.')
-  return { fileName, format, rowCount: rows.length, fields, detected, samples: rows.slice(0, 5), errors }
-}
-
 function RoadworksTest() {
   const [testing, setTesting] = useState(false)
   const [results, setResults] = useState<Result[]>([])
   const [message, setMessage] = useState('')
   const [mapProbe, setMapProbe] = useState<{ status: string; title: string; scripts: string[]; links: string[]; endpoints: string[]; note: string } | null>(null)
   const [probingMap, setProbingMap] = useState(false)
-  const [importResult, setImportResult] = useState<ImportResult | null>(null)
-  const [importing, setImporting] = useState(false)
 
   async function runTests() {
     setTesting(true)
@@ -256,7 +185,7 @@ function RoadworksTest() {
       <p className="liveroad-test-note">No user file, account, saved journey or backend is involved. The inspection reads public web assets only; any future data integration will be checked against its published access terms.</p>
     </section>
     {message && <p className="journey-feedback" role="status">{message}</p>}
-    <p className="journey-footnote">Testing only. No account or backend is used by MyCouncil. The browser contacts LiveRoad only when you run the page test or open its map, and imported files stay on this device.</p>
+    <p className="journey-footnote">Testing only. No account or backend is used by MyCouncil. The browser contacts LiveRoad only when you run one of the tests.</p>
   </main>
 }
 
