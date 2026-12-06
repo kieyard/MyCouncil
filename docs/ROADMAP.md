@@ -12,7 +12,7 @@
 ## Phase 1 — Walsall reporting MVP
 - [x] Build responsive application shell.
 - [x] Implement issue search and category browsing.
-- [ ] Implement postcode-based council selection; retain manual selection/fallback.
+- [x] Implement postcode-based council lookup with manual Walsall pilot fallback.
 - [x] Add Walsall service JSON and initial curated service routes.
 - [x] Build guided service/report flows for the initial issue types.
 - [x] Add typed location/details to report drafts.
