@@ -12,6 +12,20 @@ type Suggestion = { label: string; lat: number; lon: number }
 
 const STORAGE_KEY = 'mycouncil-saved-journeys'
 const ROADWORKS_URL = 'https://one.network/'
+const LIVEROAD_COUNCIL_PAGES = [
+  { council: 'Walsall', url: 'https://liveroad.app/roadworks/walsall-metropolitan-borough-council' },
+  { council: 'Sandwell', url: 'https://liveroad.app/roadworks/sandwell-metropolitan-borough-council' },
+] as const
+
+type LiveRoadTestResult = {
+  council: string
+  status: 'success' | 'blocked' | 'error'
+  message: string
+  title?: string
+  contentType?: string
+  textLength?: number
+  preview?: string
+}
 
 function AddressAutocomplete({ label, value, onChange, onSelect, required = false }: {
   label: string
@@ -89,6 +103,8 @@ function SavedJourneys() {
   const [mode, setMode] = useState<Journey['mode']>('driving')
   const [privacyMessage, setPrivacyMessage] = useState('')
   const [liveRoadOpenId, setLiveRoadOpenId] = useState<string | null>(null)
+  const [liveRoadTesting, setLiveRoadTesting] = useState(false)
+  const [liveRoadTestResults, setLiveRoadTestResults] = useState<LiveRoadTestResult[]>([])
 
   useEffect(() => {
     try {
@@ -106,6 +122,31 @@ function SavedJourneys() {
     }
     catch { setPrivacyMessage('Browser storage is unavailable. Your journeys may not be saved after you close this page.') }
   }, [journeys, loaded])
+
+  async function testLiveRoadBrowserAccess() {
+    setLiveRoadTesting(true)
+    setLiveRoadTestResults([])
+    const results: LiveRoadTestResult[] = []
+
+    for (const page of LIVEROAD_COUNCIL_PAGES) {
+      const controller = new AbortController()
+      const timeout = window.setTimeout(() => controller.abort(), 15000)
+      try {
+        const response = await fetch(page.url, { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store', signal: controller.signal, headers: { Accept: 'text/html' } })
+        const html = await response.text()
+        const parsed = new DOMParser().parseFromString(html, 'text/html')
+        const pageText = (parsed.body?.innerText || parsed.body?.textContent || '').replace(/\s+/g, ' ').trim()
+        results.push({ council: page.council, status: response.ok ? 'success' : 'error', message: response.ok ? 'The browser can read this public page.' : 'The page responded with HTTP ' + response.status + '.', title: parsed.title || '(No page title returned)', contentType: response.headers.get('content-type') || 'Not supplied', textLength: pageText.length, preview: pageText.slice(0, 1000) || 'The response contained no readable page text.' })
+      } catch (error) {
+        const timedOut = error instanceof DOMException && error.name === 'AbortError'
+        results.push({ council: page.council, status: 'blocked', message: timedOut ? 'The request timed out. The page may be blocking browser access or responding too slowly.' : 'The browser could not read this page. This is commonly caused by cross-origin (CORS) restrictions, but may also be a network error.' })
+      } finally {
+        window.clearTimeout(timeout)
+      }
+      setLiveRoadTestResults([...results])
+    }
+    setLiveRoadTesting(false)
+  }
 
   function addJourney(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -140,6 +181,24 @@ function SavedJourneys() {
 
   return <section className="journeys-section" id="journeys">
     <div className="journeys-heading"><div><p className="eyebrow">YOUR REGULAR ROUTES</p><h2>Keep an eye on<br />the way ahead.</h2></div><p>Save journeys such as Home to work, school or the shops. Your saved routes stay in this browser; MyCouncil does not create an account or upload them.</p></div>
+    <div className="liveroad-test">
+      <div>
+        <strong>Help us test LiveRoad data access</strong>
+        <p>This checks whether your browser can read the public Walsall and Sandwell roadworks pages directly. It does not save or send your journeys.</p>
+      </div>
+      <button type="button" onClick={() => void testLiveRoadBrowserAccess()} disabled={liveRoadTesting}>{liveRoadTesting ? "Testing council pages…" : "Test LiveRoad data access"}</button>
+      {liveRoadTestResults.length > 0 && <div className="liveroad-test-results" aria-live="polite">
+        {liveRoadTestResults.map((result) => <article className={"liveroad-test-result liveroad-test-" + result.status} key={result.council}>
+          <strong>{result.council}: {result.status === "success" ? "Browser access works" : result.status === "blocked" ? "Browser could not access page" : "Page returned an error"}</strong>
+          <p>{result.message}</p>
+          {result.title && <p><b>Page:</b> {result.title}</p>}
+          {result.contentType && <p><b>Content type:</b> {result.contentType}</p>}
+          {typeof result.textLength === "number" && <p><b>Readable text:</b> {result.textLength.toLocaleString()} characters</p>}
+          {result.preview && <details><summary>Show returned page text</summary><p className="liveroad-test-preview">{result.preview}</p></details>}
+        </article>)}
+      </div>}
+      <p className="liveroad-test-note">A successful test means the browser can read the page, not that it contains a complete machine-readable feed. We will inspect the returned content before building route matching.</p>
+    </div>
     <div className="journeys-layout">
       <form className="journey-form" onSubmit={addJourney}>
         <h3>Add a regular journey</h3>
