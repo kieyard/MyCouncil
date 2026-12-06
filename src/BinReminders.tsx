@@ -37,7 +37,8 @@ function localDateToIcs(date: string) {
 
 type BinCollectionConfig = { lookup?: { type: 'external' | 'manual'; url?: string; label?: string; instructions?: string }; binTypes?: string[] }
 
-function BinReminders({ config }: { config?: BinCollectionConfig }) {
+function BinReminders({ config, councilId }: { config?: BinCollectionConfig; councilId: string }) {
+  const storageKey = councilId === 'walsall' ? STORAGE_KEY : `${STORAGE_KEY}-${councilId}`
   const binTypes = config?.binTypes?.length ? config.binTypes : DEFAULT_BIN_TYPES
   const lookup = config?.lookup
   const [schedules, setSchedules] = useState<BinSchedule[]>([])
@@ -48,7 +49,7 @@ function BinReminders({ config }: { config?: BinCollectionConfig }) {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY)
+      const saved = localStorage.getItem(storageKey)
       if (saved) setSchedules(JSON.parse(saved) as BinSchedule[])
     } catch {
       setSchedules([])
@@ -59,12 +60,12 @@ function BinReminders({ config }: { config?: BinCollectionConfig }) {
   useEffect(() => {
     if (!loaded) return
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(schedules))
+      localStorage.setItem(storageKey, JSON.stringify(schedules))
       window.dispatchEvent(new Event('mycouncil-storage-change'))
     } catch {
       // Schedules remain available in this session if storage is unavailable.
     }
-  }, [schedules, loaded])
+  }, [schedules, loaded, storageKey])
 
   const sortedSchedules = useMemo(
     () => [...schedules].sort((a, b) => a.nextDate.localeCompare(b.nextDate)),
