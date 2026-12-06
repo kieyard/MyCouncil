@@ -34,7 +34,7 @@ The deployed application is static. The MVP does not send resident profile or re
 - Hosting: GitHub Pages for prototype; reassess terms/hosting before commercial launch
 
 ## Council resolution
-Normalize the entered postcode, query a documented postcode-to-authority source where permitted, and treat the result as a suggestion. Two-tier and boundary responsibilities can be complex. Show the selected council and allow manual correction. If lookup fails, do not block the report journey.
+Normalize the entered postcode and query Postcodes.io for its administrative district/unitary authority, county where applicable, ward, parish/community and GSS codes. Treat this as a geography lookup, not definitive service ownership. In English two-tier areas, display district and county authorities separately; in single-tier areas, identify the principal authority. Show lower parish/community information where available. Service routing must use curated, service-specific responsibility mappings and verified official routes; never infer ownership solely from postcode hierarchy. Keep manual Walsall selection as a fallback. If lookup fails, do not block the general journey tools.
 
 ## Issue resolution
 Search aliases, keywords and category labels against the static catalogue. Use deterministic matching initially. If several services match, ask the resident to clarify rather than silently selecting one. Return official route, required fields, warnings and source metadata.
