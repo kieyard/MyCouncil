@@ -14,6 +14,9 @@
 - [x] Implement issue search and category browsing.
 - [x] Implement postcode-based council lookup with manual Walsall pilot fallback.
 - [x] Display principal authority tiers, ward and parish information where returned by postcode data.
+- [x] Define a reusable service responsibility model separate from reporting routes.
+- [x] Add Walsall service-level responsibility records with verified/conditional status and source links.
+- [x] Show the responsible organisation and ownership caveats in each service detail.
 - [ ] Add verified service-by-service responsibility mappings for two-tier areas before routing residents to additional councils.
 - [x] Add Walsall service JSON and initial curated service routes.
 - [x] Build guided service/report flows for the initial issue types.
