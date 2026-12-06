@@ -1,0 +1,48 @@
+name: Bug report
+description: Tell us about something that is not working correctly in MyCouncil.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve MyCouncil. Please do not include personal information, private addresses, passwords, or details about a real council report.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong?
+      description: Describe the problem you experienced.
+      placeholder: I tried to… but…
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do before it happened?
+      description: List the steps that led to the problem, if you can remember.
+      placeholder: |
+        1. I opened…
+        2. I selected…
+        3. I clicked…
+    validations:
+      required: false
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: false
+  - type: input
+    id: page
+    attributes:
+      label: Which page or feature were you using?
+      placeholder: e.g. Bin reminders, saved journeys, stray dogs
+    validations:
+      required: false
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: e.g. Chrome on Android, Safari on iPhone
+    validations:
+      required: false
