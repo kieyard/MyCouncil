@@ -27,6 +27,8 @@ type Draft = { location: string; description: string; when: string; extra: strin
 type AreaStatus = 'walsall' | 'sandwell' | 'other' | 'unknown'
 type PostcodeArea = {
   postcode: string
+  latitude: number | null
+  longitude: number | null
   country: string
   district: string | null
   districtCode: string | null
@@ -136,8 +138,11 @@ function App() {
         '',
         'Description:',
         draft.description || 'Please add a description.',
-        draft.extra ? `\\nAdditional details:\\n${draft.extra}` : '',
-      ].filter(Boolean).join('\\n')
+        draft.extra ? `\
+Additional details:\
+${draft.extra}` : '',
+      ].filter(Boolean).join('\
+')
     : ''
 
   const canPrepareReport = Boolean(selected && (selected.route.emailTo || selected.route.type === 'direct_form'))
@@ -163,7 +168,7 @@ function App() {
         status: number
         error?: string
         result?: {
-          postcode?: string; country?: string; admin_district?: string | null; admin_county?: string | null
+          postcode?: string; latitude?: number; longitude?: number; country?: string; admin_district?: string | null; admin_county?: string | null
           admin_ward?: string | null; parish?: string | null
           codes?: { admin_district?: string | null; admin_county?: string | null }
         }
@@ -180,6 +185,8 @@ function App() {
       const isEnglandTwoTier = Boolean(result.country === 'England' && county && districtCode?.startsWith('E07'))
       const area: PostcodeArea = {
         postcode: result.postcode ?? cleaned,
+        latitude: typeof result.latitude === 'number' ? result.latitude : null,
+        longitude: typeof result.longitude === 'number' ? result.longitude : null,
         country: result.country ?? 'Unknown',
         district,
         districtCode,
@@ -325,7 +332,29 @@ function App() {
           </form>
         </section>
 
-        {postcodeArea && postcodeArea.latitude !== null && postcodeArea.longitude !== null && (\n          <section className="roadworks-map-section" aria-labelledby="roadworks-map-title">\n            <div className="section-heading">\n              <div><p className="eyebrow">LOCAL ROAD CONDITIONS</p><h2 id="roadworks-map-title">Roadworks near {postcodeArea.postcode}</h2></div>\n              <p className="section-aside">LiveRoad's public map, centred on your postcode area.</p>\n            </div>\n            <div style={{ width: '100%', overflow: 'hidden', borderRadius: '18px', border: '1px solid #e5e7eb', background: '#f3f4f6' }}>\n              <iframe\n                src={\x60https://liveroad.app/embed?lat=\x24{postcodeArea.latitude}&lng=\x24{postcodeArea.longitude}&radius=5\x60}\n                title={\x60Live roadworks map near \x24{postcodeArea.postcode}\x60}\n                width="100%"\n                height="500"\n                style={{ display: 'block', width: '100%', border: 0 }}\n                loading="lazy"\n                referrerPolicy="strict-origin-when-cross-origin"\n              />\n            </div>\n            <p className="area-privacy">The map is provided by LiveRoad. Your postcode-derived map coordinates are sent to LiveRoad when the map loads. This displays nearby map information only; it does not check whether a saved journey is affected or provide MyCouncil with roadworks records.</p>\n            <p><a className="text-link" href={\x60https://liveroad.app/app?lat=\x24{postcodeArea.latitude}&lng=\x24{postcodeArea.longitude}\x60} target="_blank" rel="noreferrer">Open the full LiveRoad map ↗</a></p>\n          </section>\n        )}\n\n        <section className="service-section" id="services">
+        {postcodeArea && postcodeArea.latitude !== null && postcodeArea.longitude !== null && (
+          <section className="roadworks-map-section" aria-labelledby="roadworks-map-title">
+            <div className="section-heading">
+              <div><p className="eyebrow">LOCAL ROAD CONDITIONS</p><h2 id="roadworks-map-title">Roadworks near {postcodeArea.postcode}</h2></div>
+              <p className="section-aside">LiveRoad's public map, centred on your postcode area.</p>
+            </div>
+            <div style={{ width: '100%', overflow: 'hidden', borderRadius: '18px', border: '1px solid #e5e7eb', background: '#f3f4f6' }}>
+              <iframe
+                src={`https://liveroad.app/embed?lat=${postcodeArea.latitude}&lng=${postcodeArea.longitude}&radius=5`}
+                title={`Live roadworks map near ${postcodeArea.postcode}`}
+                width="100%"
+                height="500"
+                style={{ display: 'block', width: '100%', border: 0 }}
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
+            <p className="area-privacy">The map is provided by LiveRoad. Your postcode-derived map coordinates are sent to LiveRoad when the map loads. This displays nearby map information only; it does not check whether a saved journey is affected or provide MyCouncil with roadworks records.</p>
+            <p><a className="text-link" href={`https://liveroad.app/app?lat=${postcodeArea.latitude}&lng=${postcodeArea.longitude}`} target="_blank" rel="noreferrer">Open the full LiveRoad map ↗</a></p>
+          </section>
+        )}
+
+        <section className="service-section" id="services">
           <div className="section-heading">
             <div><p className="eyebrow">START HERE</p><h2>What do you need help with?</h2></div>
             <p className="section-aside">Search in your own words, or browse the common issues below.</p>
