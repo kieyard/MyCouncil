@@ -215,3 +215,12 @@ footer>a:last-child{color:#536e61;text-decoration:none;font-weight:600}
 .area-not-supported p{margin:9px 0 0;color:#78857d;font-size:12px;line-height:1.7}
 @media(max-width:800px){.area-section{grid-template-columns:1fr;gap:20px}}
 @media(max-width:560px){.area-section{padding:30px 0}.area-lookup{padding:15px}.area-input-row{flex-direction:column}.area-input-row button{padding:12px}}
+
+
+/* Local authority hierarchy summary */
+.authority-summary{margin-top:14px;padding:13px;background:#f3f6f0;border:1px solid #e2e9df;border-radius:8px}
+.authority-summary>strong{display:block;margin-bottom:9px;color:#3e594b;font-size:11px}
+.authority-row{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-top:1px solid #e2e9df;font-size:10px}
+.authority-row span{color:#78877d}
+.authority-row b{text-align:right;color:#3e594b;font-weight:700}
+.authority-summary>p{margin:9px 0 0;color:#78857d;font-size:10px;line-height:1.6}
