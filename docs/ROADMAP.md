@@ -45,10 +45,13 @@
 - [ ] Establish a regular review process for council service links and routing accuracy.
 
 ## Phase 4 — Neighbouring councils
-- [ ] Choose next authority based on demand and data quality.
-- [ ] Add service pack using the same schema.
-- [ ] Add responsibility rules for county/district/parish and housing providers.
-- [ ] Create repeatable council onboarding and verification checklist.
+- [x] Add Sandwell as the second supported metropolitan borough using the shared service-pack schema.
+- [x] Resolve Sandwell postcodes by GSS code E08000028.
+- [x] Add initial Sandwell reporting routes and service-level responsibility notes.
+- [x] Add Sandwell's own bin-day lookup and separate local reminder storage.
+- [ ] Choose the next authority based on demand and data quality.
+- [ ] Add verified service-by-service responsibility rules for two-tier areas before enabling them.
+- [ ] Create a repeatable council onboarding and verification checklist.
 
 ## Release gates
 Do not label a route verified until its official destination has been opened and checked. Do not promise guaranteed notifications without end-to-end tests on supported platforms. Do not launch publicly until privacy, accessibility, emergency messaging and external links have been reviewed.
