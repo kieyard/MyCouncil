@@ -206,6 +206,9 @@ footer>a:last-child{color:#536e61;text-decoration:none;font-weight:600}
 .area-input-row input{flex:1;min-width:0;border:1px solid #dfe5dc;border-radius:7px;padding:12px;color:#203a31;font-size:12px;text-transform:uppercase}
 .area-input-row button{border:0;border-radius:7px;background:#17483d;color:#fff;padding:0 14px;font-size:11px;font-weight:700;cursor:pointer}
 .area-input-row button:disabled{opacity:.6;cursor:wait}
+.area-location-button{display:inline-flex;align-items:center;gap:7px;margin-top:10px;border:1px solid #d9e2d9;border-radius:7px;background:#f8faf6;color:#476455;padding:10px 13px;font-size:11px;font-weight:700;cursor:pointer}
+.area-location-button:hover{background:#eef4ed}
+.area-location-button:disabled{opacity:.55;cursor:wait}
 .area-status{margin:12px 0 0;color:#62766a;font-size:11px;line-height:1.6}
 .area-status-warning{color:#965b42}
 .area-manual{margin-top:11px;border:1px solid #d9e2d9;border-radius:6px;background:#f8faf6;color:#476455;padding:9px 11px;font-size:10px;font-weight:700;cursor:pointer}
