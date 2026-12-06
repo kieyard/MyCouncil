@@ -28,6 +28,8 @@ type LiveRoadTestResult = {
   relevantLinks?: Array<{ text: string; href: string }>
   dataHints?: string[]
   scriptHints?: string[]
+  structuredItems?: string[]
+  structuredItemCount?: number
 }
 
 function AddressAutocomplete({ label, value, onChange, onSelect, required = false }: {
@@ -151,7 +153,20 @@ function SavedJourneys() {
           ['Permit references', (html.match(/permit|street manager/gi) || []).length],
         ].map(([label, count]) => `${label}: ${count}`)
         const scriptHints = Array.from(parsed.querySelectorAll('script')).map((script) => (script.textContent || '').trim()).filter((script) => /roadwork|closure|permit|street.?manager|geojson|coordinates/i.test(script)).slice(0, 3).map((script) => script.slice(0, 1200))
-        results.push({ council: page.council, status: response.ok ? 'success' : 'error', message: response.ok ? 'The browser can read this public page.' : 'The page responded with HTTP ' + response.status + '.', title: parsed.title || '(No page title returned)', contentType: response.headers.get('content-type') || 'Not supplied', textLength: pageText.length, preview: pageText.slice(0, 1000) || 'The response contained no readable page text.', relevantLinks, dataHints, scriptHints })
+        const structuredItems = Array.from(parsed.querySelectorAll('script[type="application/ld+json"]')).flatMap((script) => {
+          try {
+            const data = JSON.parse(script.textContent || 'null') as { '@type'?: string; '@graph'?: Array<Record<string, unknown>>; itemListElement?: Array<{ name?: string; item?: { name?: string } }> }
+            const candidates = [data, ...(Array.isArray(data?.['@graph']) ? data['@graph'] : [])]
+            return candidates.flatMap((candidate) => {
+              if (candidate['@type'] !== 'ItemList' || !Array.isArray(candidate.itemListElement)) return []
+              return candidate.itemListElement.flatMap((entry) => {
+                const itemName = entry.name || entry.item?.name
+                return typeof itemName === 'string' && itemName.trim() ? [itemName.trim()] : []
+              })
+            })
+          } catch { return [] }
+        })
+        results.push({ council: page.council, status: response.ok ? 'success' : 'error', message: response.ok ? 'The browser can read this public page.' : 'The page responded with HTTP ' + response.status + '.', title: parsed.title || '(No page title returned)', contentType: response.headers.get('content-type') || 'Not supplied', textLength: pageText.length, preview: pageText.slice(0, 1000) || 'The response contained no readable page text.', relevantLinks, dataHints, scriptHints, structuredItems, structuredItemCount: structuredItems.length })
       } catch (error) {
         const timedOut = error instanceof DOMException && error.name === 'AbortError'
         results.push({ council: page.council, status: 'blocked', message: timedOut ? 'The request timed out. The page may be blocking browser access or responding too slowly.' : 'The browser could not read this page. This is commonly caused by cross-origin (CORS) restrictions, but may also be a network error.' })
@@ -212,6 +227,11 @@ function SavedJourneys() {
           {result.preview && <details><summary>Show returned page text</summary><p className="liveroad-test-preview">{result.preview}</p></details>}
           {result.dataHints && <details><summary>Inspect possible data structures</summary><ul>{result.dataHints.map((hint) => <li key={hint}>{hint}</li>)}</ul>
             {result.relevantLinks && result.relevantLinks.length > 0 && <><b>Relevant page links</b><ul>{result.relevantLinks.map((link) => <li key={link.href}><a href={link.href} target="_blank" rel="noreferrer">{link.text || link.href}</a></li>)}</ul></>}
+            {result.structuredItems && result.structuredItems.length > 0 && <div className="liveroad-structured-list">
+              <b>Extracted roadwork entries ({result.structuredItemCount})</b>
+              <button type="button" onClick={() => { void navigator.clipboard.writeText(result.structuredItems!.join('\\n')).then(() => setPrivacyMessage(`Copied ${result.structuredItems!.length} ${result.council} roadwork entries.`)).catch(() => setPrivacyMessage('Clipboard access was unavailable. You can still select the entries below.')) }}>Copy roadwork list</button>
+              <ol>{result.structuredItems.map((item, index) => <li key={index}>{item}</li>)}</ol>
+            </div>}
             {result.scriptHints && result.scriptHints.length > 0 && <><b>Matching embedded script snippets</b>{result.scriptHints.map((snippet, index) => <pre className="liveroad-test-preview" key={index}>{snippet}</pre>)}</>}
           </details>}
         </article>)}
