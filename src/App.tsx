@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { FormEvent, useEffect, useMemo, useState } from 'react'
 import BinReminders from './BinReminders'
 import SavedJourneys from './SavedJourneys'
 import LocalDataControls from './LocalDataControls'
@@ -23,6 +23,7 @@ type CouncilPack = {
   services: Service[]
 }
 type Draft = { location: string; description: string; when: string; extra: string }
+type AreaStatus = 'walsall' | 'other' | 'unknown'
 
 const emptyDraft: Draft = { location: '', description: '', when: '', extra: '' }
 const categories: Record<string, string> = {
@@ -42,6 +43,11 @@ function App() {
   const [selected, setSelected] = useState<Service | null>(null)
   const [draft, setDraft] = useState<Draft>(emptyDraft)
   const [copied, setCopied] = useState(false)
+  const [postcode, setPostcode] = useState('')
+  const [areaStatus, setAreaStatus] = useState<AreaStatus>('walsall')
+  const [detectedCouncil, setDetectedCouncil] = useState('')
+  const [areaMessage, setAreaMessage] = useState('Walsall is the current pilot area. Check a postcode to see whether this directory covers your address.')
+  const [lookingUp, setLookingUp] = useState(false)
 
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}data/councils/walsall.json?v=20261205-3`)
@@ -76,14 +82,14 @@ function App() {
   }, [draft, selected])
 
   const filtered = useMemo(() => {
-    if (!pack) return []
+    if (!pack || areaStatus !== 'walsall') return []
     const term = query.trim().toLowerCase()
     return pack.services.filter((service) => {
       const categoryMatch = category === 'all' || service.category === category
       const searchable = [service.title, service.serviceLabel, ...service.aliases].join(' ').toLowerCase()
       return categoryMatch && (!term || searchable.includes(term))
     })
-  }, [pack, query, category])
+  }, [pack, query, category, areaStatus])
 
   const reportText = selected
     ? [
@@ -93,17 +99,61 @@ function App() {
         '',
         'Description:',
         draft.description || 'Please add a description.',
-        draft.extra ? `\nAdditional details:\n${draft.extra}` : '',
-      ].filter(Boolean).join('\n')
+        draft.extra ? `\\nAdditional details:\\n${draft.extra}` : '',
+      ].filter(Boolean).join('\\n')
     : ''
 
-  const canPrepareReport = Boolean(selected && (selected.route.emailTo || selected.route.type === "direct_form"))
+  const canPrepareReport = Boolean(selected && (selected.route.emailTo || selected.route.type === 'direct_form'))
 
   const officialRouteUrl = selected
     ? selected.route.emailTo
       ? `mailto:${selected.route.emailTo}?subject=${encodeURIComponent(`MyCouncil report: ${selected.title}`)}&body=${encodeURIComponent(reportText)}`
       : selected.route.url
     : '#'
+
+  async function lookupPostcode(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const cleaned = postcode.trim().toUpperCase().replace(/\\s+/g, '')
+    if (!cleaned) {
+      setAreaMessage('Enter a UK postcode to check the relevant council area.')
+      return
+    }
+    setLookingUp(true)
+    setAreaMessage('Checking the postcode…')
+    setDetectedCouncil('')
+    try {
+      const response = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(cleaned)}`)
+      const data = await response.json() as {
+        status: number
+        error?: string
+        result?: { admin_district?: string; admin_district_code?: string; country?: string }
+      }
+      if (!response.ok || data.status !== 200 || !data.result?.admin_district) {
+        throw new Error(data.error || 'That postcode could not be found. Check it and try again.')
+      }
+      const council = data.result.admin_district
+      setDetectedCouncil(council)
+      if (council.toLowerCase().includes('walsall')) {
+        setAreaStatus('walsall')
+        setAreaMessage(`This postcode is in ${council}. The Walsall pilot directory is available for this area.`)
+      } else {
+        setAreaStatus('other')
+        setSelected(null)
+        setAreaMessage(`This postcode is in ${council}. MyCouncil does not have a verified service directory for this council yet.`)
+      }
+    } catch (error) {
+      setAreaStatus('unknown')
+      setAreaMessage(error instanceof Error ? error.message : 'Postcode lookup failed. You can still choose the Walsall pilot directory manually.')
+    } finally {
+      setLookingUp(false)
+    }
+  }
+
+  function useWalsallManually() {
+    setAreaStatus('walsall')
+    setDetectedCouncil('')
+    setAreaMessage('You have chosen the Walsall pilot directory manually. Check that Walsall Council is responsible for the location before using a service.')
+  }
 
   async function copyReport() {
     try {
@@ -126,7 +176,7 @@ function App() {
         <a className="brand" href="#home" onClick={() => setSelected(null)} aria-label="MyCouncil home">
           <span className="brand-mark">m</span><span>MyCouncil</span>
         </a>
-        <span className="council-chip">Pilot area · Walsall</span>
+        <span className="council-chip">{areaStatus === 'walsall' ? 'Pilot area · Walsall' : detectedCouncil ? `Detected · ${detectedCouncil}` : 'Council area not confirmed'}</span>
       </header>
 
       <main id="home">
@@ -146,39 +196,58 @@ function App() {
           <div className="hero-note"><span className="note-dot"></span> Clear steps. Local information. Your report stays with you.</div>
         </section>
 
+        <section className="area-section" aria-labelledby="area-title">
+          <div className="area-copy">
+            <p className="eyebrow">FIND YOUR COUNCIL</p>
+            <h2 id="area-title">Which council covers your postcode?</h2>
+            <p>Enter a UK postcode to check its local authority. We only look it up when you press the button.</p>
+          </div>
+          <form className="area-lookup" onSubmit={lookupPostcode}>
+            <label htmlFor="council-postcode">UK postcode</label>
+            <div className="area-input-row">
+              <input id="council-postcode" value={postcode} onChange={(event) => setPostcode(event.target.value)} placeholder="e.g. WS1 1TP" autoComplete="postal-code" />
+              <button type="submit" disabled={lookingUp}>{lookingUp ? 'Checking…' : 'Find my council'}</button>
+            </div>
+            <p className={areaStatus === 'other' ? 'area-status area-status-warning' : 'area-status'} role="status" aria-live="polite">{areaMessage}</p>
+            {areaStatus !== 'walsall' && <button className="area-manual" type="button" onClick={useWalsallManually}>Continue with Walsall pilot directory</button>}
+            <p className="area-privacy">Postcode lookup is provided by Postcodes.io. Your postcode is sent to that service for the lookup; MyCouncil does not save it.</p>
+          </form>
+        </section>
+
         <section className="service-section" id="services">
           <div className="section-heading">
             <div><p className="eyebrow">START HERE</p><h2>What do you need help with?</h2></div>
             <p className="section-aside">Search in your own words, or browse the common issues below.</p>
           </div>
-          <label className="search-box">
-            <span className="search-icon" aria-hidden="true">⌕</span>
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try “pothole”, “missed bin” or “stray dog”" aria-label="Search council services" />
-            {query && <button className="clear-search" onClick={() => setQuery('')} aria-label="Clear search">×</button>}
-          </label>
-          <div className="filters" aria-label="Filter by category">
-            <button className={category === 'all' ? 'filter active' : 'filter'} onClick={() => setCategory('all')}>All services</button>
-            {Object.entries(categories).map(([id, label]) => <button key={id} className={category === id ? 'filter active' : 'filter'} onClick={() => setCategory(id)}>{label}</button>)}
-          </div>
-
-          {loadError && <p className="error-message">{loadError} Please refresh the page to try again.</p>}
-          {!pack && !loadError && <p className="loading">Loading Walsall services…</p>}
-          {pack && filtered.length === 0 && <div className="empty-state"><strong>No exact match yet.</strong><span>Try a shorter search, or choose “All services”.</span></div>}
-          {pack && filtered.length > 0 && (
-            <div className="service-grid">
-              {filtered.map((service, index) => (
-                <button className="service-card" key={service.id} onClick={() => setSelected(service)}>
-                  <span className="card-number">{String(index + 1).padStart(2, '0')}</span>
-                  <span className="card-category">{categories[service.category] ?? service.serviceLabel}</span>
-                  <strong>{service.title}</strong>
-                  <span className="card-action">Prepare a report <span aria-hidden="true">↗</span></span>
-                </button>
-              ))}
+          {areaStatus === 'walsall' ? <>
+            <label className="search-box">
+              <span className="search-icon" aria-hidden="true">⌕</span>
+              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try “pothole”, “missed bin” or “stray dog”" aria-label="Search council services" />
+              {query && <button className="clear-search" onClick={() => setQuery('')} aria-label="Clear search">×</button>}
+            </label>
+            <div className="filters" aria-label="Filter by category">
+              <button className={category === 'all' ? 'filter active' : 'filter'} onClick={() => setCategory('all')}>All services</button>
+              {Object.entries(categories).map(([id, label]) => <button key={id} className={category === id ? 'filter active' : 'filter'} onClick={() => setCategory(id)}>{label}</button>)}
             </div>
-          )}
+            {loadError && <p className="error-message">{loadError} Please refresh the page to try again.</p>}
+            {!pack && !loadError && <p className="loading">Loading Walsall services…</p>}
+            {pack && filtered.length === 0 && <div className="empty-state"><strong>No exact match yet.</strong><span>Try a shorter search, or choose “All services”.</span></div>}
+            {pack && filtered.length > 0 && (
+              <div className="service-grid">
+                {filtered.map((service, index) => (
+                  <button className="service-card" key={service.id} onClick={() => setSelected(service)}>
+                    <span className="card-number">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="card-category">{categories[service.category] ?? service.serviceLabel}</span>
+                    <strong>{service.title}</strong>
+                    <span className="card-action">Prepare a report <span aria-hidden="true">↗</span></span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </> : <div className="area-not-supported"><strong>{areaStatus === 'other' ? `We haven't added ${detectedCouncil} yet.` : 'Council lookup has not confirmed your area.'}</strong><p>{areaStatus === 'other' ? 'To avoid sending you to the wrong council, Walsall-specific services and bin information are hidden. You can still use the general journey tools while we build support for more councils.' : 'Check the postcode or use the manual Walsall pilot option if Walsall Council is responsible for the location.'}</p></div>}
         </section>
 
-        <BinReminders config={pack?.binCollection} />
+        {areaStatus === 'walsall' && <BinReminders config={pack?.binCollection} />}
 
         <SavedJourneys />
 
@@ -197,14 +266,14 @@ function App() {
 
       <footer><a className="brand footer-brand" href="#home"><span className="brand-mark">m</span><span>MyCouncil</span></a><span>Independent helper · Walsall pilot</span><div className="footer-links"><a href="https://github.com/kieyard/MyCouncil/issues/new?template=bug_report.yml" target="_blank" rel="noreferrer">Report a bug ↗</a><a href="https://go.walsall.gov.uk/" target="_blank" rel="noreferrer">Walsall Council website ↗</a></div></footer>
 
-      {selected && (
+      {selected && areaStatus === 'walsall' && (
         <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}>
           <section className="report-panel" role="dialog" aria-modal="true" aria-labelledby="report-title">
             <div className="panel-top"><button className="back-button" onClick={() => setSelected(null)}>← Back to services</button><button className="close-button" onClick={() => setSelected(null)} aria-label="Close">×</button></div>
             <p className="eyebrow">REPORT PREPARATION · {selected.serviceLabel.toUpperCase()}</p>
             <h2 id="report-title">{selected.title}</h2>
             <p className="guidance">{selected.guidance}</p>
-            <div className="official-route"><div><span className="route-label">OFFICIAL COUNCIL ROUTE</span><strong>{selected.route.emailTo ? "Email the council team" : selected.route.type === "direct_form" ? "Direct official reporting form" : selected.route.type === "official_guidance" ? "Official guidance and contact" : "Official service information"}</strong>{selected.route.emailTo && <span className="route-email">{selected.route.emailTo}</span>}</div><a href={officialRouteUrl} target={selected.route.emailTo ? undefined : "_blank"} rel="noreferrer">{selected.route.actionLabel ?? "Open official service"} ↗</a>{selected.route.emailTo && <a className="route-secondary" href={selected.route.url} target="_blank" rel="noreferrer">View council guidance ↗</a>}{selected.route.additionalRoutes?.map((route) => <a className="route-secondary" key={route.url} href={route.url} target={route.url.startsWith("tel:") ? undefined : "_blank"} rel="noreferrer">{route.label} ↗</a>)}</div>
+            <div className="official-route"><div><span className="route-label">OFFICIAL COUNCIL ROUTE</span><strong>{selected.route.emailTo ? 'Email the council team' : selected.route.type === 'direct_form' ? 'Direct official reporting form' : selected.route.type === 'official_guidance' ? 'Official guidance and contact' : 'Official service information'}</strong>{selected.route.emailTo && <span className="route-email">{selected.route.emailTo}</span>}</div><a href={officialRouteUrl} target={selected.route.emailTo ? undefined : '_blank'} rel="noreferrer">{selected.route.actionLabel ?? 'Open official service'} ↗</a>{selected.route.emailTo && <a className="route-secondary" href={selected.route.url} target="_blank" rel="noreferrer">View council guidance ↗</a>}{selected.route.additionalRoutes?.map((route) => <a className="route-secondary" key={route.url} href={route.url} target={route.url.startsWith('tel:') ? undefined : '_blank'} rel="noreferrer">{route.label} ↗</a>)}</div>
             {canPrepareReport ? <>
               <div className="form-heading"><h3>Prepare your report</h3><span>Saved on this device</span></div>
               <label className="field-label">Where is the issue? <span>Required</span><input value={draft.location} onChange={(e) => updateDraft('location', e.target.value)} placeholder="Street, nearby landmark or postcode" /></label>
@@ -213,7 +282,7 @@ function App() {
               <label className="field-label">Anything else the council should know?<textarea value={draft.extra} onChange={(e) => updateDraft('extra', e.target.value)} rows={3} placeholder="Optional details, hazards, access issues…" /></label>
               <div className="report-preview"><div className="preview-head"><strong>Your report summary</strong><span>Preview</span></div><pre>{reportText}</pre><button className="copy-button" onClick={copyReport}>{copied ? 'Copied to clipboard ✓' : 'Copy report text'}</button></div>
               <p className="privacy-note">Your draft is stored only in this browser on this device. MyCouncil does not submit reports or send your information to the council. Review the details and use the official council service to complete your report.</p>
-              <a className="primary-button" href={officialRouteUrl} target={selected.route.emailTo ? undefined : "_blank"} rel="noreferrer">{selected.route.actionLabel ?? "Continue to official council service"} <span>↗</span></a>
+              <a className="primary-button" href={officialRouteUrl} target={selected.route.emailTo ? undefined : '_blank'} rel="noreferrer">{selected.route.actionLabel ?? 'Continue to official council service'} <span>↗</span></a>
               <button className="delete-draft" onClick={() => { setDraft(emptyDraft); try { localStorage.removeItem(`mycouncil-draft-${selected.id}`) } catch { /* no-op */ } }}>Clear this saved draft</button>
             </> : <div className="contact-only-note"><p><strong>No report form is provided here.</strong></p><p>Use the official contact or guidance links above to report this issue directly. MyCouncil has not asked you to enter details that cannot be handed on.</p></div>}
           </section>
