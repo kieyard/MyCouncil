@@ -22,6 +22,17 @@ Example (illustrative; postcode coverage must come from an authoritative source,
       "lastReviewed": "2026-12-05"
     }
 
+## Postcode authority resolution
+
+Postcodes.io returns the postcode's administrative district/unitary authority, administrative county where applicable, ward, parish/community and official GSS codes. Store these as a lookup result, not as a claim that one council owns every service.
+
+- A district code beginning `E07` plus a real administrative county identifies the common English two-tier pattern: district/borough plus county council.
+- Codes for English unitary authorities, metropolitan districts and London boroughs (E06/E08/E09), and the corresponding Welsh, Scottish and Northern Irish principal authority codes, indicate a single principal authority tier.
+- Treat pseudo county values/codes (including `E99999999`) as no separate county authority.
+- Keep ward and parish/community as lower local layers; their powers and services vary.
+- Match the Walsall service pack using its official district GSS code `E08000030`, not a substring match on the returned name.
+- Do not automatically route a service based only on the postcode hierarchy. Each service pack must state its responsible authority and verified official route. If ownership is unclear, show a caution and direct the resident to check.
+
 ## Service route record
 Example:
 
