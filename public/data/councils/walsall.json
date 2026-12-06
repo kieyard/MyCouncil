@@ -53,7 +53,16 @@
       ],
       "checkedAt": "2026-12-05",
       "status": "verified",
-      "confidence": "high"
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "local_authority",
+        "authorityName": "Walsall Council — Clean and Green",
+        "status": "verified",
+        "notes": "Walsall Council's published dog guidance directs lost and found stray dog reports to its Clean and Green team.",
+        "sourceUrls": [
+          "https://go.walsall.gov.uk/people-and-communities/policing-and-public-safety/stray-lost-or-dangerous-dogs"
+        ]
+      }
     },
     {
       "id": "walsall-dangerous-dog",
@@ -91,7 +100,17 @@
       ],
       "checkedAt": "2026-12-05",
       "status": "verified",
-      "confidence": "high"
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "police",
+        "authorityName": "West Midlands Police",
+        "status": "verified",
+        "notes": "Dangerous or out-of-control dog incidents are directed to West Midlands Police (101; 999 for immediate danger). The council page links residents to police reporting.",
+        "sourceUrls": [
+          "https://go.walsall.gov.uk/people-and-communities/policing-and-public-safety/stray-lost-or-dangerous-dogs",
+          "https://www.westmidlands.police.uk/advice/advice-and-information/ac/what-is-animal-crime/dog-crime/"
+        ]
+      }
     },
     {
       "id": "walsall-trees-public-land",
@@ -124,7 +143,16 @@
       ],
       "checkedAt": "2026-12-05",
       "status": "verified",
-      "confidence": "high"
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "local_authority",
+        "authorityName": "Walsall Council — Clean and Green",
+        "status": "verified",
+        "notes": "For trees on land owned or managed by Walsall Council, its tree works guidance directs residents to Clean and Green. Land ownership/management should be checked before reporting.",
+        "sourceUrls": [
+          "https://go.walsall.gov.uk/parks-and-green-spaces/managing-and-maintaining-our-parks-and-green-spaces/tree-works-management"
+        ]
+      }
     },
     {
       "id": "walsall-overgrown-vegetation",
@@ -153,7 +181,17 @@
       ],
       "checkedAt": "2026-12-05",
       "status": "verified",
-      "confidence": "high"
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "shared_or_conditional",
+        "authorityName": "Private landowner (maintenance) / Walsall Council (reporting and enforcement)",
+        "status": "conditional",
+        "notes": "This form concerns vegetation growing from private land and obstructing a road, path, sign or light. The landowner is responsible for the vegetation; Walsall Council provides the reporting/enforcement route. Council-owned trees use a different route.",
+        "sourceUrls": [
+          "https://go.walsall.gov.uk/report/report-overgrown-vegetation",
+          "https://go.walsall.gov.uk/parks-and-green-spaces/managing-and-maintaining-our-parks-and-green-spaces/tree-works-management"
+        ]
+      }
     },
     {
       "id": "walsall-fly-tipping",
@@ -185,7 +223,16 @@
       ],
       "checkedAt": "2026-12-05",
       "status": "verified",
-      "confidence": "high"
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "local_authority",
+        "authorityName": "Walsall Council",
+        "status": "verified",
+        "notes": "The public-land fly-tipping report is handled through Walsall Council's MyAccount service.",
+        "sourceUrls": [
+          "https://go.walsall.gov.uk/myaccount-online-services/report-fly-tip"
+        ]
+      }
     },
     {
       "id": "walsall-pothole",
@@ -215,7 +262,17 @@
       ],
       "checkedAt": "2026-12-05",
       "status": "verified",
-      "confidence": "high"
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "highway_authority",
+        "authorityName": "Walsall Council (for the local road covered by this service)",
+        "status": "conditional",
+        "notes": "This is Walsall Council's pothole reporting route. Highway responsibility can vary by road; strategic/trunk roads may be managed by National Highways or another highway authority. Confirm the road owner where uncertain.",
+        "sourceUrls": [
+          "https://go.walsall.gov.uk/myaccount-online-services/roads-pavements-signs-and-lights",
+          "https://go.walsall.gov.uk/report"
+        ]
+      }
     },
     {
       "id": "walsall-road-pavement-fault",
@@ -244,7 +301,16 @@
       ],
       "checkedAt": "2026-12-05",
       "status": "verified",
-      "confidence": "high"
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "highway_authority",
+        "authorityName": "Walsall Council (for the local road covered by this service)",
+        "status": "conditional",
+        "notes": "This is Walsall Council's road/pavement fault route. Responsibility may differ for strategic or privately maintained roads; check the road owner if uncertain.",
+        "sourceUrls": [
+          "https://go.walsall.gov.uk/myaccount-online-services/roads-pavements-signs-and-lights"
+        ]
+      }
     },
     {
       "id": "walsall-street-light",
@@ -273,7 +339,17 @@
       ],
       "checkedAt": "2026-12-05",
       "status": "verified",
-      "confidence": "medium"
+      "confidence": "medium",
+      "responsibility": {
+        "authorityType": "highway_authority",
+        "authorityName": "Walsall Council (for council-maintained street lighting)",
+        "status": "conditional",
+        "notes": "Use this council route for street lights and beacons within its maintenance responsibility. Some assets may be managed by another highway authority or landowner.",
+        "sourceUrls": [
+          "https://go.walsall.gov.uk/myaccount-online-services/roads-pavements-signs-and-lights",
+          "https://go.walsall.gov.uk/report"
+        ]
+      }
     },
     {
       "id": "walsall-missed-bin",
@@ -303,7 +379,17 @@
       ],
       "checkedAt": "2026-12-05",
       "status": "verified",
-      "confidence": "high"
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "local_authority",
+        "authorityName": "Walsall Council",
+        "status": "verified",
+        "notes": "Household waste collection and missed-collection reporting are provided through Walsall Council's MyAccount service.",
+        "sourceUrls": [
+          "https://go.walsall.gov.uk/myaccount-online-services/bins-and-waste",
+          "https://go.walsall.gov.uk/bins/check-your-bin-collection-dates"
+        ]
+      }
     },
     {
       "id": "walsall-roadworks",
@@ -336,7 +422,16 @@
       ],
       "checkedAt": "2026-12-05",
       "status": "verified",
-      "confidence": "high"
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "shared_or_conditional",
+        "authorityName": "Relevant highway authority — Walsall Council, National Highways or Transport for West Midlands, depending on the road and scheme",
+        "status": "conditional",
+        "notes": "Walsall Council links to one.network for roadworks information, but does not own every road or scheme in the borough. M6/A5 strategic works and A34 Sprint works may be managed by other bodies. The correct authority depends on the location and scheme.",
+        "sourceUrls": [
+          "https://go.walsall.gov.uk/roads-parking-and-travel/roadworks-and-road-maintenance/roadworks"
+        ]
+      }
     },
     {
       "id": "walsall-fly-tipping-private",
@@ -367,7 +462,17 @@
       ],
       "checkedAt": "2026-12-05",
       "status": "verified",
-      "confidence": "high"
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "shared_or_conditional",
+        "authorityName": "Landowner or housing provider (land management); Walsall Council (published reporting/enforcement route)",
+        "status": "conditional",
+        "notes": "For fly-tipping on private land, land ownership affects who is responsible for clearing it. Walsall provides a private-land report route; its guidance says housing association land should first be reported to the housing provider.",
+        "sourceUrls": [
+          "https://go.walsall.gov.uk/report/report-fly-tip-private-land",
+          "https://go.walsall.gov.uk/report/problems-land-we-do-not-manage"
+        ]
+      }
     }
   ],
   "binCollection": {
