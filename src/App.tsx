@@ -15,6 +15,7 @@ type Service = {
   sourceUrls: string[]
   status: string
   confidence: string
+  responsibility?: { authorityType: string; authorityName: string; status: 'verified' | 'conditional' | 'unknown'; notes: string; sourceUrls: string[] }
 }
 type CouncilPack = {
   binCollection?: { binTypes?: string[]; lookup?: { type: 'external' | 'manual'; url?: string; label?: string; instructions?: string } }
@@ -319,6 +320,7 @@ function App() {
             <p className="eyebrow">REPORT PREPARATION · {selected.serviceLabel.toUpperCase()}</p>
             <h2 id="report-title">{selected.title}</h2>
             <p className="guidance">{selected.guidance}</p>
+            {selected.responsibility && <section className={`responsibility-panel responsibility-${selected.responsibility.status}`} aria-label="Who is responsible for this service?"><div className="responsibility-heading"><span>WHO HANDLES THIS?</span><strong>{selected.responsibility.authorityName}</strong></div><p>{selected.responsibility.notes}</p><span className="responsibility-status">{selected.responsibility.status === 'verified' ? 'Responsibility checked against official guidance' : selected.responsibility.status === 'conditional' ? 'Depends on location, asset ownership or land management' : 'Responsibility not yet confirmed'}</span></section>}
             <div className="official-route"><div><span className="route-label">OFFICIAL COUNCIL ROUTE</span><strong>{selected.route.emailTo ? 'Email the council team' : selected.route.type === 'direct_form' ? 'Direct official reporting form' : selected.route.type === 'official_guidance' ? 'Official guidance and contact' : 'Official service information'}</strong>{selected.route.emailTo && <span className="route-email">{selected.route.emailTo}</span>}</div><a href={officialRouteUrl} target={selected.route.emailTo ? undefined : '_blank'} rel="noreferrer">{selected.route.actionLabel ?? 'Open official service'} ↗</a>{selected.route.emailTo && <a className="route-secondary" href={selected.route.url} target="_blank" rel="noreferrer">View council guidance ↗</a>}{selected.route.additionalRoutes?.map((route) => <a className="route-secondary" key={route.url} href={route.url} target={route.url.startsWith('tel:') ? undefined : '_blank'} rel="noreferrer">{route.label} ↗</a>)}</div>
             {canPrepareReport ? <>
               <div className="form-heading"><h3>Prepare your report</h3><span>Saved on this device</span></div>
