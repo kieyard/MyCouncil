@@ -175,22 +175,22 @@ function SavedJourneys() {
           } catch { return [] }
         })
         const roadworkEntries: LiveRoadworkEntry[] = structuredItems.map((name) => {
-          const normalizedName = name.toLowerCase().replace(/\\s+/g, ' ').trim()
+          const normalizedName = name.toLowerCase().replace(/\s+/g, ' ').trim()
           const candidates = Array.from(parsed.body?.querySelectorAll('*') ?? []).filter((element) => {
             if (/^(SCRIPT|STYLE|NOSCRIPT|NAV|HEADER|FOOTER)$/i.test(element.tagName)) return false
-            const text = (element.textContent || '').replace(/\\s+/g, ' ').trim()
+            const text = (element.textContent || '').replace(/\s+/g, ' ').trim()
             return text.toLowerCase().includes(normalizedName) && text.length >= name.length + 8 && text.length <= 1800
           })
-          const withUsefulContext = candidates.filter((element) => /\\b(20\\d{2}|\\d{1,2}\\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|start|end|until|from|to |works|closure|permit|restriction|traffic|completed|planned|active)\\b/i.test(element.textContent || ''))
+          const withUsefulContext = candidates.filter((element) => /\b(20\d{2}|\d{1,2}\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|start|end|until|from|to |works|closure|permit|restriction|traffic|completed|planned|active)\b/i.test(element.textContent || ''))
           const pool = withUsefulContext.length ? withUsefulContext : candidates
           pool.sort((a, b) => (a.textContent || '').length - (b.textContent || '').length)
-          const detail = (pool[0]?.textContent || name).replace(/\\s+/g, ' ').trim().slice(0, 1800)
+          const detail = (pool[0]?.textContent || name).replace(/\s+/g, ' ').trim().slice(0, 1800)
           const links = Array.from(pool[0]?.querySelectorAll('a[href]') ?? []).map((anchor) => ({
-            text: (anchor.textContent || '').replace(/\\s+/g, ' ').trim(),
+            text: (anchor.textContent || '').replace(/\s+/g, ' ').trim(),
             href: (anchor as HTMLAnchorElement).href,
           })).filter((link) => link.href.startsWith('http')).slice(0, 5)
-          const dates = [...new Set(detail.match(/\\b(?:\\d{1,2}[\\/-]\\d{1,2}[\\/-]20\\d{2}|\\d{1,2}\\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\s+20\\d{2}|20\\d{2}-\\d{2}-\\d{2})\\b/gi) || [])]
-          const kind: LiveRoadworkEntry['kind'] = /section\\s*58/i.test(name) ? 'section58' : /utility|works for road|highway improvement|hoarding|scaffolding|street works|road works|carriageway|footway|closure/i.test(name + ' ' + detail) ? 'potentialWorks' : 'other'
+          const dates = [...new Set(detail.match(/\b(?:\d{1,2}[\/-]\d{1,2}[\/-]20\d{2}|\d{1,2}\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+20\d{2}|20\d{2}-\d{2}-\d{2})\b/gi) || [])]
+          const kind: LiveRoadworkEntry['kind'] = /section\s*58/i.test(name) ? 'section58' : /utility|works for road|highway improvement|hoarding|scaffolding|street works|road works|carriageway|footway|closure/i.test(name + ' ' + detail) ? 'potentialWorks' : 'other'
           return { name, detail, kind, dates, links }
         })
         results.push({ council: page.council, status: response.ok ? 'success' : 'error', message: response.ok ? 'The browser can read this public page.' : 'The page responded with HTTP ' + response.status + '.', title: parsed.title || '(No page title returned)', contentType: response.headers.get('content-type') || 'Not supplied', textLength: pageText.length, preview: pageText.slice(0, 1000) || 'The response contained no readable page text.', relevantLinks, dataHints, scriptHints, structuredItems, structuredItemCount: structuredItems.length, roadworkEntries })
@@ -257,7 +257,7 @@ function SavedJourneys() {
             {result.roadworkEntries && result.roadworkEntries.length > 0 && <div className="liveroad-structured-list">
               <b>Roadwork records inspected ({result.roadworkEntries.length})</b>
               <p className="liveroad-analysis-summary">{result.roadworkEntries.filter((entry) => entry.kind === 'potentialWorks').length} potential works · {result.roadworkEntries.filter((entry) => entry.kind === 'section58').length} Section 58 restrictions · {result.roadworkEntries.filter((entry) => entry.kind === 'other').length} other or unclear</p>
-              <button type="button" onClick={() => { const exportText = result.roadworkEntries!.map((entry) => `[${entry.kind}] ${entry.name}\\n${entry.detail}${entry.dates.length ? `\\nDates: ${entry.dates.join(', ')}` : ''}${entry.links.length ? `\\nLinks: ${entry.links.map((link) => link.href).join(', ')}` : ''}`).join('\\n\\n'); void navigator.clipboard.writeText(exportText).then(() => setPrivacyMessage(`Copied ${result.roadworkEntries!.length} detailed ${result.council} records.`)).catch(() => setPrivacyMessage('Clipboard access was unavailable. You can still inspect the records below.')) }}>Copy detailed records</button>
+              <button type="button" onClick={() => { const exportText = result.roadworkEntries!.map((entry) => `[${entry.kind}] ${entry.name}\n${entry.detail}${entry.dates.length ? `\nDates: ${entry.dates.join(', ')}` : ''}${entry.links.length ? `\nLinks: ${entry.links.map((link) => link.href).join(', ')}` : ''}`).join('\n\n'); void navigator.clipboard.writeText(exportText).then(() => setPrivacyMessage(`Copied ${result.roadworkEntries!.length} detailed ${result.council} records.`)).catch(() => setPrivacyMessage('Clipboard access was unavailable. You can still inspect the records below.')) }}>Copy detailed records</button>
               <ol>{result.roadworkEntries.map((entry, index) => <li className={`liveroad-entry liveroad-entry-${entry.kind}`} key={index}>
                 <strong>{entry.kind === 'section58' ? 'Section 58 restriction · ' : entry.kind === 'potentialWorks' ? 'Potential works · ' : 'Unclassified · '}{entry.name}</strong>
                 <p>{entry.detail}</p>
