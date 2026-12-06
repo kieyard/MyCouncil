@@ -64,3 +64,23 @@ MyCouncil links to the most specific official destination that can be verified. 
 
 
 Current roadworks: https://one.network/ (linked by Walsall Council for its live active-works map). Council guidance: https://go.walsall.gov.uk/roads-parking-and-travel/roadworks-and-road-maintenance/roadworks. MyCouncil does not ingest or verify live works data; M6/A5 and A34 Sprint information remains on the relevant authority pages.
+
+## Who is responsible? — service-level ownership
+
+The service pack now carries a separate responsibility record for each service. This is deliberately distinct from the reporting link: the organisation accepting a report is not always the organisation that owns or maintains the land or asset.
+
+| Service | Responsibility shown in MyCouncil | Status / qualification |
+|---|---|---|
+| Lost or found stray dog | Walsall Council — Clean and Green | Verified against Walsall's dog guidance. |
+| Dangerous or out-of-control dog | West Midlands Police | Verified; use 101 for non-emergencies and 999 for immediate danger. |
+| Tree on public land | Walsall Council — Clean and Green | Verified for land owned or managed by the council; check land ownership. |
+| Overgrown vegetation | Private landowner (maintenance) / Walsall Council (reporting and enforcement) | Conditional; the form is for private-land vegetation obstructing public routes/assets. |
+| Fly-tipping on public land | Walsall Council | Verified through the council's public-land reporting service. |
+| Pothole | Walsall Council for roads within its highway responsibility | Conditional; strategic/trunk roads may have another highway authority. |
+| Road or pavement fault | Walsall Council for roads within its highway responsibility | Conditional; responsibility varies for strategic or privately maintained roads. |
+| Street light or beacon | Walsall Council for council-maintained assets | Conditional; some assets may be owned or maintained by another body. |
+| Missed bin collection | Walsall Council | Verified through the council's waste collection service. |
+| Current roadworks | Relevant highway authority: Walsall Council, National Highways or TfWM depending on the road/scheme | Conditional; one.network is an information destination, not the authority for every work. |
+| Fly-tipping on private land | Landowner/housing provider for land management; Walsall Council for its published reporting/enforcement route | Conditional; housing association land should first be reported to the provider. |
+
+These labels are intentionally qualified. They are not a claim that Walsall Council owns every road, light, tree or parcel of land within the borough. The responsibility source links are stored with each service record and should be rechecked during directory maintenance.
