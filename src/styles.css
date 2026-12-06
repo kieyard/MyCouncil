@@ -244,3 +244,23 @@ footer>a:last-child{color:#536e61;text-decoration:none;font-weight:600}
 .responsibility-status { color: #65736b; font-size: .76rem; font-weight: 650; }
 .responsibility-conditional { background: #faf8f1; border-color: #e7dfc9; }
 .responsibility-unknown { background: #fbf5f2; border-color: #ead8ce; }
+
+
+/* Individual saved-data management */
+.local-data-section{align-items:flex-start;flex-direction:column}
+.local-data-intro{max-width:760px}
+.saved-data-manager{width:100%;max-width:850px;border:1px solid #e3e7df;border-radius:10px;background:#fff;padding:18px}
+.saved-data-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid #edf0e9;color:#6e7e73;font-size:11px}
+.saved-data-toolbar button{border:0;border-radius:6px;background:#17483d;color:#fff;padding:10px 13px;font-size:11px;font-weight:700;cursor:pointer}
+.saved-data-toolbar button:disabled{opacity:.4;cursor:not-allowed}
+.saved-data-group{padding:15px 0;border-bottom:1px solid #edf0e9}
+.saved-data-group h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:#365246;font-size:13px}
+.saved-data-group h3 span{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#edf2e9;color:#607768;font-size:10px}
+.saved-data-item{display:flex;align-items:flex-start;gap:10px;padding:10px 7px;border-radius:6px;cursor:pointer}
+.saved-data-item:hover{background:#f7f9f5}
+.saved-data-item input{margin:3px 0 0;accent-color:#315f4c}
+.saved-data-item>span{display:grid;gap:4px;min-width:0}
+.saved-data-item strong{color:#40584c;font-size:11px;font-weight:700}
+.saved-data-item small{color:#879188;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.local-data-clear-all{margin-top:15px;border:1px solid #d8c5bb;border-radius:6px;background:#fff;color:#985d49;padding:10px 13px;font-size:10px;font-weight:700;cursor:pointer}
+.saved-data-empty{padding:18px;border:1px solid #e3e7df;border-radius:8px;color:#78857d;background:#fff;font-size:12px}
