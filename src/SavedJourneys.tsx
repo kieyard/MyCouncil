@@ -25,6 +25,9 @@ type LiveRoadTestResult = {
   contentType?: string
   textLength?: number
   preview?: string
+  relevantLinks?: Array<{ text: string; href: string }>
+  dataHints?: string[]
+  scriptHints?: string[]
 }
 
 function AddressAutocomplete({ label, value, onChange, onSelect, required = false }: {
@@ -136,7 +139,19 @@ function SavedJourneys() {
         const html = await response.text()
         const parsed = new DOMParser().parseFromString(html, 'text/html')
         const pageText = (parsed.body?.innerText || parsed.body?.textContent || '').replace(/\s+/g, ' ').trim()
-        results.push({ council: page.council, status: response.ok ? 'success' : 'error', message: response.ok ? 'The browser can read this public page.' : 'The page responded with HTTP ' + response.status + '.', title: parsed.title || '(No page title returned)', contentType: response.headers.get('content-type') || 'Not supplied', textLength: pageText.length, preview: pageText.slice(0, 1000) || 'The response contained no readable page text.' })
+        const relevantLinks = Array.from(parsed.querySelectorAll('a[href]')).map((anchor) => ({
+          text: (anchor.textContent || '').replace(/\s+/g, ' ').trim(),
+          href: (anchor as HTMLAnchorElement).href,
+        })).filter((link) => /road|work|closure|permit|traffic|map/i.test(link.text + ' ' + link.href)).slice(0, 20)
+        const dataHints = [
+          ['JSON-LD', parsed.querySelectorAll('script[type="application/ld+json"]').length],
+          ['JSON scripts', parsed.querySelectorAll('script[type="application/json"]').length],
+          ['GeoJSON references', (html.match(/geojson/gi) || []).length],
+          ['Coordinate references', (html.match(/latitude|longitude|coordinates|\blat\b|\blng\b/gi) || []).length],
+          ['Permit references', (html.match(/permit|street manager/gi) || []).length],
+        ].map(([label, count]) => `${label}: ${count}`)
+        const scriptHints = Array.from(parsed.querySelectorAll('script')).map((script) => (script.textContent || '').trim()).filter((script) => /roadwork|closure|permit|street.?manager|geojson|coordinates/i.test(script)).slice(0, 3).map((script) => script.slice(0, 1200))
+        results.push({ council: page.council, status: response.ok ? 'success' : 'error', message: response.ok ? 'The browser can read this public page.' : 'The page responded with HTTP ' + response.status + '.', title: parsed.title || '(No page title returned)', contentType: response.headers.get('content-type') || 'Not supplied', textLength: pageText.length, preview: pageText.slice(0, 1000) || 'The response contained no readable page text.', relevantLinks, dataHints, scriptHints })
       } catch (error) {
         const timedOut = error instanceof DOMException && error.name === 'AbortError'
         results.push({ council: page.council, status: 'blocked', message: timedOut ? 'The request timed out. The page may be blocking browser access or responding too slowly.' : 'The browser could not read this page. This is commonly caused by cross-origin (CORS) restrictions, but may also be a network error.' })
@@ -195,6 +210,10 @@ function SavedJourneys() {
           {result.contentType && <p><b>Content type:</b> {result.contentType}</p>}
           {typeof result.textLength === "number" && <p><b>Readable text:</b> {result.textLength.toLocaleString()} characters</p>}
           {result.preview && <details><summary>Show returned page text</summary><p className="liveroad-test-preview">{result.preview}</p></details>}
+          {result.dataHints && <details><summary>Inspect possible data structures</summary><ul>{result.dataHints.map((hint) => <li key={hint}>{hint}</li>)}</ul>
+            {result.relevantLinks && result.relevantLinks.length > 0 && <><b>Relevant page links</b><ul>{result.relevantLinks.map((link) => <li key={link.href}><a href={link.href} target="_blank" rel="noreferrer">{link.text || link.href}</a></li>)}</ul></>}
+            {result.scriptHints && result.scriptHints.length > 0 && <><b>Matching embedded script snippets</b>{result.scriptHints.map((snippet, index) => <pre className="liveroad-test-preview" key={index}>{snippet}</pre>)}</>}
+          </details>}
         </article>)}
       </div>}
       <p className="liveroad-test-note">A successful test means the browser can read the page, not that it contains a complete machine-readable feed. We will inspect the returned content before building route matching.</p>
