@@ -224,3 +224,20 @@ footer>a:last-child{color:#536e61;text-decoration:none;font-weight:600}
 .authority-row span{color:#78877d}
 .authority-row b{text-align:right;color:#3e594b;font-weight:700}
 .authority-summary>p{margin:9px 0 0;color:#78857d;font-size:10px;line-height:1.6}
+
+
+/* Service responsibility information */
+.responsibility-panel {
+  margin: 18px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line, #dedbd2);
+  border-radius: 14px;
+  background: #f7f7f3;
+}
+.responsibility-heading { display: grid; gap: 6px; }
+.responsibility-heading > span { color: #65736b; font-size: .7rem; font-weight: 800; letter-spacing: .11em; }
+.responsibility-heading strong { color: #253b32; font-size: 1rem; }
+.responsibility-panel p { margin: 9px 0; color: #4c5b53; font-size: .9rem; line-height: 1.5; }
+.responsibility-status { color: #65736b; font-size: .76rem; font-weight: 650; }
+.responsibility-conditional { background: #faf8f1; border-color: #e7dfc9; }
+.responsibility-unknown { background: #fbf5f2; border-color: #ead8ce; }
