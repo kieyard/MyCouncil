@@ -1,0 +1,465 @@
+{
+  "schemaVersion": "1.0",
+  "council": {
+    "id": "sandwell",
+    "name": "Sandwell Metropolitan Borough Council",
+    "country": "GB",
+    "nation": "England",
+    "councilType": "metropolitan_borough",
+    "officialWebsite": "https://www.sandwell.gov.uk/",
+    "servicePackVersion": "0.1.0",
+    "lastReviewed": "2026-12-06"
+  },
+  "defaultReportHub": "https://www.sandwell.gov.uk/reportit",
+  "binCollection": {
+    "binTypes": [
+      "Food waste",
+      "General waste",
+      "Recycling",
+      "Garden waste"
+    ],
+    "lookup": {
+      "type": "external",
+      "url": "https://www.sandwell.gov.uk/bins-recycling/bin-day-finder",
+      "label": "Check your Sandwell bin day",
+      "instructions": "Use Sandwell's bin-day finder with your house number or name and postcode. Collection schedules vary by property; flats and communal-bin properties may have different arrangements. Enter dates from your own council calendar before creating reminders."
+    }
+  },
+  "services": [
+    {
+      "id": "sandwell-stray-dog",
+      "title": "Stray dog",
+      "category": "animals",
+      "aliases": [
+        "stray dog",
+        "loose dog",
+        "dog wandering",
+        "found stray dog"
+      ],
+      "serviceLabel": "Animals",
+      "route": {
+        "type": "official_guidance",
+        "url": "https://www.sandwell.gov.uk/straydogs",
+        "actionLabel": "View Sandwell stray dog guidance",
+        "additionalRoutes": [
+          {
+            "label": "Call Noah's Ark (Mon–Fri, 9am–5pm): 0333 577 5070",
+            "url": "tel:03335775070"
+          },
+          {
+            "label": "Call out of hours, weekends and bank holidays: 01733 740426",
+            "url": "tel:01733740426"
+          },
+          {
+            "label": "Report a lost or found dog online",
+            "url": "https://my.sandwell.gov.uk/en/AchieveForms/?cancelRedirectLink=http%3A%2F%2Fwww.sandwell.gov.uk%2Fstraydogs&category=AF-Category-c0d5a0c9-fd1f-4ba2-8149-5ba95554133f&form_uri=sandbox-publish%3A%2F%2FAF-Process-870a53f0-cb4b-4a07-bb27-91aff6d8cd96%2FAF-Stage-fb1b49b8-2444-4179-9568-76448a5e2d83%2Fdefinition.json&redirectlink=%2FService%2FServiceRating%3Fserviceid%3DAF-Process-870a53f0-cb4b-4a07-bb27-91aff6d8cd96%26service%3DR4%26postRatingRedirectUrl%3D%2Fmodule%2Fservices"
+          }
+        ]
+      },
+      "guidance": "Sandwell's dog warden contractor, Noah's Ark, handles stray dogs found within Sandwell. Call 0333 577 5070 Monday to Friday, 9am–5pm, or 01733 740426 outside those hours, at weekends and on bank holidays. The online form is for dogs you have lost or found and want to keep. Sandwell does not collect dogs found outside its boundary.",
+      "requiredInformation": [
+        "location",
+        "dateTime",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.sandwell.gov.uk/straydogs"
+      ],
+      "checkedAt": "2026-12-06",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "local_authority",
+        "authorityName": "Sandwell Council (dog warden service delivered by Noah's Ark)",
+        "status": "verified",
+        "notes": "Sandwell Council limits stray-dog collection to its borough and publishes Noah's Ark contact details as its contractor.",
+        "sourceUrls": [
+          "https://www.sandwell.gov.uk/straydogs"
+        ]
+      }
+    },
+    {
+      "id": "sandwell-dangerous-dog",
+      "title": "Dangerous or aggressive dog",
+      "category": "animals",
+      "aliases": [
+        "dangerous dog",
+        "aggressive dog",
+        "vicious dog",
+        "dog attack",
+        "out of control dog"
+      ],
+      "serviceLabel": "Animals",
+      "route": {
+        "type": "official_guidance",
+        "url": "https://www.sandwell.gov.uk/straydogs",
+        "actionLabel": "View Sandwell dog guidance",
+        "additionalRoutes": [
+          {
+            "label": "Call West Midlands Police on 101",
+            "url": "tel:101"
+          },
+          {
+            "label": "West Midlands Police dog crime guidance",
+            "url": "https://www.westmidlands.police.uk/advice/advice-and-information/ac/what-is-animal-crime/dog-crime/"
+          }
+        ]
+      },
+      "guidance": "Sandwell Council says it does not deal with vicious or aggressive dogs. Contact West Midlands Police on 101. Call 999 if someone is in immediate danger.",
+      "requiredInformation": [
+        "location",
+        "dateTime",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.sandwell.gov.uk/straydogs"
+      ],
+      "checkedAt": "2026-12-06",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "police",
+        "authorityName": "West Midlands Police",
+        "status": "verified",
+        "notes": "Sandwell's dog guidance explicitly directs reports of vicious or aggressive dogs to local police on 101.",
+        "sourceUrls": [
+          "https://www.sandwell.gov.uk/straydogs"
+        ]
+      }
+    },
+    {
+      "id": "sandwell-fly-tipping",
+      "title": "Fly-tipping",
+      "category": "waste_and_cleanliness",
+      "aliases": [
+        "fly tipping",
+        "fly-tipping",
+        "dumped rubbish",
+        "illegal dumping",
+        "rubbish dumped"
+      ],
+      "serviceLabel": "Waste & cleanliness",
+      "route": {
+        "type": "direct_form",
+        "url": "https://my.sandwell.gov.uk/en/AchieveForms/?cancelRedirectLink=http://www.sandwell.gov.uk/flytipping&category=AF-Category-c0d5a0c9-fd1f-4ba2-8149-5ba95554133f&form_uri=sandbox-publish://AF-Process-d90b1a36-8085-4a17-9317-327d5fc95401/AF-Stage-33b00811-3628-4e0e-b809-d7d5eb68c470/definition.json&redirectlink=/Service/ServiceRating?serviceid%3DAF-Process-48ce42c8-c333-47c2-a8bc-b521077cae62%26service%3DR4%26postRatingRedirectUrl%3D/module/services",
+        "actionLabel": "Report fly-tipping to Sandwell"
+      },
+      "guidance": "Use Sandwell's online form for fly-tipping that is not dangerous or an emergency. If the waste could pose a risk to the public, call 0121 569 7474 during office hours or 07889 117913 outside those hours. Do not touch unknown or hazardous waste.",
+      "requiredInformation": [
+        "location",
+        "dateTime",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.sandwell.gov.uk/bins-recycling/report-fly-tipping"
+      ],
+      "checkedAt": "2026-12-06",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "local_authority",
+        "authorityName": "Sandwell Council",
+        "status": "verified",
+        "notes": "Sandwell Council provides the fly-tipping reporting and enforcement service; its form includes private-land fly-tipping. Landowner responsibilities may still affect clearance.",
+        "sourceUrls": [
+          "https://www.sandwell.gov.uk/bins-recycling/report-fly-tipping"
+        ]
+      }
+    },
+    {
+      "id": "sandwell-pothole",
+      "title": "Pothole or damaged road",
+      "category": "roads_and_pavements",
+      "aliases": [
+        "pothole",
+        "road defect",
+        "damaged road",
+        "hole in road"
+      ],
+      "serviceLabel": "Roads & pavements",
+      "route": {
+        "type": "direct_form",
+        "url": "https://my.sandwell.gov.uk/en/AchieveForms/?cancelRedirectLink=http%3A%2F%2Fwww.sandwell.gov.uk%2Fpotholes&category=AF-Category-1aa03a4c-20f7-440f-b635-577f61671641&form_uri=sandbox-publish%3A%2F%2FAF-Process-de42a646-c8ae-499f-9a5b-aa8e84d5825f%2FAF-Stage-c5739a9f-34f2-43cf-b550-42369c7e5d4e%2Fdefinition.json&redirectlink=%2FService%2FServiceRating%3Fserviceid%3DAF-Process-de42a646-c8ae-499f-9a5b-aa8e84d5825f%26service%3DR4%26postRatingRedirectUrl%3D%2Fmodule%2Fservices",
+        "actionLabel": "Report a pothole",
+        "additionalRoutes": [
+          {
+            "label": "Emergency highways contact details",
+            "url": "https://www.sandwell.gov.uk/emergency"
+          }
+        ]
+      },
+      "guidance": "Use the Sandwell online pothole form for non-emergency defects. For a dangerous emergency outside office hours, use the council's emergency highways contact details. The published highways number is 0121 569 7474 during office hours and 07867 506556 for out-of-hours emergencies.",
+      "requiredInformation": [
+        "location",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.sandwell.gov.uk/potholes",
+        "https://www.sandwell.gov.uk/emergency"
+      ],
+      "checkedAt": "2026-12-06",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "highway_authority",
+        "authorityName": "Sandwell Council (for roads within its highway responsibility)",
+        "status": "conditional",
+        "notes": "Sandwell provides this route for its local highway network. Strategic or privately maintained roads may have a different highway authority.",
+        "sourceUrls": [
+          "https://www.sandwell.gov.uk/potholes"
+        ]
+      }
+    },
+    {
+      "id": "sandwell-pavement-fault",
+      "title": "Pavement or footpath problem",
+      "category": "roads_and_pavements",
+      "aliases": [
+        "pavement fault",
+        "footpath",
+        "broken paving",
+        "uneven pavement",
+        "loose slab",
+        "kerb"
+      ],
+      "serviceLabel": "Roads & pavements",
+      "route": {
+        "type": "direct_form",
+        "url": "https://my.sandwell.gov.uk/en/AchieveForms/?cancelRedirectLink=%2F&category=AF-Category-1aa03a4c-20f7-440f-b635-577f61671641&form_uri=sandbox-publish%3A%2F%2FAF-Process-de42a646-c8ae-499f-9a5b-aa8e84d5825f%2FAF-Stage-c5739a9f-34f2-43cf-b550-42369c7e5d4e%2Fdefinition.json&redirectlink=%2FService%2FServiceRating%3Fserviceid%3DAF-Process-de42a646-c8ae-499f-9a5b-aa8e84d5825f%26service%3DR4%26postRatingRedirectUrl%3D%2Fmodule%2Fservices",
+        "actionLabel": "Report a pavement problem"
+      },
+      "guidance": "Sandwell's pavement form also accepts issues with footpaths, grass verges, tree roots, block paving, kerbs and slabs. For a dangerous immediate hazard, use the council's urgent highways contact details.",
+      "requiredInformation": [
+        "location",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.sandwell.gov.uk/roads-travel-parking/pavements",
+        "https://www.sandwell.gov.uk/emergency"
+      ],
+      "checkedAt": "2026-12-06",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "highway_authority",
+        "authorityName": "Sandwell Council (for its maintained footway network)",
+        "status": "conditional",
+        "notes": "Sandwell inspects and maintains its footway network; responsibility may differ for private paths or assets maintained by another body.",
+        "sourceUrls": [
+          "https://www.sandwell.gov.uk/roads-travel-parking/pavements"
+        ]
+      }
+    },
+    {
+      "id": "sandwell-street-light",
+      "title": "Street light or street furniture fault",
+      "category": "roads_and_pavements",
+      "aliases": [
+        "street light",
+        "streetlight",
+        "lamp post",
+        "broken street light",
+        "bollard",
+        "street furniture"
+      ],
+      "serviceLabel": "Roads & pavements",
+      "route": {
+        "type": "direct_form",
+        "url": "https://my.sandwell.gov.uk/en/AchieveForms/?cancelRedirectLink=http%3A%2F%2Fwww.sandwell.gov.uk%2Freportit&category=AF-Category-1aa03a4c-20f7-440f-b635-577f61671641&form_uri=sandbox-publish%3A%2F%2FAF-Process-1446e18e-fd25-47a6-ae44-ef2db3cca1d4%2FAF-Stage-944cce86-8149-43f8-8139-237445a8f0f8%2Fdefinition.json&redirectlink=%2FService%2FServiceRating%3Fserviceid%3DAF-Process-1446e18e-fd25-47a6-ae44-ef2db3cca1d4%26service%3DR4%26postRatingRedirectUrl%3D%2Fmodule%2Fservices",
+        "actionLabel": "Report a street light or street furniture fault",
+        "additionalRoutes": [
+          {
+            "label": "Emergency highways contact details",
+            "url": "https://www.sandwell.gov.uk/emergency"
+          }
+        ]
+      },
+      "guidance": "Use the MySandwell form for a non-emergency street-light or street-furniture fault. If a light has been struck by a vehicle, wiring is exposed, or the fault is otherwise dangerous, call 0121 569 7474 during office hours or 07867 506556 out of hours.",
+      "requiredInformation": [
+        "location",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.sandwell.gov.uk/reportit",
+        "https://www.sandwell.gov.uk/emergency"
+      ],
+      "checkedAt": "2026-12-06",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "highway_authority",
+        "authorityName": "Sandwell Council (for council-maintained street lights and furniture)",
+        "status": "conditional",
+        "notes": "Sandwell accepts reports for street lights and street furniture in its service area; individual assets may have different owners or maintainers.",
+        "sourceUrls": [
+          "https://www.sandwell.gov.uk/reportit"
+        ]
+      }
+    },
+    {
+      "id": "sandwell-missed-bin",
+      "title": "Missed bin collection",
+      "category": "bins_and_waste",
+      "aliases": [
+        "missed bin",
+        "bin not collected",
+        "rubbish not collected",
+        "missed recycling"
+      ],
+      "serviceLabel": "Bins & waste",
+      "route": {
+        "type": "direct_form",
+        "url": "https://my.sandwell.gov.uk/en/AchieveForms/?cancelRedirectLink=%2Fen&form_uri=sandbox-publish%3A%2F%2FAF-Process-bc336be7-0866-4e95-9ad6-fecb943fc035%2FAF-Stage-ce570dfc-48e0-4b9d-9b08-1f097ab6d905%2Fdefinition.json&redirectlink=%2Fen",
+        "actionLabel": "Report a missed bin collection"
+      },
+      "guidance": "Report a missed collection within two working days. Check that your bin was presented correctly and look for a sticker or hanger explaining why it was not emptied. If the whole street has been missed, check for a service update first.",
+      "requiredInformation": [
+        "location",
+        "dateTime",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.sandwell.gov.uk/missedbins"
+      ],
+      "checkedAt": "2026-12-06",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "local_authority",
+        "authorityName": "Sandwell Council (waste collection delivered with its service partner)",
+        "status": "verified",
+        "notes": "Sandwell Council manages the household waste collection service and publishes the missed-bin reporting route; collection operations are delivered with its waste partner.",
+        "sourceUrls": [
+          "https://www.sandwell.gov.uk/missedbins"
+        ]
+      }
+    },
+    {
+      "id": "sandwell-tree",
+      "title": "Tree problem on council land",
+      "category": "trees_and_parks",
+      "aliases": [
+        "tree problem",
+        "fallen tree",
+        "dangerous tree",
+        "damaged tree",
+        "tree branch",
+        "tree roots"
+      ],
+      "serviceLabel": "Parks & trees",
+      "route": {
+        "type": "direct_form",
+        "url": "https://my.sandwell.gov.uk/en/AchieveForms/?cancelRedirectLink=http%3A%2F%2Fwww.sandwell.gov.uk%2Freportit&category=AF-Category-1aa03a4c-20f7-440f-b635-577f61671641&form_uri=sandbox-publish%3A%2F%2FAF-Process-28b78804-9b4e-4768-93cc-44190958d125%2FAF-Stage-d7fedcec-fb6d-4439-8a0b-d99883db4bf7%2Fdefinition.json&redirectlink=%2FService%2FServiceRating%3Fserviceid%3DAF-Process-28b78804-9b4e-4768-93cc-44190958d125%26service%3DR4%26postRatingRedirectUrl%3D%2Fmodule%2Fservices",
+        "actionLabel": "Report a tree problem",
+        "additionalRoutes": [
+          {
+            "label": "Emergency highways contact details",
+            "url": "https://www.sandwell.gov.uk/emergency"
+          }
+        ]
+      },
+      "guidance": "Use Sandwell's tree-problem form for a tree issue on council land. If a fallen tree or branch is dangerous or blocking a road outside office hours, use the council's emergency highways contact details. Check land ownership before reporting a tree on private or housing-provider land.",
+      "requiredInformation": [
+        "location",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.sandwell.gov.uk/reportit",
+        "https://www.sandwell.gov.uk/emergency"
+      ],
+      "checkedAt": "2026-12-06",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "local_authority",
+        "authorityName": "Sandwell Council (for council-owned or managed trees)",
+        "status": "conditional",
+        "notes": "The tree form is published by Sandwell Council; maintenance responsibility depends on whether the tree is on council-owned or managed land.",
+        "sourceUrls": [
+          "https://www.sandwell.gov.uk/reportit"
+        ]
+      }
+    },
+    {
+      "id": "sandwell-overgrown-vegetation",
+      "title": "Overgrown hedge or bushes blocking a path",
+      "category": "trees_and_parks",
+      "aliases": [
+        "overgrown hedge",
+        "overgrown bushes",
+        "hedge blocking pavement",
+        "vegetation blocking path",
+        "bushes blocking road"
+      ],
+      "serviceLabel": "Parks & trees",
+      "route": {
+        "type": "direct_form",
+        "url": "https://my.sandwell.gov.uk/en/AchieveForms/?cancelRedirectLink=%2F&category=AF-Category-1aa03a4c-20f7-440f-b635-577f61671641&form_uri=sandbox-publish%3A%2F%2FAF-Process-b9bf732e-24a7-4f2a-8130-de48643bfccc%2FAF-Stage-38190f3c-4769-4f8e-8078-4d555b86072e%2Fdefinition.json&redirectlink=%2FService%2FServiceRating%3Fserviceid%3DAF-Process-b9bf732e-24a7-4f2a-8130-de48643bfccc%26service%3DR4%26postRatingRedirectUrl%3D%2Fmodule%2Fservices",
+        "actionLabel": "Report a street obstruction"
+      },
+      "guidance": "Use this form for bushes or hedges blocking a road or pavement. It is not a general vegetation-maintenance request: the council's page lists obstructions such as bushes, hedges, scaffolding, skips and advertising boards.",
+      "requiredInformation": [
+        "location",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.sandwell.gov.uk/blocked"
+      ],
+      "checkedAt": "2026-12-06",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "shared_or_conditional",
+        "authorityName": "Landowner or occupier (maintenance) / Sandwell Council (obstruction reporting)",
+        "status": "conditional",
+        "notes": "The form is for an obstruction on the public route. The owner or occupier may remain responsible for maintaining vegetation growing from their land; council involvement is the reporting/enforcement route.",
+        "sourceUrls": [
+          "https://www.sandwell.gov.uk/blocked"
+        ]
+      }
+    },
+    {
+      "id": "sandwell-roadworks",
+      "title": "Current roadworks",
+      "category": "travel_and_roadworks",
+      "aliases": [
+        "roadworks",
+        "road closure",
+        "traffic works",
+        "street works",
+        "planned works"
+      ],
+      "serviceLabel": "Travel & roadworks",
+      "route": {
+        "type": "information",
+        "url": "https://www.sandwell.gov.uk/roadworks",
+        "actionLabel": "View Sandwell roadworks information",
+        "additionalRoutes": [
+          {
+            "label": "Open one.network",
+            "url": "https://one.network/"
+          }
+        ]
+      },
+      "guidance": "Sandwell Council provides a roadworks page with its one.network map, a street works map and supplementary information about significant works. The weekly list is not a complete record and emergency works may appear at short notice. MyCouncil does not monitor or verify live roadworks.",
+      "requiredInformation": [
+        "location"
+      ],
+      "sourceUrls": [
+        "https://www.sandwell.gov.uk/roadworks"
+      ],
+      "checkedAt": "2026-12-06",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "shared_or_conditional",
+        "authorityName": "Relevant highway authority or works promoter",
+        "status": "conditional",
+        "notes": "Roadworks can be promoted by Sandwell Council, utility companies, National Highways or regional transport bodies. The organisation responsible depends on the road and scheme.",
+        "sourceUrls": [
+          "https://www.sandwell.gov.uk/roadworks"
+        ]
+      }
+    }
+  ]
+}
