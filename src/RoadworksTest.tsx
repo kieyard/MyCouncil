@@ -92,6 +92,8 @@ function RoadworksTest() {
   const [testing, setTesting] = useState(false)
   const [results, setResults] = useState<Result[]>([])
   const [message, setMessage] = useState('')
+  const [mapProbe, setMapProbe] = useState<{ status: string; title: string; scripts: string[]; links: string[]; endpoints: string[]; note: string } | null>(null)
+  const [probingMap, setProbingMap] = useState(false)
   const [importResult, setImportResult] = useState<ImportResult | null>(null)
   const [importing, setImporting] = useState(false)
 
@@ -161,26 +163,43 @@ function RoadworksTest() {
     setTesting(false)
   }
 
-  async function importFile(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0]
-    if (!file) return
-    setImporting(true)
-    setImportResult(null)
-    setMessage('')
+  async function inspectPublicMap() {
+    setProbingMap(true)
+    setMapProbe(null)
     try {
-      const content = await file.text()
-      const isCsv = /\.csv$/i.test(file.name) || file.type.includes('csv')
-      const rows = isCsv ? parseCsv(content) : normaliseJson(JSON.parse(content))
-      setImportResult(analyseRows(rows, file.name, isCsv ? 'CSV' : 'JSON / GeoJSON'))
-    } catch {
-      setImportResult({
-        fileName: file.name, format: 'Unknown', rowCount: 0, fields: [],
-        detected: { location: [], dates: [], status: [], coordinates: [], references: [] },
-        samples: [], errors: ['This file could not be parsed. Choose a CSV, JSON or GeoJSON export from LiveRoad.'],
+      const response = await fetch('https://www.liveroad.app/app', { mode: 'cors', credentials: 'omit', cache: 'no-store' })
+      if (!response.ok) throw new Error('HTTP ' + response.status)
+      const html = await response.text()
+      const doc = new DOMParser().parseFromString(html, 'text/html')
+      const scriptUrls = Array.from(doc.querySelectorAll('script[src]')).map((node) => (node as HTMLScriptElement).src).filter(Boolean).slice(0, 12)
+      const links = Array.from(doc.querySelectorAll('a')).map((node) => ((node.textContent || '').trim().replace(/\\s+/g, ' ') + ' — ' + (node as HTMLAnchorElement).href)).filter((value) => value.length > 5).slice(0, 30)
+      const sources: string[] = []
+      for (const url of scriptUrls.slice(0, 8)) {
+        try {
+          const scriptResponse = await fetch(url, { mode: 'cors', credentials: 'omit', cache: 'no-store' })
+          if (scriptResponse.ok) sources.push(await scriptResponse.text())
+        } catch { /* A bundle may disallow cross-origin reads. */ }
+      }
+      const combined = sources.join('\\n')
+      const endpointMatches = Array.from(new Set(combined.match(/(?:https?:\\/\\/[^"'\\s<>]+|\\/api\\/[A-Za-z0-9_?&=./{}-]+)/g) || [])).slice(0, 40)
+      const routeHints = Array.from(new Set(combined.match(/.{0,70}(?:roadwork|permit|street.?manager|geojson|export|route|incident).{0,100}/gi) || [])).slice(0, 25)
+      setMapProbe({
+        status: 'success',
+        title: doc.title || 'LiveRoad public map',
+        scripts: scriptUrls,
+        links,
+        endpoints: [...endpointMatches, ...routeHints].slice(0, 50),
+        note: 'The public map page was readable. This inspection only identifies publicly referenced scripts and endpoint hints; it does not call undocumented data endpoints or bypass access controls.',
+      })
+    } catch (error) {
+      setMapProbe({
+        status: 'blocked',
+        title: 'LiveRoad public map could not be read',
+        scripts: [], links: [], endpoints: [],
+        note: error instanceof Error ? error.message + '. The browser may be blocking cross-origin access.' : 'A browser network or CORS restriction prevented inspection.',
       })
     } finally {
-      setImporting(false)
-      event.target.value = ''
+      setProbingMap(false)
     }
   }
 
@@ -223,25 +242,18 @@ function RoadworksTest() {
     </section>
 
     <section className="liveroad-test">
-      <div><strong>Import a LiveRoad export</strong>
-        <p>Open the public map, choose the Walsall area, then use Actions → Export CSV or Export GeoJSON. Import the downloaded file here. It is read locally in this browser and is not uploaded anywhere.</p>
-        <p><a href="https://www.liveroad.app/app" target="_blank" rel="noreferrer">Open LiveRoad public map ↗</a></p>
+      <div><strong>Automatic public map inspection</strong>
+        <p>This checks LiveRoad's public map directly from MyCouncil, without you opening it or downloading anything. It looks for public page scripts, links and references to roadworks data and route features.</p>
       </div>
-      <label className="roadworks-import-control">Choose CSV, JSON or GeoJSON file
-        <input type="file" accept=".csv,.json,.geojson,application/json,text/csv,application/geo+json" onChange={(event) => void importFile(event)} />
-      </label>
-      {importing && <p>Reading file locally…</p>}
-      {importResult && <article className="liveroad-test-result">
-        <strong>Import analysis: {importResult.fileName}</strong>
-        <p>{importResult.format} · {importResult.rowCount.toLocaleString()} records · {importResult.fields.length} fields detected</p>
-        <div className="roadworks-import-groups">
-          {(['location', 'dates', 'status', 'coordinates', 'references'] as const).map((group) => <div key={group}><b>{group[0].toUpperCase() + group.slice(1)} fields</b><p>{importResult.detected[group].length ? importResult.detected[group].join(', ') : 'None detected'}</p></div>)}
-        </div>
-        {importResult.errors.length > 0 && <ul>{importResult.errors.map((error) => <li key={error}>{error}</li>)}</ul>}
-        {importResult.fields.length > 0 && <details><summary>All detected fields</summary><p>{importResult.fields.join(', ')}</p></details>}
-        {importResult.samples.length > 0 && <details><summary>Preview first {importResult.samples.length} records</summary>{importResult.samples.map((sample, index) => <pre className="liveroad-test-preview" key={index}>{JSON.stringify(sample, null, 2)}</pre>)}</details>}
+      <button type="button" onClick={() => void inspectPublicMap()} disabled={probingMap}>{probingMap ? 'Inspecting public map…' : 'Inspect LiveRoad public map automatically'}</button>
+      {mapProbe && <article className="liveroad-test-result">
+        <strong>{mapProbe.title} — {mapProbe.status === 'success' ? 'readable' : 'not accessible'}</strong>
+        <p>{mapProbe.note}</p>
+        {mapProbe.scripts.length > 0 && <details><summary>Public scripts found ({mapProbe.scripts.length})</summary><ul>{mapProbe.scripts.map((item) => <li key={item}>{item}</li>)}</ul></details>}
+        {mapProbe.links.length > 0 && <details><summary>Public page links ({mapProbe.links.length})</summary><ul>{mapProbe.links.map((item) => <li key={item}>{item}</li>)}</ul></details>}
+        {mapProbe.endpoints.length > 0 && <details open><summary>Roadworks / route code references ({mapProbe.endpoints.length})</summary><ul>{mapProbe.endpoints.map((item, index) => <li key={index}><code>{item}</code></li>)}</ul></details>}
       </article>}
-      <p className="liveroad-test-note">This is an exploratory importer, not a live feed. Export availability and the fields included depend on LiveRoad's current access and licence. We will only build route matching if the file contains usable locations and dates.</p>
+      <p className="liveroad-test-note">No user file, account, saved journey or backend is involved. The inspection reads public web assets only; any future data integration will be checked against its published access terms.</p>
     </section>
     {message && <p className="journey-feedback" role="status">{message}</p>}
     <p className="journey-footnote">Testing only. No account or backend is used by MyCouncil. The browser contacts LiveRoad only when you run the page test or open its map, and imported files stay on this device.</p>
