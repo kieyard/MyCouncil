@@ -25,10 +25,7 @@ jobs:
         with:
           node-version: 20
       - name: Install dependencies
-        run: |
-          npm install --include=optional
-          ROLLUP_VERSION=$(node -p "require('./node_modules/rollup/package.json').version")
-          npm install --no-save "@rollup/rollup-linux-x64-gnu@$ROLLUP_VERSION"
+        run: npm install
       - name: Build
         run: npm run build
       - name: Upload Pages artifact
