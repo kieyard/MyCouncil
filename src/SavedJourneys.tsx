@@ -38,8 +38,8 @@ function AddressAutocomplete({ label, value, onChange, onSelect, required = fals
       setLoading(true)
       try {
         const query = value.trim()
-        const compactPostcode = query.toUpperCase().replace(/\\s+/g, '')
-        const looksLikePostcode = /^[A-Z]{1,2}[0-9][A-Z0-9]?\\s*[0-9][A-Z]{2}$/.test(compactPostcode)
+        const compactPostcode = query.toUpperCase().replace(/\s+/g, '')
+        const looksLikePostcode = /^[A-Z]{1,2}[0-9][A-Z0-9]?\s*[0-9][A-Z]{2}$/.test(compactPostcode)
         let results: Suggestion[] = []
         if (looksLikePostcode) {
           const postcodeResponse = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(compactPostcode)}`, { signal: controller.signal })
