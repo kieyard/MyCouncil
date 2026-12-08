@@ -37,18 +37,34 @@ function AddressAutocomplete({ label, value, onChange, onSelect, required = fals
     const timer = window.setTimeout(async () => {
       setLoading(true)
       try {
-        const params = new URLSearchParams({ q: value.trim(), limit: '6', lang: 'en', bbox: '-8.7,49.8,1.8,60.9' })
-        const response = await fetch(`https://photon.komoot.io/api/?${params.toString()}`, { signal: controller.signal })
-        if (!response.ok) throw new Error('Address search unavailable')
-        const data = await response.json() as { features?: Array<{ geometry?: { coordinates?: [number, number] }; properties?: Record<string, string> }> }
-        const results = (data.features ?? []).flatMap((feature) => {
-          const coords = feature.geometry?.coordinates
-          const p = feature.properties ?? {}
-          if (!coords || typeof coords[0] !== 'number' || typeof coords[1] !== 'number') return []
-          const parts = [p.name, p.housenumber, p.street, p.postcode, p.city, p.town, p.village, p.county].filter(Boolean)
-          const unique = [...new Set(parts)]
-          return [{ label: unique.join(', '), lon: coords[0], lat: coords[1] }]
-        }).filter((item) => item.label)
+        const query = value.trim()
+        const compactPostcode = query.toUpperCase().replace(/\\s+/g, '')
+        const looksLikePostcode = /^[A-Z]{1,2}[0-9][A-Z0-9]?\\s*[0-9][A-Z]{2}$/.test(compactPostcode)
+        let results: Suggestion[] = []
+        if (looksLikePostcode) {
+          const postcodeResponse = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(compactPostcode)}`, { signal: controller.signal })
+          if (postcodeResponse.ok) {
+            const postcodeData = await postcodeResponse.json() as { status?: number; result?: { postcode?: string; latitude?: number; longitude?: number; admin_district?: string } | null }
+            const found = postcodeData.result
+            if (found && typeof found.latitude === 'number' && typeof found.longitude === 'number') {
+              results = [{ label: [found.postcode, found.admin_district].filter(Boolean).join(', '), lat: found.latitude, lon: found.longitude }]
+            }
+          }
+        }
+        if (results.length === 0) {
+          const params = new URLSearchParams({ q: query, limit: '6', lang: 'en', bbox: '-8.7,49.8,1.8,60.9' })
+          const response = await fetch(`https://photon.komoot.io/api/?${params.toString()}`, { signal: controller.signal })
+          if (!response.ok) throw new Error('Address search unavailable')
+          const data = await response.json() as { features?: Array<{ geometry?: { coordinates?: [number, number] }; properties?: Record<string, string> }> }
+          results = (data.features ?? []).flatMap((feature) => {
+            const coords = feature.geometry?.coordinates
+            const p = feature.properties ?? {}
+            if (!coords || typeof coords[0] !== 'number' || typeof coords[1] !== 'number') return []
+            const parts = [p.name, p.housenumber, p.street, p.postcode, p.city, p.town, p.village, p.county].filter(Boolean)
+            const unique = [...new Set(parts)]
+            return [{ label: unique.join(', '), lon: coords[0], lat: coords[1] }]
+          }).filter((item) => item.label)
+        }
         setSuggestions(results)
         setOpen(results.length > 0)
         setActive(-1)
