@@ -24,7 +24,7 @@ type CouncilPack = {
   services: Service[]
 }
 type Draft = { location: string; description: string; when: string; extra: string }
-type AreaStatus = 'walsall' | 'sandwell' | 'other' | 'unknown'
+type AreaStatus = 'walsall' | 'sandwell' | 'wolverhampton' | 'other' | 'unknown'
 type PostcodeArea = {
   postcode: string
   latitude: number | null
@@ -58,10 +58,10 @@ function App() {
   const [draft, setDraft] = useState<Draft>(emptyDraft)
   const [copied, setCopied] = useState(false)
   const [postcode, setPostcode] = useState('')
-  const [activeCouncilId, setActiveCouncilId] = useState<'walsall' | 'sandwell' | null>(() => {
+  const [activeCouncilId, setActiveCouncilId] = useState<'walsall' | 'sandwell' | 'wolverhampton' | null>(() => {
     try {
       const saved = localStorage.getItem('mycouncil-selected-council')
-      if (saved === 'sandwell' || saved === 'walsall') return saved
+      if (saved === 'sandwell' || saved === 'walsall' || saved === 'wolverhampton') return saved
       if (saved === 'none') return null
     } catch { /* local storage may be unavailable */ }
     return 'walsall'
@@ -89,7 +89,7 @@ function App() {
     }
     setPack(null)
     setLoadError('')
-    fetch(`${import.meta.env.BASE_URL}data/councils/${activeCouncilId}.json?v=20261206-1`)
+    fetch(`${import.meta.env.BASE_URL}data/councils/${activeCouncilId}.json?v=20261209-1`)
       .then((response) => {
         if (!response.ok) throw new Error(`Could not load the ${activeCouncilId} service directory.`)
         return response.json() as Promise<CouncilPack>
@@ -207,6 +207,10 @@ ${draft.extra}` : '',
         setAreaStatus('sandwell')
         setActiveCouncilId('sandwell')
         setAreaMessage(`This postcode is in ${council}. The Sandwell service directory is available for this area.`)
+      } else if (districtCode === 'E08000031') {
+        setAreaStatus('wolverhampton')
+        setActiveCouncilId('wolverhampton')
+        setAreaMessage(`This postcode is in ${council}. The City of Wolverhampton service directory is available for this area.`)
       } else {
         setAreaStatus('other')
         setActiveCouncilId(null)
@@ -284,7 +288,7 @@ ${draft.extra}` : '',
         <a className="brand" href="#home" onClick={() => setSelected(null)} aria-label="MyCouncil home">
           <span className="brand-mark">m</span><span>MyCouncil</span>
         </a>
-        <span className="council-chip">{activeCouncilId ? `Service area · ${activeCouncilId === 'walsall' ? 'Walsall' : 'Sandwell'}` : detectedCouncil ? `Detected · ${detectedCouncil}` : 'Council area not confirmed'}</span>
+        <span className="council-chip">{activeCouncilId ? `Service area · ${activeCouncilId === 'walsall' ? 'Walsall' : activeCouncilId === 'sandwell' ? 'Sandwell' : 'Wolverhampton'}` : detectedCouncil ? `Detected · ${detectedCouncil}` : 'Council area not confirmed'}</span>
       </header>
 
       <main id="home">
@@ -384,7 +388,7 @@ ${draft.extra}` : '',
                 ))}
               </div>
             )}
-          </> : <div className="area-not-supported"><strong>{areaStatus === 'other' ? `We haven't added ${detectedCouncil} yet.` : 'Council lookup has not confirmed your area.'}</strong><p>{areaStatus === 'other' ? 'To avoid sending you to the wrong council, Walsall-specific services and bin information are hidden. You can still use the general journey tools while we build support for more councils.' : 'Check the postcode and try again to identify the council covering your area.'}</p></div>}
+          </> : <div className="area-not-supported"><strong>{areaStatus === 'other' ? `We haven't added ${detectedCouncil} yet.` : 'Council lookup has not confirmed your area.'}</strong><p>{areaStatus === 'other' ? 'To avoid sending you to the wrong council, council-specific services and bin information are hidden. You can still use the general journey tools while we build support for more councils.' : 'Check the postcode and try again to identify the council covering your area.'}</p></div>}
         </section>
 
         {activeCouncilId && pack?.binCollection && <BinReminders config={pack.binCollection} councilId={activeCouncilId} />}
