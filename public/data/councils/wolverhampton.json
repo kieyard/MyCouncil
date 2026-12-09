@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "1.0",
+  "council": {
+    "id": "wolverhampton",
+    "name": "City of Wolverhampton Council",
+    "country": "GB",
+    "nation": "England",
+    "councilType": "metropolitan_borough",
+    "officialWebsite": "https://www.wolverhampton.gov.uk/",
+    "postcodeAreas": [],
+    "servicePackVersion": "0.1.0",
+    "lastReviewed": "2026-12-09",
+    "gssCode": "E08000031"
+  },
+  "defaultReportHub": "https://www.wolverhampton.gov.uk/contact-us/love-clean-streets-app",
+  "binCollection": {
+    "binTypes": [
+      "Domestic waste",
+      "Recycling",
+      "Food waste",
+      "Garden waste"
+    ],
+    "lookup": {
+      "type": "external",
+      "url": "https://www.wolverhampton.gov.uk/waste-and-recycling/bin-collection-dates",
+      "label": "Check your Wolverhampton bin collection dates",
+      "instructions": "Enter your postcode and select your address in the council's official finder to view and print your collection calendar. Put bins out by 6.30am. Garden waste requires a subscription. Collection arrangements can vary by property; use the council result for your address."
+    }
+  },
+  "services": [
+    {
+      "id": "wolverhampton-pothole",
+      "title": "Pothole or road defect",
+      "category": "roads_and_pavements",
+      "aliases": [
+        "pothole",
+        "road defect",
+        "damaged road",
+        "hole in road",
+        "pavement pothole"
+      ],
+      "serviceLabel": "Roads & pavements",
+      "route": {
+        "type": "council_report_hub",
+        "url": "https://www.wolverhampton.gov.uk/maintaining-and-managing-our-roads/potholes",
+        "actionLabel": "View Wolverhampton pothole reporting guidance",
+        "additionalRoutes": [
+          {
+            "label": "Report through Love Clean Streets",
+            "url": "https://www.wolverhampton.gov.uk/contact-us/love-clean-streets-app"
+          }
+        ]
+      },
+      "guidance": "City of Wolverhampton Council directs residents to report potholes using Love Clean Streets. Its published thresholds prioritise road potholes 50mm deep or more and pavement potholes 25mm deep or more; smaller defects can still be reported for assessment. The council states it maintains highway-owned roads, pavements and footways, not private roads. Check the road's ownership before assuming the council is responsible.",
+      "requiredInformation": [
+        "location",
+        "description",
+        "hazard"
+      ],
+      "sourceUrls": [
+        "https://www.wolverhampton.gov.uk/maintaining-and-managing-our-roads/potholes",
+        "https://www.wolverhampton.gov.uk/contact-us/love-clean-streets-app"
+      ],
+      "checkedAt": "2026-12-09",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "highway_authority",
+        "authorityName": "City of Wolverhampton Council for highway-owned roads, pavements and footways",
+        "status": "conditional",
+        "notes": "The council explicitly excludes private roads. The reporting route does not establish that a particular road is council-maintained; confirm ownership for the exact location.",
+        "sourceUrls": [
+          "https://www.wolverhampton.gov.uk/maintaining-and-managing-our-roads/potholes"
+        ]
+      }
+    },
+    {
+      "id": "wolverhampton-street-light",
+      "title": "Street light or street furniture fault",
+      "category": "roads_and_pavements",
+      "aliases": [
+        "street light",
+        "streetlight",
+        "lamp post",
+        "faulty street light",
+        "exposed wires",
+        "damaged street sign",
+        "broken bollard"
+      ],
+      "serviceLabel": "Roads & pavements",
+      "route": {
+        "type": "direct_form",
+        "url": "https://www.wolverhampton.gov.uk/parking-and-roads/report-faulty-street-light",
+        "actionLabel": "Report a street-light or street-furniture fault"
+      },
+      "guidance": "Use the council's online form for a street-light failure or damage to listed street furniture, signs and lamp columns. Include the location, description and lamp-column number if available. The council says leaning or fallen columns, exposed wires, hanging lanterns and four or more lights out receive same-day response or sooner. For immediate serious danger that cannot wait until the next day, call the council's out-of-hours number 01902 552999.",
+      "requiredInformation": [
+        "location",
+        "description",
+        "hazard"
+      ],
+      "sourceUrls": [
+        "https://www.wolverhampton.gov.uk/parking-and-roads/report-faulty-street-light",
+        "https://www.wolverhampton.gov.uk/maintaining-and-managing-our-roads/street-lighting"
+      ],
+      "checkedAt": "2026-12-09",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "highway_authority",
+        "authorityName": "City of Wolverhampton Council for the street-lighting and street-furniture assets covered by its service",
+        "status": "conditional",
+        "notes": "The council provides this reporting and repair service for assets within its remit; do not assume every light or item of street furniture is council-maintained.",
+        "sourceUrls": [
+          "https://www.wolverhampton.gov.uk/maintaining-and-managing-our-roads/street-lighting"
+        ]
+      }
+    },
+    {
+      "id": "wolverhampton-missed-bin",
+      "title": "Missed bin collection",
+      "category": "bins_and_waste",
+      "aliases": [
+        "missed bin",
+        "bin not collected",
+        "missed recycling",
+        "missed food waste",
+        "rubbish not collected"
+      ],
+      "serviceLabel": "Bins & waste",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://www.wolverhampton.gov.uk/waste-and-recycling/report-missed-bin",
+        "actionLabel": "Check eligibility and report a missed bin"
+      },
+      "guidance": "Do not report a bin on the day it is missed: the crew may still be completing the round. Check that the bin was presented correctly and that no contamination tag was left. The council says eligible missed collections must be reported within two working days; its form asks which bin was missed and checks collection-day and presentation conditions. The council's postcode finder provides property-specific collection dates.",
+      "requiredInformation": [
+        "location",
+        "dateTime",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.wolverhampton.gov.uk/waste-and-recycling/report-missed-bin",
+        "https://www.wolverhampton.gov.uk/waste-and-recycling/bin-collection-dates"
+      ],
+      "checkedAt": "2026-12-09",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "local_authority",
+        "authorityName": "City of Wolverhampton Council",
+        "status": "verified",
+        "notes": "The council publishes and operates the household missed-bin reporting process. Individual property arrangements and eligibility checks apply.",
+        "sourceUrls": [
+          "https://www.wolverhampton.gov.uk/waste-and-recycling/report-missed-bin"
+        ]
+      }
+    },
+    {
+      "id": "wolverhampton-overhanging-vegetation",
+      "title": "Overhanging vegetation obstructing a highway",
+      "category": "trees_and_parks",
+      "aliases": [
+        "overgrown hedge",
+        "overhanging branches",
+        "vegetation blocking pavement",
+        "hedge blocking footpath",
+        "tree blocking highway"
+      ],
+      "serviceLabel": "Parks & trees",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://www.wolverhampton.gov.uk/environment-and-climate/trees-hedges-and-grass/report-overhanging-vegetation",
+        "actionLabel": "View Wolverhampton overhanging-vegetation guidance"
+      },
+      "guidance": "The council distinguishes vegetation from private land that causes an obstruction or danger to the highway from vegetation on council/public land. For private-land vegetation, it advises residents to try resolving the issue with the owner/occupier first unless there is a clear danger; the council form is intended after attempts to resolve the matter or where there is clear danger/public land. Do not use this route for ordinary private garden overgrowth that causes no obstruction.",
+      "requiredInformation": [
+        "location",
+        "description",
+        "obstruction",
+        "hazard"
+      ],
+      "sourceUrls": [
+        "https://www.wolverhampton.gov.uk/environment-and-climate/trees-hedges-and-grass/report-overhanging-vegetation",
+        "https://www.wolverhampton.gov.uk/environment-and-climate/trees-hedges-and-grass"
+      ],
+      "checkedAt": "2026-12-09",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "shared_or_conditional",
+        "authorityName": "Private landowner/occupier for vegetation on private land; City of Wolverhampton Council for its own land and the published obstruction/enforcement process",
+        "status": "conditional",
+        "notes": "The council's page distinguishes private and public/council land and recommends initial contact with a known owner where appropriate. A council reporting route does not mean the council maintains private vegetation.",
+        "sourceUrls": [
+          "https://www.wolverhampton.gov.uk/environment-and-climate/trees-hedges-and-grass/report-overhanging-vegetation"
+        ]
+      }
+    },
+    {
+      "id": "wolverhampton-city-clean-streets",
+      "title": "Fly-tipping or other environmental street problem",
+      "category": "waste_and_cleanliness",
+      "aliases": [
+        "fly tipping",
+        "fly-tipping",
+        "dumped rubbish",
+        "graffiti",
+        "dog fouling",
+        "environmental problem",
+        "street cleanliness"
+      ],
+      "serviceLabel": "Waste & cleanliness",
+      "route": {
+        "type": "portal",
+        "url": "https://www.wolverhampton.gov.uk/contact-us/love-clean-streets-app",
+        "actionLabel": "Open Wolverhampton Love Clean Streets reporting"
+      },
+      "guidance": "City of Wolverhampton Council directs residents to Love Clean Streets for environmental issues including fly-tipping, graffiti, dog fouling, potholes and faulty streetlights. The resident selects Wolverhampton as the home authority, pins the exact location, chooses an available category and submits through the external service. Registration or email validation is required for progress updates. MyCouncil does not submit the report or receive its status.",
+      "requiredInformation": [
+        "location",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.wolverhampton.gov.uk/contact-us/love-clean-streets-app",
+        "https://www.wolverhampton.gov.uk/news/fly-tippers-appear-online-citys-shop-tipper-scheme-goes-digital"
+      ],
+      "checkedAt": "2026-12-09",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "local_authority",
+        "authorityName": "City of Wolverhampton Council for the council's environmental reporting and response services",
+        "status": "conditional",
+        "notes": "Love Clean Streets is the council's reporting channel, but responsibility for clearance or action can depend on land ownership, asset ownership and issue type. Commercial/hazardous waste may involve other regulators.",
+        "sourceUrls": [
+          "https://www.wolverhampton.gov.uk/contact-us/love-clean-streets-app",
+          "https://www.wolverhampton.gov.uk/news/fly-tippers-appear-online-citys-shop-tipper-scheme-goes-digital"
+        ]
+      }
+    }
+  ],
+  "sourceMetadata": {
+    "postcodeAuthority": "Postcode lookup uses the live Postcodes.io response field codes.admin_district and matches the official GSS code E08000031; postcodeAreas is intentionally empty because a list of outward postcode districts is not an authoritative borough boundary.",
+    "postcodeSources": [
+      "https://postcodes.io/docs",
+      "https://geoportal.statistics.gov.uk/"
+    ],
+    "councilIdentitySources": [
+      "https://www.ons.gov.uk/explore-local-statistics/areas/E08000031-wolverhampton",
+      "https://www.wolverhampton.gov.uk/"
+    ]
+  }
+}
