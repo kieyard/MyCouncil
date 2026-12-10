@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "1.0",
+  "council": {
+    "id": "dudley",
+    "name": "Dudley Metropolitan Borough Council",
+    "country": "GB",
+    "nation": "England",
+    "councilType": "metropolitan_borough",
+    "officialWebsite": "https://www.dudley.gov.uk/",
+    "postcodeAreas": [],
+    "servicePackVersion": "0.1.0",
+    "lastReviewed": "2026-12-10",
+    "gssCode": "E08000027"
+  },
+  "defaultReportHub": "https://www.dudley.gov.uk/council-community/contact-us/",
+  "binCollection": {
+    "binTypes": [
+      "General waste",
+      "Recycling",
+      "Food waste",
+      "Garden waste"
+    ],
+    "lookup": {
+      "type": "external",
+      "url": "https://dudley.gov.uk/residents/my-bins/report-a-missed-bin-collection/",
+      "label": "Dudley bin collection and missed-bin information",
+      "instructions": "Use the council's property-specific waste information and missed-bin form. Ordinary missed collections can be reported from 4pm on collection day until 4pm the next working day; assisted collections have a longer window. Garden waste follows a separate timetable."
+    }
+  },
+  "services": [
+    {
+      "id": "dudley-pothole",
+      "title": "Pothole or road defect",
+      "category": "roads_and_pavements",
+      "aliases": [
+        "pothole",
+        "road defect",
+        "damaged road",
+        "hole in road",
+        "pavement pothole"
+      ],
+      "serviceLabel": "Roads & pavements",
+      "route": {
+        "type": "council_report_hub",
+        "url": "https://dudley.gov.uk/residents/parking-and-roads/street-care-and-maintenance/report-a-pothole/",
+        "actionLabel": "View Dudley pothole reporting guidance"
+      },
+      "guidance": "Dudley Council directs residents to report potholes through its MyStreet Dudley service. The council repairs potholes on public roads but explicitly excludes private roads. For a pothole believed to be unsafe, use the urgent telephone instructions on the council page rather than relying on the online form.",
+      "requiredInformation": [
+        "location",
+        "description",
+        "hazard"
+      ],
+      "sourceUrls": [
+        "https://dudley.gov.uk/residents/parking-and-roads/street-care-and-maintenance/report-a-pothole/",
+        "https://councilnews.dudley.gov.uk/news/leader-thanks-residents-for-reporting-potholes-through-new-platform"
+      ],
+      "checkedAt": "2026-12-10",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "highway_authority",
+        "authorityName": "Dudley Council for public roads within its highway remit",
+        "status": "conditional",
+        "notes": "The council explicitly says it does not repair potholes on private roads. Confirm the status of the road at the precise location; the reporting portal alone does not establish ownership.",
+        "sourceUrls": [
+          "https://dudley.gov.uk/residents/parking-and-roads/street-care-and-maintenance/report-a-pothole/"
+        ]
+      }
+    },
+    {
+      "id": "dudley-street-light",
+      "title": "Street light or traffic-signal fault",
+      "category": "roads_and_pavements",
+      "aliases": [
+        "street light",
+        "streetlight",
+        "lamp post",
+        "traffic lights",
+        "faulty signal",
+        "illuminated sign"
+      ],
+      "serviceLabel": "Roads & pavements",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://dudley.gov.uk/residents/parking-and-roads/street-care-and-maintenance/street-lighting-and-traffic-lights/",
+        "actionLabel": "Report a street-light or traffic-signal problem"
+      },
+      "guidance": "Dudley Council's service covers lighting columns, traffic lights, pedestrian crossing signals, illuminated signs and bollards. Use the council's online reporting form from the service page and provide the exact location and description. The council says it manages these assets within its remit; do not assume every light or signal in the borough is council-owned.",
+      "requiredInformation": [
+        "location",
+        "description",
+        "hazard"
+      ],
+      "sourceUrls": [
+        "https://dudley.gov.uk/residents/parking-and-roads/street-care-and-maintenance/street-lighting-and-traffic-lights/",
+        "https://dudley.gov.uk/residents/parking-and-roads/street-care-and-maintenance/"
+      ],
+      "checkedAt": "2026-12-10",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "highway_authority",
+        "authorityName": "Dudley Council for street-lighting and electrical street assets within its stated remit",
+        "status": "conditional",
+        "notes": "The council identifies the assets it manages, but ownership and maintenance can differ for third-party or privately managed assets.",
+        "sourceUrls": [
+          "https://dudley.gov.uk/residents/parking-and-roads/street-care-and-maintenance/street-lighting-and-traffic-lights/"
+        ]
+      }
+    },
+    {
+      "id": "dudley-missed-bin",
+      "title": "Missed bin collection",
+      "category": "bins_and_waste",
+      "aliases": [
+        "missed bin",
+        "bin not collected",
+        "missed recycling",
+        "missed food waste",
+        "rubbish not collected"
+      ],
+      "serviceLabel": "Bins & waste",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://dudley.gov.uk/residents/my-bins/report-a-missed-bin-collection/",
+        "actionLabel": "Check eligibility and report a missed bin"
+      },
+      "guidance": "Dudley Council accepts reports for missed general waste, food waste and recycling from 4pm on collection day until 4pm on the next working day. Assisted collections have a longer reporting window, ending at 4pm two working days later. Garden waste is handled separately and is collected within seven working days of being reported. Check the property's collection arrangements and any service notices first.",
+      "requiredInformation": [
+        "location",
+        "dateTime",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://dudley.gov.uk/residents/my-bins/report-a-missed-bin-collection/"
+      ],
+      "checkedAt": "2026-12-10",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "local_authority",
+        "authorityName": "Dudley Council",
+        "status": "verified",
+        "notes": "The council publishes and operates the household missed-bin reporting process; property-specific eligibility and collection arrangements apply.",
+        "sourceUrls": [
+          "https://dudley.gov.uk/residents/my-bins/report-a-missed-bin-collection/"
+        ]
+      }
+    },
+    {
+      "id": "dudley-fly-tipping",
+      "title": "Fly-tipping",
+      "category": "waste_and_cleanliness",
+      "aliases": [
+        "fly tipping",
+        "fly-tipping",
+        "dumped rubbish",
+        "illegal dumping",
+        "rubbish dumped"
+      ],
+      "serviceLabel": "Waste & cleanliness",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://www.dudley.gov.uk/residents/parking-and-roads/street-cleaning-and-cleansing/fly-tipping/",
+        "actionLabel": "Report fly-tipping to Dudley Council"
+      },
+      "guidance": "Dudley Council removes fly-tipped waste and provides an online reporting route. Include the location, what was dumped and when it was seen; photographs may help. Do not approach suspected offenders or handle unknown or hazardous substances. The Environment Agency may become involved in serious cases, and reports about private land do not by themselves mean the council owns or maintains that land.",
+      "requiredInformation": [
+        "location",
+        "dateTime",
+        "description",
+        "hazard"
+      ],
+      "sourceUrls": [
+        "https://www.dudley.gov.uk/residents/parking-and-roads/street-cleaning-and-cleansing/fly-tipping/"
+      ],
+      "checkedAt": "2026-12-10",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "shared_or_conditional",
+        "authorityName": "Dudley Council for its borough fly-tipping response, with Environment Agency involvement in serious cases",
+        "status": "conditional",
+        "notes": "The council states it removes fly-tipping and works with the Environment Agency on serious illegal dumping. Land ownership and regulatory involvement can vary; the reporting route is not proof that the council owns the site.",
+        "sourceUrls": [
+          "https://www.dudley.gov.uk/residents/parking-and-roads/street-cleaning-and-cleansing/fly-tipping/"
+        ]
+      }
+    },
+    {
+      "id": "dudley-highway-obstruction",
+      "title": "Overhanging vegetation or highway obstruction",
+      "category": "trees_and_parks",
+      "aliases": [
+        "overhanging branches",
+        "overgrown hedge",
+        "hedge blocking pavement",
+        "tree blocking footpath",
+        "highway obstruction",
+        "bush obstructing road"
+      ],
+      "serviceLabel": "Parks & trees",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://dudley.gov.uk/residents/parking-and-roads/roads-highways-and-pavements/obstructions-on-roads-and-pavements/",
+        "actionLabel": "Report a highway obstruction"
+      },
+      "guidance": "Dudley Council investigates reported highway obstructions and may require the person responsible for an overhanging tree or bush to trim it. Include the date, time, exact location and type of obstruction. For vegetation or a hedge, responsibility may lie with the owner or occupier of the land from which it grows; the council's enforcement role does not mean it owns the vegetation.",
+      "requiredInformation": [
+        "location",
+        "description",
+        "hazard"
+      ],
+      "sourceUrls": [
+        "https://dudley.gov.uk/residents/parking-and-roads/roads-highways-and-pavements/obstructions-on-roads-and-pavements/",
+        "https://www.dudley.gov.uk/resident/parking-roads/roads-highways-and-pavements/road-and-highways-enforcement/"
+      ],
+      "checkedAt": "2026-12-10",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "shared_or_conditional",
+        "authorityName": "Dudley Council investigates highway obstructions and can enforce against the responsible owner or occupier",
+        "status": "conditional",
+        "notes": "The council's page says it can require the person responsible for overhanging vegetation to trim it. Responsibility for the vegetation itself depends on its origin and land ownership.",
+        "sourceUrls": [
+          "https://dudley.gov.uk/residents/parking-and-roads/roads-highways-and-pavements/obstructions-on-roads-and-pavements/"
+        ]
+      }
+    }
+  ]
+}
