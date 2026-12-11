@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "1.0",
+  "council": {
+    "id": "cannock-chase",
+    "name": "Cannock Chase District Council",
+    "country": "GB",
+    "nation": "England",
+    "councilType": "district",
+    "officialWebsite": "https://www.cannockchasedc.gov.uk/",
+    "postcodeAreas": [],
+    "servicePackVersion": "0.1.0",
+    "lastReviewed": "2026-12-11",
+    "gssCode": "E07000192"
+  },
+  "defaultReportHub": "https://www.cannockchasedc.gov.uk/online/request-report",
+  "binCollection": {
+    "binTypes": [
+      "Domestic waste",
+      "Recycling",
+      "Garden waste"
+    ],
+    "lookup": {
+      "type": "external",
+      "url": "https://www.cannockchasedc.gov.uk/residents/welcome-our-waste-and-recycling-service",
+      "label": "Cannock Chase waste and recycling information",
+      "instructions": "Use the council's waste pages and property-specific collection information. Check current arrangements and eligibility on the official council site."
+    }
+  },
+  "services": [
+    {
+      "id": "cannock-chase-fly-tipping",
+      "title": "Fly-tipping",
+      "category": "waste_and_cleanliness",
+      "aliases": [
+        "fly tipping",
+        "fly-tipping",
+        "dumped rubbish",
+        "illegal dumping"
+      ],
+      "serviceLabel": "Waste & cleanliness",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://www.cannockchasedc.gov.uk/online/request-report",
+        "actionLabel": "Report fly-tipping to Cannock Chase Council"
+      },
+      "guidance": "Use the council's Request / Report service and select Fly Tipping. The street-care page describes its fly-tipping response. Do not approach suspected offenders or handle unknown or hazardous waste. A report does not establish that the council owns the land.",
+      "requiredInformation": [
+        "location",
+        "dateTime",
+        "description",
+        "hazard"
+      ],
+      "sourceUrls": [
+        "https://www.cannockchasedc.gov.uk/online/request-report",
+        "https://www.cannockchasedc.gov.uk/residents/recycling-waste/street-care-and-street-cleaning"
+      ],
+      "checkedAt": "2026-12-11",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "shared_or_conditional",
+        "authorityName": "Cannock Chase District Council for its published district fly-tipping response; landowner and other regulator roles may also apply",
+        "status": "conditional",
+        "notes": "The council provides the reporting route and describes its street-care response. Land ownership and responsibility for removal or enforcement may depend on the site and waste.",
+        "sourceUrls": [
+          "https://www.cannockchasedc.gov.uk/residents/recycling-waste/street-care-and-street-cleaning"
+        ]
+      }
+    },
+    {
+      "id": "cannock-chase-street-cleanliness",
+      "title": "Street cleanliness, litter or overflowing litter bin",
+      "category": "waste_and_cleanliness",
+      "aliases": [
+        "street cleaning",
+        "litter",
+        "litter bin",
+        "overflowing bin",
+        "dog fouling",
+        "graffiti"
+      ],
+      "serviceLabel": "Waste & cleanliness",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://www.cannockchasedc.gov.uk/residents/recycling-waste/street-care-and-street-cleaning",
+        "actionLabel": "View street-care reporting options"
+      },
+      "guidance": "The council lists report options for litter-bin problems, dog fouling, street furniture, dead animals and fly-posting. Choose the matching issue on the official page. Confirm that the specific site or asset is within the council's remit.",
+      "requiredInformation": [
+        "location",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.cannockchasedc.gov.uk/residents/recycling-waste/street-care-and-street-cleaning"
+      ],
+      "checkedAt": "2026-12-11",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "local_authority",
+        "authorityName": "Cannock Chase District Council for its stated street cleansing and litter-bin services",
+        "status": "conditional",
+        "notes": "The council describes its cleansing programme and street litter-bin service. Responsibility for a particular site or asset may differ.",
+        "sourceUrls": [
+          "https://www.cannockchasedc.gov.uk/residents/recycling-waste/street-care-and-street-cleaning"
+        ]
+      }
+    },
+    {
+      "id": "cannock-chase-missed-bin",
+      "title": "Missed household bin collection",
+      "category": "bins_and_waste",
+      "aliases": [
+        "missed bin",
+        "bin not collected",
+        "missed recycling",
+        "rubbish not collected"
+      ],
+      "serviceLabel": "Bins & waste",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://www.cannockchasedc.gov.uk/online/request-report",
+        "actionLabel": "Open Cannock Chase request and report"
+      },
+      "guidance": "Use the council's Request / Report service and select Bins and Waste Collection. Check property-specific collection arrangements and service notices before reporting.",
+      "requiredInformation": [
+        "location",
+        "dateTime",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.cannockchasedc.gov.uk/online/request-report",
+        "https://www.cannockchasedc.gov.uk/residents/welcome-our-waste-and-recycling-service"
+      ],
+      "checkedAt": "2026-12-11",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "local_authority",
+        "authorityName": "Cannock Chase District Council",
+        "status": "verified",
+        "notes": "The council publishes and operates the household waste collection and missed-collection reporting service. Property-specific arrangements and eligibility apply.",
+        "sourceUrls": [
+          "https://www.cannockchasedc.gov.uk/online/request-report",
+          "https://www.cannockchasedc.gov.uk/residents/welcome-our-waste-and-recycling-service"
+        ]
+      }
+    }
+  ],
+  "sourceMetadata": {
+    "postcodeAuthority": "Postcodes.io returns an administrative-district GSS code per postcode. MyCouncil matches E07000192 exactly. postcodeAreas is empty because outward postcode districts are not authoritative council boundaries.",
+    "postcodeSources": [
+      "https://postcodes.io/docs",
+      "https://geoportal.statistics.gov.uk/"
+    ],
+    "councilIdentitySources": [
+      "https://www.ons.gov.uk/explore-local-statistics/areas/E07000192-cannock-chase",
+      "https://www.cannockchasedc.gov.uk/"
+    ]
+  }
+}
