@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0",
+  "council": {
+    "id": "south-staffordshire",
+    "name": "South Staffordshire Council",
+    "country": "GB",
+    "nation": "England",
+    "councilType": "district",
+    "officialWebsite": "https://www.sstaffs.gov.uk/",
+    "postcodeAreas": [],
+    "servicePackVersion": "0.1.0",
+    "lastReviewed": "2026-12-12",
+    "gssCode": "E07000196"
+  },
+  "defaultReportHub": "https://www.sstaffs.gov.uk/",
+  "services": [
+    {
+      "id": "south-staffordshire-missed-bin",
+      "title": "Missed bin or bag collection",
+      "category": "bins_and_waste",
+      "aliases": [
+        "missed bin",
+        "missed bag",
+        "bin not collected",
+        "missed recycling",
+        "rubbish not collected"
+      ],
+      "serviceLabel": "Bins & waste",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://www.sstaffs.gov.uk/bins-and-recycling/missed-bins-and-bags",
+        "actionLabel": "Check and report a missed collection"
+      },
+      "guidance": "Wait until after 6pm on collection day. Check the collection calendar, service updates, presentation time, container and contents. The council accepts online reports until midnight on the day after collection; phone reports must be made by 5pm on the next working day. The council says confirmed missed collections are returned to within three working days. Use the official page for the current online form.",
+      "requiredInformation": [
+        "location",
+        "dateTime",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.sstaffs.gov.uk/bins-and-recycling/missed-bins-and-bags"
+      ],
+      "checkedAt": "2026-12-12",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "local_authority",
+        "authorityName": "South Staffordshire Council",
+        "status": "verified",
+        "notes": "The council publishes the household bin and bag collection service and its missed-collection reporting process. Property-specific arrangements and reporting deadlines apply.",
+        "sourceUrls": [
+          "https://www.sstaffs.gov.uk/bins-and-recycling/missed-bins-and-bags"
+        ]
+      }
+    },
+    {
+      "id": "south-staffordshire-street-cleaning",
+      "title": "Street cleanliness or overflowing litter bin",
+      "category": "waste_and_cleanliness",
+      "aliases": [
+        "street cleaning",
+        "litter",
+        "litter picking",
+        "overflowing litter bin",
+        "full dog waste bin",
+        "dog waste bin"
+      ],
+      "serviceLabel": "Waste & cleanliness",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://www.sstaffs.gov.uk/environment-and-climate/environmental-maintenance/street-cleansing",
+        "actionLabel": "View street cleansing and reporting options"
+      },
+      "guidance": "The council describes district street-cleansing operations and provides online reporting for full or overflowing litter and dog-waste bins. Confirm the exact site and asset before reporting; the reporting route does not establish ownership of every public space or bin.",
+      "requiredInformation": [
+        "location",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.sstaffs.gov.uk/environment-and-climate/environmental-maintenance/street-cleansing"
+      ],
+      "checkedAt": "2026-12-12",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "local_authority",
+        "authorityName": "South Staffordshire Council for its published district street-cleansing and litter-bin services",
+        "status": "conditional",
+        "notes": "The council describes its own cleansing teams and district litter/dog-waste bins. A specific site or asset may have a different owner or maintenance arrangement.",
+        "sourceUrls": [
+          "https://www.sstaffs.gov.uk/environment-and-climate/environmental-maintenance/street-cleansing"
+        ]
+      }
+    },
+    {
+      "id": "south-staffordshire-fly-tipping",
+      "title": "Fly-tipping",
+      "category": "waste_and_cleanliness",
+      "aliases": [
+        "fly tipping",
+        "fly-tipping",
+        "dumped rubbish",
+        "illegal dumping"
+      ],
+      "serviceLabel": "Waste & cleanliness",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://www.sstaffs.gov.uk/environment-and-climate/fly-tipping-and-environmental-crime",
+        "actionLabel": "Report fly-tipping to South Staffordshire Council"
+      },
+      "guidance": "The council states it clears fly-tipping from public land and may prosecute offenders where evidence is sufficient. It cannot remove rubbish from private land, although it may take enforcement action in partnership with the landowner. Do not approach suspected offenders or handle unknown or hazardous waste. For fly-tipping causing a problem on a road, Staffordshire County Council directs residents to its own Report It service.",
+      "requiredInformation": [
+        "location",
+        "dateTime",
+        "description",
+        "hazard"
+      ],
+      "sourceUrls": [
+        "https://www.sstaffs.gov.uk/environment-and-climate/fly-tipping-and-environmental-crime",
+        "https://www.staffordshire.gov.uk/waste-and-recycling/fly-tipping"
+      ],
+      "checkedAt": "2026-12-12",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "shared_or_conditional",
+        "authorityName": "South Staffordshire Council for fly-tipping on public land; private landowner and Environment Agency roles may also apply",
+        "status": "conditional",
+        "notes": "The district council says it clears public-land fly-tipping and may prosecute on private land in partnership with the landowner, but cannot remove waste from private land. Staffordshire County Council handles fly-tipping that is causing a problem on roads; the precise site and circumstances matter.",
+        "sourceUrls": [
+          "https://www.sstaffs.gov.uk/environment-and-climate/fly-tipping-and-environmental-crime",
+          "https://www.staffordshire.gov.uk/waste-and-recycling/fly-tipping"
+        ]
+      }
+    }
+  ],
+  "sourceMetadata": {
+    "postcodeAuthority": "Postcodes.io returns the administrative-district GSS code for an individual postcode. MyCouncil matches E07000196 exactly. postcodeAreas is empty because outward postcode districts are not authoritative council boundaries.",
+    "postcodeSources": [
+      "https://postcodes.io/docs",
+      "https://geoportal.statistics.gov.uk/"
+    ],
+    "councilIdentitySources": [
+      "https://www.ons.gov.uk/visualisations/areas/E07000196/",
+      "https://www.sstaffs.gov.uk/",
+      "https://www.planning.data.gov.uk/entity/314"
+    ]
+  }
+}
