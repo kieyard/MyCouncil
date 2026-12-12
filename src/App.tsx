@@ -24,7 +24,7 @@ type CouncilPack = {
   services: Service[]
 }
 type Draft = { location: string; description: string; when: string; extra: string }
-type AreaStatus = 'walsall' | 'sandwell' | 'wolverhampton' | 'dudley' | 'cannock-chase' | 'other' | 'unknown'
+type AreaStatus = 'walsall' | 'sandwell' | 'wolverhampton' | 'dudley' | 'cannock-chase' | 'south-staffordshire' | 'other' | 'unknown'
 type PostcodeArea = {
   postcode: string
   latitude: number | null
@@ -58,10 +58,10 @@ function App() {
   const [draft, setDraft] = useState<Draft>(emptyDraft)
   const [copied, setCopied] = useState(false)
   const [postcode, setPostcode] = useState('')
-  const [activeCouncilId, setActiveCouncilId] = useState<'walsall' | 'sandwell' | 'wolverhampton' | 'dudley' | 'cannock-chase' | null>(() => {
+  const [activeCouncilId, setActiveCouncilId] = useState<'walsall' | 'sandwell' | 'wolverhampton' | 'dudley' | 'cannock-chase' | 'south-staffordshire' | null>(() => {
     try {
       const saved = localStorage.getItem('mycouncil-selected-council')
-      if (saved === 'sandwell' || saved === 'walsall' || saved === 'wolverhampton' || saved === 'dudley') return saved
+      if (saved === 'sandwell' || saved === 'walsall' || saved === 'wolverhampton' || saved === 'dudley' || saved === 'south-staffordshire') return saved
       if (saved === 'none') return null
     } catch { /* local storage may be unavailable */ }
     return 'walsall'
@@ -207,7 +207,7 @@ ${draft.extra}` : '',
         setAreaStatus('sandwell')
         setActiveCouncilId('sandwell')
         setAreaMessage(`This postcode is in ${council}. The Sandwell service directory is available for this area.`)
-      } else if (districtCode === 'E08000027') {\n        setAreaStatus('dudley')\n        setActiveCouncilId('dudley')\n        setAreaMessage(`This postcode is in ${council}. The Dudley service directory is available for this area.`)\n      } else if (districtCode === 'E07000192') {
+      } else if (districtCode === 'E08000027') {\n        setAreaStatus('dudley')\n        setActiveCouncilId('dudley')\n        setAreaMessage(`This postcode is in ${council}. The Dudley service directory is available for this area.`)\n      } else if (districtCode === 'E07000196') {\n        setAreaStatus('south-staffordshire')\n        setActiveCouncilId('south-staffordshire')\n        setAreaMessage(`This postcode is in ${council}. The South Staffordshire service directory is available for this area.`)\n      } else if (districtCode === 'E07000192') {
         setAreaStatus('cannock-chase')
         setActiveCouncilId('cannock-chase')
         setAreaMessage(`This postcode is in ${council}. The Cannock Chase service directory is available for this area.`)
@@ -292,7 +292,7 @@ ${draft.extra}` : '',
         <a className="brand" href="#home" onClick={() => setSelected(null)} aria-label="MyCouncil home">
           <span className="brand-mark">m</span><span>MyCouncil</span>
         </a>
-        <span className="council-chip">{activeCouncilId ? `Service area · ${activeCouncilId === 'walsall' ? 'Walsall' : activeCouncilId === 'sandwell' ? 'Sandwell' : activeCouncilId === 'dudley' ? 'Dudley' : activeCouncilId === 'cannock-chase' ? 'Cannock Chase' : 'Wolverhampton'}` : detectedCouncil ? `Detected · ${detectedCouncil}` : 'Council area not confirmed'}</span>
+        <span className="council-chip">{activeCouncilId ? `Service area · ${activeCouncilId === 'walsall' ? 'Walsall' : activeCouncilId === 'sandwell' ? 'Sandwell' : activeCouncilId === 'dudley' ? 'Dudley' : activeCouncilId === 'cannock-chase' ? 'Cannock Chase' : activeCouncilId === 'south-staffordshire' ? 'South Staffordshire' : 'Wolverhampton'}` : detectedCouncil ? `Detected · ${detectedCouncil}` : 'Council area not confirmed'}</span>
       </header>
 
       <main id="home">
