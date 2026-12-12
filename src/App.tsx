@@ -207,7 +207,15 @@ ${draft.extra}` : '',
         setAreaStatus('sandwell')
         setActiveCouncilId('sandwell')
         setAreaMessage(`This postcode is in ${council}. The Sandwell service directory is available for this area.`)
-      } else if (districtCode === 'E08000027') {\n        setAreaStatus('dudley')\n        setActiveCouncilId('dudley')\n        setAreaMessage(`This postcode is in ${council}. The Dudley service directory is available for this area.`)\n      } else if (districtCode === 'E07000196') {\n        setAreaStatus('south-staffordshire')\n        setActiveCouncilId('south-staffordshire')\n        setAreaMessage(`This postcode is in ${council}. The South Staffordshire service directory is available for this area.`)\n      } else if (districtCode === 'E07000192') {
+      } else if (districtCode === 'E08000027') {
+        setAreaStatus('dudley')
+        setActiveCouncilId('dudley')
+        setAreaMessage(`This postcode is in ${council}. The Dudley service directory is available for this area.`)
+      } else if (districtCode === 'E07000196') {
+        setAreaStatus('south-staffordshire')
+        setActiveCouncilId('south-staffordshire')
+        setAreaMessage(`This postcode is in ${council}. The South Staffordshire service directory is available for this area.`)
+      } else if (districtCode === 'E07000192') {
         setAreaStatus('cannock-chase')
         setActiveCouncilId('cannock-chase')
         setAreaMessage(`This postcode is in ${council}. The Cannock Chase service directory is available for this area.`)
