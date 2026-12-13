@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "1.0",
+  "council": {
+    "id": "stafford",
+    "name": "Stafford Borough Council",
+    "country": "GB",
+    "nation": "England",
+    "councilType": "district",
+    "officialWebsite": "https://www.staffordbc.gov.uk/",
+    "postcodeAreas": [],
+    "servicePackVersion": "0.1.0",
+    "lastReviewed": "2026-12-13",
+    "gssCode": "E07000197"
+  },
+  "defaultReportHub": "https://www.staffordbc.gov.uk/streetscene-to-report-a-problem-make-a-comment-or-complaint",
+  "services": [
+    {
+      "id": "stafford-missed-bin",
+      "title": "Missed bin, bag or food waste collection",
+      "category": "bins_and_waste",
+      "aliases": [
+        "missed bin",
+        "missed bag",
+        "missed food waste",
+        "bin not collected",
+        "missed recycling",
+        "rubbish not collected"
+      ],
+      "serviceLabel": "Bins & waste",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://staffordbc.gov.uk/recycling-and-waste-what-do-i-do-if",
+        "actionLabel": "Check and report a missed collection"
+      },
+      "guidance": "Check that the container was presented correctly and that the collection was genuinely missed. Stafford Borough Council says residents can report missed green, blue and brown bin/bag collections and grey food-waste caddies online or by phone. Check the current council instructions and eligibility before reporting.",
+      "requiredInformation": [
+        "location",
+        "dateTime",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://staffordbc.gov.uk/recycling-and-waste-what-do-i-do-if",
+        "https://staffordbc.gov.uk/faq",
+        "https://staffordbc.gov.uk/waste-management-service-online-forms"
+      ],
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "local_authority",
+        "authorityName": "Stafford Borough Council for its published household waste and recycling collection service",
+        "status": "verified",
+        "notes": "The council publishes the household collection service and its missed-collection reporting process. Property-specific collection arrangements and eligibility apply.",
+        "sourceUrls": [
+          "https://staffordbc.gov.uk/recycling-and-waste-what-do-i-do-if",
+          "https://staffordbc.gov.uk/waste-management-service-online-forms"
+        ]
+      }
+    },
+    {
+      "id": "stafford-street-cleanliness",
+      "title": "Street cleanliness, litter or overflowing litter bin",
+      "category": "waste_and_cleanliness",
+      "aliases": [
+        "street cleaning",
+        "litter",
+        "litter picking",
+        "overflowing litter bin",
+        "full litter bin",
+        "dog fouling",
+        "street cleansing"
+      ],
+      "serviceLabel": "Waste & cleanliness",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://www.staffordbc.gov.uk/streetscene-to-report-a-problem-make-a-comment-or-complaint",
+        "actionLabel": "Open Streetscene reporting options"
+      },
+      "guidance": "Stafford Borough Council lists grounds maintenance and street-cleansing work including road sweeping, dog-mess removal and emptying litter bins, with reports through its customer portal. Confirm the exact site or asset before reporting: roads, pavements and street lighting are Staffordshire County Council responsibilities, not the borough council's.",
+      "requiredInformation": [
+        "location",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.staffordbc.gov.uk/streetscene-to-report-a-problem-make-a-comment-or-complaint",
+        "https://www.staffordbc.gov.uk/streetscene-frequently-asked-questions"
+      ],
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "local_authority",
+        "authorityName": "Stafford Borough Council for its stated grounds-maintenance and street-cleansing services",
+        "status": "conditional",
+        "notes": "The borough describes its own grounds-maintenance, road-sweeping and litter-bin services. This does not make it responsible for highway maintenance, pavements or street lighting; Staffordshire County Council is identified by the borough as responsible for those. Check asset/site ownership for a specific report.",
+        "sourceUrls": [
+          "https://www.staffordbc.gov.uk/streetscene-to-report-a-problem-make-a-comment-or-complaint"
+        ]
+      }
+    },
+    {
+      "id": "stafford-fly-tipping",
+      "title": "Fly-tipping",
+      "category": "waste_and_cleanliness",
+      "aliases": [
+        "fly tipping",
+        "fly-tipping",
+        "dumped rubbish",
+        "illegal dumping"
+      ],
+      "serviceLabel": "Waste & cleanliness",
+      "route": {
+        "type": "council_service_page",
+        "url": "https://staffordbc.gov.uk/dumping-of-waste-and-fly-tipping",
+        "actionLabel": "Report fly-tipping to Stafford Borough Council"
+      },
+      "guidance": "The borough investigates fly-tipping across the borough, including on private land, and provides an online reporting form. It does not remove fly-tipping from private land: removal is the responsibility of the landowner or occupier, although the council may require them to remove it. For a fly-tip obstructing or causing a problem on a road, check the county highway reporting route. Do not approach suspected offenders or handle unknown waste.",
+      "requiredInformation": [
+        "location",
+        "dateTime",
+        "description",
+        "hazard"
+      ],
+      "sourceUrls": [
+        "https://staffordbc.gov.uk/dumping-of-waste-and-fly-tipping",
+        "https://www.staffordbc.gov.uk/streetscene-to-report-a-problem-make-a-comment-or-complaint"
+      ],
+      "checkedAt": "2026-12-13",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "shared_or_conditional",
+        "authorityName": "Stafford Borough Council for investigation/enforcement; landowner or occupier for removal from private land",
+        "status": "conditional",
+        "notes": "The borough states it investigates fly-tipping anywhere in the borough but will not remove waste from private land; removal is the landowner/occupier's responsibility. Site ownership and road/highway circumstances can affect the correct organisation.",
+        "sourceUrls": [
+          "https://staffordbc.gov.uk/dumping-of-waste-and-fly-tipping",
+          "https://www.staffordbc.gov.uk/streetscene-to-report-a-problem-make-a-comment-or-complaint"
+        ]
+      }
+    }
+  ],
+  "sourceMetadata": {
+    "postcodeAuthority": "Postcodes.io returns an administrative-district GSS code for an individual postcode. MyCouncil matches E07000197 exactly. postcodeAreas is empty because outward postcode districts are not authoritative local-authority boundaries.",
+    "postcodeSources": [
+      "https://postcodes.io/docs",
+      "https://geoportal.statistics.gov.uk/"
+    ],
+    "councilIdentitySources": [
+      "https://www.ons.gov.uk/visualisations/areas/E07000197/",
+      "https://www.staffordbc.gov.uk/",
+      "https://www.planning.data.gov.uk/entity/315"
+    ]
+  }
+}
