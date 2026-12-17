@@ -71,10 +71,10 @@ The live feed would close the freshness gap, but it can't be done without someth
 
 It would hold **only public roadworks data**, never resident data, but it is still a hosted component to run and monitor. That is for the project owner to decide. Revisit once route matching (#2) is in use and the monthly gap is shown to matter.
 
-## Things still to confirm
+## Licence and terms (checked 17 December 2026)
 
-- The licence and the conditions for public-facing apps are recorded here from secondary sources: a third-party SDK's write-up of the archive (KFergusonUK/StreetWorks-SDK PR #17) and search excerpts of the DfT documentation and third-party framework. The DfT pages themselves could not be opened from the build environment.
-- Before launch, read these and confirm the attribution text in `manifest.json` matches what DfT asks for:
-  - [Street Manager open data overview](https://department-for-transport-streetmanager.github.io/street-manager-docs/open-data/)
-  - [Find and use roadworks data (GOV.UK)](https://www.gov.uk/guidance/find-and-use-roadworks-data)
-  - the Street Manager third-party framework
+- **The archive is official open data.** DfT's [Open Data Overview](https://department-for-transport-streetmanager.github.io/street-manager-docs/open-data/) says "Historical open data notifications have been archived" and links to its [Archived open data notifications](https://department-for-transport-streetmanager.github.io/street-manager-docs/archived-notifications) page, which lists files from `opendata.manage-roadworks.service.gov.uk`.
+- **Licence:** DfT's dataset listing for the [roadworks service API](https://findtransportdata.dft.gov.uk/dataset/roadworks-service-api-street-manager) gives the licence as "Free UK Open Government Licence (OGL)". The Street Manager documentation is also published under OGL v3.0. The manifest's attribution ("Contains public sector information licensed under the Open Government Licence v3.0.") is the standard OGL wording.
+- **Public-facing apps must use open data.** DfT's [third-party framework](https://department-for-transport-streetmanager.github.io/street-manager-docs/assets/files/third_party_framework.pdf) says uses such as "public facing apps or web services" and "journey planning services" must be "via the open data API service". It forbids using Street Manager data on public-facing websites "unless the data has come from the open data API". MyCouncil uses only DfT's published open data, never a council's authorised Street Manager access.
+- **The live feed needs registration.** [Find and use roadworks data](https://www.gov.uk/guidance/find-and-use-roadworks-data) says the live feed needs an account (name, organisation, contact email and phone) and "an API end point that you wish to receive data on". This confirms the live option needs a hosted endpoint.
+- **To confirm with DfT before public launch:** the framework talks about the "open data API" and does not mention the archive. The archive is published in the same open data section, so it should count, but ask DfT (via the contact link on the Street Manager docs) to confirm that a public site built from the archived notifications is within the terms.
