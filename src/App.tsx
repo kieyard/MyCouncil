@@ -89,7 +89,7 @@ function App() {
     }
     setPack(null)
     setLoadError('')
-    fetch(`${import.meta.env.BASE_URL}data/councils/${activeCouncilId}.json?v=20261210-1`)
+    fetch(`${import.meta.env.BASE_URL}data/councils/${activeCouncilId}.json?v=20261217-1`)
       .then((response) => {
         if (!response.ok) throw new Error(`Could not load the ${activeCouncilId} service directory.`)
         return response.json() as Promise<CouncilPack>
