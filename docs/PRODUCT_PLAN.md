@@ -23,7 +23,7 @@ Primary users are residents who need to report a local issue or find a council s
 - Location capture through typed address/landmark, optional GPS and map pin where supported.
 - Editable report summary and copy action.
 - Official council reporting portal hand-off; email draft only when a verified public mailbox is the appropriate route.
-- Local profile and saved drafts in IndexedDB.
+- Saved drafts and preferences in browser storage on the resident's device.
 - Emergency signposting and clear warnings where sign-in is required.
 - Source, verification date and confidence metadata for every route.
 

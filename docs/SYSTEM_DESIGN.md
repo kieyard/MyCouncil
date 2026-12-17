@@ -17,7 +17,7 @@
       │     ├── report preview and hand-off
       │     └── reminders and saved places
       ├── static JSON council/service packs
-      ├── IndexedDB local profile, drafts and reminders
+      ├── localStorage drafts, reminders, journeys and council choice
       ├── optional browser geolocation
       └── official council form / portal / email-client hand-off
 
@@ -27,14 +27,14 @@ The deployed application is static. The MVP does not send resident profile or re
 - Build: Vite
 - UI: React + TypeScript
 - Styling: lightweight token-based CSS or CSS modules
-- Persistence: IndexedDB behind a repository abstraction
-- Data: versioned JSON files in the repository
-- Validation: runtime schema validation (e.g. Zod)
+- Persistence: browser localStorage today (all keys prefixed `mycouncil-`); IndexedDB remains an option if data volume grows
+- Data: versioned JSON files in the repository, with the supported-council registry in `src/councils.json`
+- Validation: `scripts/validate-data.mjs` checks the registry and every pack at build time and in CI
 - Tests: Vitest, React Testing Library and Playwright
 - Hosting: GitHub Pages for prototype; reassess terms/hosting before commercial launch
 
 ## Council resolution
-Normalize the entered postcode and query Postcodes.io for its administrative district/unitary authority, county where applicable, ward, parish/community and GSS codes. Treat this as a geography lookup, not definitive service ownership. In English two-tier areas, display district and county authorities separately; in single-tier areas, identify the principal authority. Show lower parish/community information where available. Service routing must use curated, service-specific responsibility mappings and verified official routes; never infer ownership solely from postcode hierarchy. Support curated service packs by council GSS code (currently Walsall E08000030 and Sandwell E08000028). Keep manual Walsall selection as a fallback. If lookup fails, do not block the general journey tools.
+Normalize the entered postcode and query Postcodes.io for its administrative district/unitary authority, county where applicable, ward, parish/community and GSS codes. Treat this as a geography lookup, not definitive service ownership. In English two-tier areas, display district and county authorities separately; in single-tier areas, identify the principal authority. Show lower parish/community information where available. Service routing must use curated, service-specific responsibility mappings and verified official routes; never infer ownership solely from postcode hierarchy. Support curated service packs by council GSS code, listed once in `src/councils.json`. Do not assume a council for a new visitor; restore only a previously confirmed council. If lookup fails, do not block the general journey tools.
 
 ## Issue resolution
 Search aliases, keywords and category labels against the static catalogue. Use deterministic matching initially. If several services match, ask the resident to clarify rather than silently selecting one. Return official route, required fields, warnings and source metadata.
@@ -51,7 +51,7 @@ Use short conditional questions. Capture the issue location separately from the 
 For portal hand-off, preserve a copyable report summary because forms may not accept prefilled values. For email, the resident's mail client opens and the resident presses Send. Long reports and attachments may exceed mailto limits; provide copy/paste fallback.
 
 ## Local persistence
-IndexedDB stores optional profile, selected council, saved places, report drafts, reminder preferences and collection schedules. Avoid saving exact GPS coordinates unless the user explicitly asks. Provide deletion controls. Browser storage is not encrypted by default and shared-device risks must be explained.
+localStorage stores the selected council, report drafts (only once the resident types something), saved journeys and collection schedules. Avoid saving exact GPS coordinates unless the user explicitly asks. Provide deletion controls. Browser storage is not encrypted by default and shared-device risks must be explained.
 
 ## Data quality
 Each route includes stable ID, council ID, issue category, aliases, service label, route type, official destination, ownership/eligibility notes, source URLs, checked date, confidence and status. No route is verified without a current official source. Do not infer email addresses from naming conventions or historic documents.
@@ -62,7 +62,7 @@ Each route includes stable ID, council ID, issue category, aliases, service labe
 - Email: user-initiated mailto only; no silent sending.
 - Maps/geolocation: permission-based, HTTPS, optional, with an accessible text alternative.
 - Bin reminders: begin with user-entered schedule and .ics calendar export; browser notifications are best-effort only.
-- Roadworks: Walsall currently links to one.network for live works. Link there until a permitted, reliable feed is proven.
+- Roadworks: link to one.network and show LiveRoad's public embed only when the resident asks for it. The embed is centred on a point, so it cannot tell whether works are on the resident's route. Route-based matching needs a permitted feed with locations; see the roadmap.
 
 ## Security and privacy
 HTTPS only; no frontend secrets; validate and escape user input; render JSON as text, never HTML; safe external links; no third-party analytics by default; no external LLM processing of reports; low dependency count; no personal data in source control.

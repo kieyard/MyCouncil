@@ -2,7 +2,7 @@
 
 ## Principles
 - Council/service records are static, version-controlled data.
-- Resident profile, saved places, drafts and reminders are local IndexedDB records.
+- Resident drafts, journeys, reminders and the council choice are local browser (localStorage) records.
 - Every public service route has provenance and a review date.
 - Never store resident data in the repository.
 - Use stable identifiers.
@@ -58,15 +58,20 @@ Example:
 This example links to the report hub, not a specific deep-linked form. The interface must explain that the resident needs to select the relevant option.
 
 ## Route types
-- council_report_hub
-- council_service_page (official council service landing page)
-- council_form
-- portal
-- email
-- phone
-- information
+These are the values `scripts/validate-data.mjs` accepts and the UI understands.
 
-## Local IndexedDB entities
+- email: a verified public mailbox (`route.emailTo`); the app prepares a `mailto:` draft
+- direct_form: a specific official online form for this issue
+- council_report_hub: a general council reporting page where the resident picks the issue
+- council_service_page: an official service landing page that leads to the form
+- portal: a council online account or portal (sign-in may be needed)
+- official_guidance: guidance and contact details only (no report form is offered)
+- phone: telephone only (no report form is offered)
+- information: information only, such as a link to a live map (no report form is offered)
+
+For every type except the last three, MyCouncil offers report preparation so the resident can copy their text into the council's form.
+
+## Local browser storage entities (planned shape)
 ResidentProfile: id, postcode, councilId, optional displayName/email, updatedAt.
 
 SavedPlace: id, label, addressText, optional latitude/longitude (only if explicitly saved), createdAt.
