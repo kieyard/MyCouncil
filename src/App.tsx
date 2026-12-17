@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useMemo, useState } from 'react'
 import BinReminders from './BinReminders'
 import SavedJourneys from './SavedJourneys'
 import LocalDataControls from './LocalDataControls'
+import { findCouncilByGssCode, findCouncilById } from './councils'
 
 type Service = {
   id: string
@@ -24,7 +25,7 @@ type CouncilPack = {
   services: Service[]
 }
 type Draft = { location: string; description: string; when: string; extra: string }
-type AreaStatus = 'walsall' | 'sandwell' | 'wolverhampton' | 'dudley' | 'cannock-chase' | 'south-staffordshire' | 'stafford' | 'lichfield' | 'other' | 'unknown'
+type AreaStatus = 'supported' | 'other' | 'unknown'
 type PostcodeArea = {
   postcode: string
   latitude: number | null
@@ -49,6 +50,57 @@ const categories: Record<string, string> = {
   travel_and_roadworks: 'Travel & roadworks',
 }
 
+const routeTypeLabels: Record<string, string> = {
+  email: 'Email the council team',
+  direct_form: 'Direct official reporting form',
+  council_report_hub: 'Official council reporting hub',
+  council_service_page: 'Official council service page',
+  portal: 'Official council online portal',
+  official_guidance: 'Official guidance and contact',
+  phone: 'Call the council service',
+  information: 'Official service information',
+}
+// These routes give guidance or a phone number rather than somewhere to paste a written report.
+const contactOnlyRouteTypes = new Set(['official_guidance', 'phone', 'information'])
+
+function draftStorageKey(serviceId: string) {
+  return `mycouncil-draft-${serviceId}`
+}
+
+function persistDraft(serviceId: string, draft: Draft) {
+  try {
+    const hasContent = Object.values(draft).some((value) => value.trim())
+    // Only keep drafts the resident has actually started, so opening a service leaves nothing behind.
+    if (hasContent) localStorage.setItem(draftStorageKey(serviceId), JSON.stringify(draft))
+    else localStorage.removeItem(draftStorageKey(serviceId))
+    window.dispatchEvent(new Event('mycouncil-storage-change'))
+  } catch {
+    // Storage is optional; the report can still be prepared in this session.
+  }
+}
+
+function loadDraft(serviceId: string): Draft {
+  try {
+    const saved = localStorage.getItem(draftStorageKey(serviceId))
+    return saved ? { ...emptyDraft, ...JSON.parse(saved) as Partial<Draft> } : emptyDraft
+  } catch {
+    return emptyDraft
+  }
+}
+
+function buildReportText(title: string, draft: Draft) {
+  const lines = [
+    `Issue: ${title}`,
+    `Location: ${draft.location.trim() || 'Please add the location'}`,
+    `When noticed: ${draft.when.trim() || 'Not specified'}`,
+    '',
+    'Description:',
+    draft.description.trim() || 'Please add a description.',
+  ]
+  if (draft.extra.trim()) lines.push('', 'Additional details:', draft.extra.trim())
+  return lines.join('\n')
+}
+
 function App() {
   const [pack, setPack] = useState<CouncilPack | null>(null)
   const [loadError, setLoadError] = useState('')
@@ -58,20 +110,23 @@ function App() {
   const [draft, setDraft] = useState<Draft>(emptyDraft)
   const [copied, setCopied] = useState(false)
   const [postcode, setPostcode] = useState('')
-  const [activeCouncilId, setActiveCouncilId] = useState<'walsall' | 'sandwell' | 'wolverhampton' | 'dudley' | 'cannock-chase' | 'south-staffordshire' | 'stafford' | 'lichfield' | null>(() => {
+  const [activeCouncilId, setActiveCouncilId] = useState<string | null>(() => {
     try {
-      const saved = localStorage.getItem('mycouncil-selected-council')
-      if (saved === 'sandwell' || saved === 'walsall' || saved === 'wolverhampton' || saved === 'dudley' || saved === 'south-staffordshire' || saved === 'stafford' || saved === 'lichfield') return saved
-      if (saved === 'none') return null
+      // Only restore a council that MyCouncil still supports; never guess one for a new visitor.
+      return findCouncilById(localStorage.getItem('mycouncil-selected-council'))?.id ?? null
     } catch { /* local storage may be unavailable */ }
-    return 'walsall'
+    return null
   })
-  const [areaStatus, setAreaStatus] = useState<AreaStatus>(() => activeCouncilId ?? 'unknown')
+  const activeCouncil = findCouncilById(activeCouncilId)
+  const [areaStatus, setAreaStatus] = useState<AreaStatus>(() => activeCouncilId ? 'supported' : 'unknown')
   const [detectedCouncil, setDetectedCouncil] = useState('')
-  const [areaMessage, setAreaMessage] = useState('Walsall is the current pilot area. Check a postcode to see whether this directory covers your address.')
+  const [areaMessage, setAreaMessage] = useState(() => activeCouncil
+    ? `Showing services for ${activeCouncil.directoryName}, saved from your last visit. Check another postcode to change council.`
+    : 'Enter your postcode to find your council and see its services.')
   const [lookingUp, setLookingUp] = useState(false)
   const [locating, setLocating] = useState(false)
   const [postcodeArea, setPostcodeArea] = useState<PostcodeArea | null>(null)
+  const [showRoadworksMap, setShowRoadworksMap] = useState(false)
 
   useEffect(() => {
     try {
@@ -100,25 +155,12 @@ function App() {
 
   useEffect(() => {
     if (!selected) return
-    const key = `mycouncil-draft-${selected.id}`
-    try {
-      const saved = localStorage.getItem(key)
-      setDraft(saved ? { ...emptyDraft, ...JSON.parse(saved) as Draft } : emptyDraft)
-    } catch {
-      setDraft(emptyDraft)
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') setSelected(null)
     }
-    setCopied(false)
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
   }, [selected])
-
-  useEffect(() => {
-    if (!selected) return
-    try {
-      localStorage.setItem(`mycouncil-draft-${selected.id}`, JSON.stringify(draft))
-      window.dispatchEvent(new Event('mycouncil-storage-change'))
-    } catch {
-      // Storage is optional; the report can still be prepared in this session.
-    }
-  }, [draft, selected])
 
   const filtered = useMemo(() => {
     if (!pack || !activeCouncilId) return []
@@ -130,22 +172,9 @@ function App() {
     })
   }, [pack, query, category, activeCouncilId])
 
-  const reportText = selected
-    ? [
-        `Issue: ${selected.title}`,
-        `Location: ${draft.location || 'Please add the location'}`,
-        `When noticed: ${draft.when || 'Not specified'}`,
-        '',
-        'Description:',
-        draft.description || 'Please add a description.',
-        draft.extra ? `\
-Additional details:\
-${draft.extra}` : '',
-      ].filter(Boolean).join('\
-')
-    : ''
+  const reportText = selected ? buildReportText(selected.title, draft) : ''
 
-  const canPrepareReport = Boolean(selected && (selected.route.emailTo || selected.route.type === 'direct_form'))
+  const canPrepareReport = Boolean(selected && (selected.route.emailTo || !contactOnlyRouteTypes.has(selected.route.type)))
 
   const officialRouteUrl = selected
     ? selected.route.emailTo
@@ -154,7 +183,7 @@ ${draft.extra}` : '',
     : '#'
 
   async function lookupPostcodeValue(value: string) {
-    const cleaned = value.trim().toUpperCase().replace(/\\s+/g, '')
+    const cleaned = value.trim().toUpperCase().replace(/\s+/g, '')
     if (!cleaned) {
       setAreaMessage('Enter a UK postcode to check the relevant council area.')
       return
@@ -162,6 +191,7 @@ ${draft.extra}` : '',
     setLookingUp(true)
     setAreaMessage('Checking the postcode…')
     setDetectedCouncil('')
+    setShowRoadworksMap(false)
     try {
       const response = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(cleaned)}`)
       const data = await response.json() as {
@@ -199,38 +229,11 @@ ${draft.extra}` : '',
       setPostcodeArea(area)
       const council = district ?? county ?? 'Local authority not identified'
       setDetectedCouncil(council)
-      if (districtCode === 'E08000030') {
-        setAreaStatus('walsall')
-        setActiveCouncilId('walsall')
-        setAreaMessage(`This postcode is in ${council}. The Walsall service directory is available for this area.`)
-      } else if (districtCode === 'E08000028') {
-        setAreaStatus('sandwell')
-        setActiveCouncilId('sandwell')
-        setAreaMessage(`This postcode is in ${council}. The Sandwell service directory is available for this area.`)
-      } else if (districtCode === 'E08000027') {
-        setAreaStatus('dudley')
-        setActiveCouncilId('dudley')
-        setAreaMessage(`This postcode is in ${council}. The Dudley service directory is available for this area.`)
-      } else if (districtCode === 'E07000196') {
-        setAreaStatus('south-staffordshire')
-        setActiveCouncilId('south-staffordshire')
-        setAreaMessage(`This postcode is in ${council}. The South Staffordshire service directory is available for this area.`)
-      } else if (districtCode === 'E07000192') {
-        setAreaStatus('cannock-chase')
-        setActiveCouncilId('cannock-chase')
-        setAreaMessage(`This postcode is in ${council}. The Cannock Chase service directory is available for this area.`)
-      } else if (districtCode === 'E07000197') {
-        setAreaStatus('stafford')
-        setActiveCouncilId('stafford')
-        setAreaMessage(`This postcode is in ${council}. The Stafford Borough service directory is available for this area.`)
-      } else if (districtCode === 'E07000194') {
-        setAreaStatus('lichfield')
-        setActiveCouncilId('lichfield')
-        setAreaMessage(`This postcode is in ${council}. The Lichfield District service directory is available for this area.`)
-      } else if (districtCode === 'E08000031') {
-        setAreaStatus('wolverhampton')
-        setActiveCouncilId('wolverhampton')
-        setAreaMessage(`This postcode is in ${council}. The City of Wolverhampton service directory is available for this area.`)
+      const supported = findCouncilByGssCode(districtCode)
+      if (supported) {
+        setAreaStatus('supported')
+        setActiveCouncilId(supported.id)
+        setAreaMessage(`This postcode is in ${council}. The ${supported.directoryName} service directory is available for this area.`)
       } else {
         setAreaStatus('other')
         setActiveCouncilId(null)
@@ -298,8 +301,18 @@ ${draft.extra}` : '',
     }
   }
 
+  function openService(service: Service) {
+    // Load the draft in the same update as the selection so the panel never shows another service's text.
+    setDraft(loadDraft(service.id))
+    setCopied(false)
+    setSelected(service)
+  }
+
   function updateDraft(field: keyof Draft, value: string) {
-    setDraft((current) => ({ ...current, [field]: value }))
+    if (!selected) return
+    const next = { ...draft, [field]: value }
+    setDraft(next)
+    persistDraft(selected.id, next)
   }
 
   return (
@@ -308,7 +321,7 @@ ${draft.extra}` : '',
         <a className="brand" href="#home" onClick={() => setSelected(null)} aria-label="MyCouncil home">
           <span className="brand-mark">m</span><span>MyCouncil</span>
         </a>
-        <span className="council-chip">{activeCouncilId ? `Service area · ${activeCouncilId === 'walsall' ? 'Walsall' : activeCouncilId === 'sandwell' ? 'Sandwell' : activeCouncilId === 'dudley' ? 'Dudley' : activeCouncilId === 'cannock-chase' ? 'Cannock Chase' : activeCouncilId === 'south-staffordshire' ? 'South Staffordshire' : activeCouncilId === 'stafford' ? 'Stafford Borough' : activeCouncilId === 'lichfield' ? 'Lichfield' : 'Wolverhampton'}` : detectedCouncil ? `Detected · ${detectedCouncil}` : 'Council area not confirmed'}</span>
+        <span className="council-chip">{activeCouncil ? `Service area · ${activeCouncil.name}` : detectedCouncil ? `Detected · ${detectedCouncil}` : 'Council area not confirmed'}</span>
       </header>
 
       <main id="home">
@@ -362,6 +375,10 @@ ${draft.extra}` : '',
               <div><p className="eyebrow">LOCAL ROAD CONDITIONS</p><h2 id="roadworks-map-title">Roadworks near {postcodeArea.postcode}</h2></div>
               <p className="section-aside">LiveRoad's public map, centred on your postcode area.</p>
             </div>
+            {!showRoadworksMap ? <>
+              <p className="area-privacy">The map is provided by LiveRoad. Loading it sends your postcode-derived map coordinates to LiveRoad.</p>
+              <button className="area-location-button" type="button" onClick={() => setShowRoadworksMap(true)}>Show roadworks near {postcodeArea.postcode}</button>
+            </> : <>
             <div style={{ width: '100%', overflow: 'hidden', borderRadius: '18px', border: '1px solid #e5e7eb', background: '#f3f4f6' }}>
               <iframe
                 src={`https://liveroad.app/embed?lat=${postcodeArea.latitude}&lng=${postcodeArea.longitude}&radius=5`}
@@ -375,6 +392,7 @@ ${draft.extra}` : '',
             </div>
             <p className="area-privacy">The map is provided by LiveRoad. Your postcode-derived map coordinates are sent to LiveRoad when the map loads. This displays nearby map information only; it does not check whether a saved journey is affected or provide MyCouncil with roadworks records.</p>
             <p><a className="text-link" href={`https://liveroad.app/app?lat=${postcodeArea.latitude}&lng=${postcodeArea.longitude}`} target="_blank" rel="noreferrer">Open the full LiveRoad map ↗</a></p>
+            </>}
           </section>
         )}
 
@@ -390,8 +408,8 @@ ${draft.extra}` : '',
               {query && <button className="clear-search" onClick={() => setQuery('')} aria-label="Clear search">×</button>}
             </label>
             <div className="filters" aria-label="Filter by category">
-              <button className={category === 'all' ? 'filter active' : 'filter'} onClick={() => setCategory('all')}>All services</button>
-              {Object.entries(categories).map(([id, label]) => <button key={id} className={category === id ? 'filter active' : 'filter'} onClick={() => setCategory(id)}>{label}</button>)}
+              <button className={category === 'all' ? 'filter active' : 'filter'} aria-pressed={category === 'all'} onClick={() => setCategory('all')}>All services</button>
+              {Object.entries(categories).map(([id, label]) => <button key={id} className={category === id ? 'filter active' : 'filter'} aria-pressed={category === id} onClick={() => setCategory(id)}>{label}</button>)}
             </div>
             {loadError && <p className="error-message">{loadError} Please refresh the page to try again.</p>}
             {!pack && !loadError && <p className="loading">Loading council services…</p>}
@@ -399,7 +417,7 @@ ${draft.extra}` : '',
             {pack && filtered.length > 0 && (
               <div className="service-grid">
                 {filtered.map((service, index) => (
-                  <button className="service-card" key={service.id} onClick={() => setSelected(service)}>
+                  <button className="service-card" key={service.id} onClick={() => openService(service)}>
                     <span className="card-number">{String(index + 1).padStart(2, '0')}</span>
                     <span className="card-category">{categories[service.category] ?? service.serviceLabel}</span>
                     <strong>{service.title}</strong>
@@ -408,10 +426,10 @@ ${draft.extra}` : '',
                 ))}
               </div>
             )}
-          </> : <div className="area-not-supported"><strong>{areaStatus === 'other' ? `We haven't added ${detectedCouncil} yet.` : 'Council lookup has not confirmed your area.'}</strong><p>{areaStatus === 'other' ? 'To avoid sending you to the wrong council, council-specific services and bin information are hidden. You can still use the general journey tools while we build support for more councils.' : 'Check the postcode and try again to identify the council covering your area.'}</p></div>}
+          </> : <div className="area-not-supported"><strong>{areaStatus === 'other' ? `We haven't added ${detectedCouncil} yet.` : 'Find your council to see its services.'}</strong><p>{areaStatus === 'other' ? 'To avoid sending you to the wrong council, council-specific services and bin information are hidden. You can still use the general journey tools while we build support for more councils.' : 'Enter your postcode above, or use your location, so MyCouncil only shows routes for the council that covers your area.'}</p></div>}
         </section>
 
-        {activeCouncilId && pack?.binCollection && <BinReminders config={pack.binCollection} councilId={activeCouncilId} />}
+        {activeCouncilId && pack?.binCollection && <BinReminders key={activeCouncilId} config={pack.binCollection} councilId={activeCouncilId} />}
 
         <SavedJourneys />
 
@@ -438,7 +456,7 @@ ${draft.extra}` : '',
             <h2 id="report-title">{selected.title}</h2>
             <p className="guidance">{selected.guidance}</p>
             {selected.responsibility && <section className={`responsibility-panel responsibility-${selected.responsibility.status}`} aria-label="Who is responsible for this service?"><div className="responsibility-heading"><span>WHO HANDLES THIS?</span><strong>{selected.responsibility.authorityName}</strong></div><p>{selected.responsibility.notes}</p><span className="responsibility-status">{selected.responsibility.status === 'verified' ? 'Responsibility checked against official guidance' : selected.responsibility.status === 'conditional' ? 'Depends on location, asset ownership or land management' : 'Responsibility not yet confirmed'}</span></section>}
-            <div className="official-route"><div><span className="route-label">OFFICIAL COUNCIL ROUTE</span><strong>{selected.route.emailTo ? 'Email the council team' : selected.route.type === 'direct_form' ? 'Direct official reporting form' : selected.route.type === 'official_guidance' ? 'Official guidance and contact' : selected.route.type === 'phone' ? 'Call the council service' : 'Official service information'}</strong>{selected.route.emailTo && <span className="route-email">{selected.route.emailTo}</span>}</div><a href={officialRouteUrl} target={selected.route.emailTo || selected.route.type === 'phone' ? undefined : '_blank'} rel="noreferrer">{selected.route.actionLabel ?? 'Open official service'} ↗</a>{selected.route.emailTo && <a className="route-secondary" href={selected.route.url} target="_blank" rel="noreferrer">View council guidance ↗</a>}{selected.route.additionalRoutes?.map((route) => <a className="route-secondary" key={route.url} href={route.url} target={route.url.startsWith('tel:') ? undefined : '_blank'} rel="noreferrer">{route.label} ↗</a>)}</div>
+            <div className="official-route"><div><span className="route-label">OFFICIAL COUNCIL ROUTE</span><strong>{selected.route.emailTo ? routeTypeLabels.email : routeTypeLabels[selected.route.type] ?? 'Official service information'}</strong>{selected.route.emailTo && <span className="route-email">{selected.route.emailTo}</span>}</div><a href={officialRouteUrl} target={selected.route.emailTo || selected.route.type === 'phone' ? undefined : '_blank'} rel="noreferrer">{selected.route.actionLabel ?? 'Open official service'} ↗</a>{selected.route.emailTo && <a className="route-secondary" href={selected.route.url} target="_blank" rel="noreferrer">View council guidance ↗</a>}{selected.route.additionalRoutes?.map((route) => <a className="route-secondary" key={route.url} href={route.url} target={route.url.startsWith('tel:') ? undefined : '_blank'} rel="noreferrer">{route.label} ↗</a>)}</div>
             {canPrepareReport ? <>
               <div className="form-heading"><h3>Prepare your report</h3><span>Saved on this device</span></div>
               <label className="field-label">Where is the issue? <span>Required</span><input value={draft.location} onChange={(e) => updateDraft('location', e.target.value)} placeholder="Street, nearby landmark or postcode" /></label>
@@ -448,7 +466,7 @@ ${draft.extra}` : '',
               <div className="report-preview"><div className="preview-head"><strong>Your report summary</strong><span>Preview</span></div><pre>{reportText}</pre><button className="copy-button" onClick={copyReport}>{copied ? 'Copied to clipboard ✓' : 'Copy report text'}</button></div>
               <p className="privacy-note">Your draft is stored only in this browser on this device. MyCouncil does not submit reports or send your information to the council. Review the details and use the official council service to complete your report.</p>
               <a className="primary-button" href={officialRouteUrl} target={selected.route.emailTo ? undefined : '_blank'} rel="noreferrer">{selected.route.actionLabel ?? 'Continue to official council service'} <span>↗</span></a>
-              <button className="delete-draft" onClick={() => { setDraft(emptyDraft); try { localStorage.removeItem(`mycouncil-draft-${selected.id}`) } catch { /* no-op */ } }}>Clear this saved draft</button>
+              <button className="delete-draft" onClick={() => { setDraft(emptyDraft); persistDraft(selected.id, emptyDraft) }}>Clear this saved draft</button>
             </> : <div className="contact-only-note"><p><strong>No report form is provided here.</strong></p><p>Use the official contact or guidance links above to report this issue directly. MyCouncil has not asked you to enter details that cannot be handed on.</p></div>}
           </section>
         </div>
