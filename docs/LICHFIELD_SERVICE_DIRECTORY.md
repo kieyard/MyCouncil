@@ -36,7 +36,7 @@ The Office for National Statistics identifies Lichfield (E07000194) as a non-met
 ### Street cleansing, litter and bins
 
 - **Street-cleansing route:** https://www.lichfielddc.gov.uk/xfp/form/161
-- **Litter/dog-bin route:** https://www.lichfielddc.gov.uk/xfp/form/162
+- **Litter/dog-bin route:** https://www.lichfielddc.gov.uk/xfp/form/151
 - **Guidance:** Use the street-cleansing form for litter, broken glass, sharps and sweeping. Use the separate bin form for overflowing or damaged litter/dog bins.
 - **Responsibility:** Lichfield District Council describes cleansing and bin services for locations it owns, manages or has been commissioned to service. It says other parks' bins are emptied by their owner/manager. Street sweeping and weed spraying also depend on road adoption, estate management and parish commissions; Staffordshire County Council handles main roads and kerblines for weed spraying.
 - **Status / confidence:** verified / high for the routes; responsibility is conditional on the site and asset.
