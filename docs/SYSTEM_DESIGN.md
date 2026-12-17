@@ -62,7 +62,7 @@ Each route includes stable ID, council ID, issue category, aliases, service labe
 - Email: user-initiated mailto only; no silent sending.
 - Maps/geolocation: permission-based, HTTPS, optional, with an accessible text alternative.
 - Bin reminders: begin with user-entered schedule and .ics calendar export; browser notifications are best-effort only.
-- Roadworks: link to one.network and show LiveRoad's public embed only when the resident asks for it. The embed is centred on a point, so it cannot tell whether works are on the resident's route. Route-based matching needs a permitted feed with locations; see the roadmap.
+- Roadworks: DfT Street Manager open data archive, processed monthly by a scheduled GitHub Action into static tiles (`public/data/roadworks/`). The browser loads only the tiles along a journey and matches locally (ADR 0002). Data can lag up to a month for short-notice works, so keep one.network and the optional LiveRoad embed as live checks.
 
 ## Security and privacy
 HTTPS only; no frontend secrets; validate and escape user input; render JSON as text, never HTML; safe external links; no third-party analytics by default; no external LLM processing of reports; low dependency count; no personal data in source control.

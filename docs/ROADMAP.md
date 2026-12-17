@@ -31,7 +31,7 @@
 - [x] Add user-entered bin collection schedules stored locally in the browser.
 - [x] Add recurring .ics calendar export with a reminder the day before collection.
 - [ ] Test calendar imports and recurrence behaviour across Apple Calendar, Google Calendar and Outlook.
-- [ ] Investigate roadworks feed, licensing and CORS.
+- [x] Investigate roadworks feed, licensing and CORS. (Street Manager open data archive, processed monthly into static tiles; see ADR 0002.)
 - [x] Add locally saved named journeys with typed origin/destination addresses and travel mode.
 - [x] Add a one.network hand-off for manual roadworks checks and external route/area alert setup.
 - [ ] Connect a reliable roadworks feed and perform route matching for in-app alerts; do not enable until data coverage and privacy are verified. The current LiveRoad embed is centred on the journey midpoint and does not follow the route.
