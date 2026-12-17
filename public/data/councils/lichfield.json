@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "1.0",
+  "council": {
+    "id": "lichfield",
+    "name": "Lichfield District Council",
+    "country": "GB",
+    "nation": "England",
+    "councilType": "district",
+    "officialWebsite": "https://www.lichfielddc.gov.uk/",
+    "postcodeAreas": [],
+    "servicePackVersion": "0.1.0",
+    "lastReviewed": "2026-12-17",
+    "gssCode": "E07000194"
+  },
+  "defaultReportHub": "https://www.lichfielddc.gov.uk/xfp/form/347",
+  "services": [
+    {
+      "id": "lichfield-missed-bin",
+      "title": "Missed household bin collection",
+      "category": "bins_and_waste",
+      "aliases": [
+        "missed bin",
+        "bin not collected",
+        "missed recycling",
+        "missed food waste",
+        "missed caddy"
+      ],
+      "serviceLabel": "Bins & waste",
+      "route": {
+        "type": "direct_form",
+        "url": "https://www.lichfielddc.gov.uk/xfp/form/430",
+        "actionLabel": "Report a missed collection"
+      },
+      "guidance": "Check the council's missed-streets update first. Report only after 5.30pm on collection day, and before midnight on the next working day. The council says the form is for properties in Lichfield District or Tamworth Borough; this pack is selected only for postcodes whose returned administrative-district code is Lichfield.",
+      "requiredInformation": [
+        "location",
+        "dateTime",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.lichfielddc.gov.uk/recycling-bins-waste/missed-bin-collections",
+        "https://www.lichfielddc.gov.uk/xfp/form/430"
+      ],
+      "checkedAt": "2026-12-17",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "shared_or_conditional",
+        "authorityName": "Lichfield District Council through the joint waste collection service",
+        "status": "verified",
+        "notes": "The council publishes and operates the missed-collection route. The service is shared with Tamworth Borough Council; property-specific collection arrangements and reporting deadlines apply.",
+        "sourceUrls": [
+          "https://www.lichfielddc.gov.uk/xfp/form/430"
+        ]
+      }
+    },
+    {
+      "id": "lichfield-fly-tipping",
+      "title": "Fly-tipping",
+      "category": "waste_and_cleanliness",
+      "aliases": [
+        "fly tipping",
+        "fly-tipping",
+        "dumped rubbish",
+        "illegal dumping"
+      ],
+      "serviceLabel": "Waste & cleanliness",
+      "route": {
+        "type": "direct_form",
+        "url": "https://www.lichfielddc.gov.uk/xfp/form/411",
+        "actionLabel": "Report fly-tipping"
+      },
+      "guidance": "Check the live reports map before submitting a new report. Lichfield District Council says it clears fly-tipping from roads, pavements and council-owned land. On private land it asks the landowner to remove the waste, while its environmental health team may investigate offences on public or private land. Do not approach suspected offenders or handle hazardous waste.",
+      "requiredInformation": [
+        "location",
+        "dateTime",
+        "description",
+        "hazard"
+      ],
+      "sourceUrls": [
+        "https://www.lichfielddc.gov.uk/home-garden/fly-tipping",
+        "https://www.lichfielddc.gov.uk/xfp/form/411"
+      ],
+      "checkedAt": "2026-12-17",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "shared_or_conditional",
+        "authorityName": "Lichfield District Council for clearance on roads, pavements and council-owned land; landowner for private-land clearance",
+        "status": "conditional",
+        "notes": "The council accepts reports and investigates offences across the district, but its stated clearance scope is roads, pavements and council-owned land. Private-land clearance remains the landowner's responsibility.",
+        "sourceUrls": [
+          "https://www.lichfielddc.gov.uk/home-garden/fly-tipping"
+        ]
+      }
+    },
+    {
+      "id": "lichfield-street-cleansing",
+      "title": "Street cleanliness, litter or overflowing litter bin",
+      "category": "waste_and_cleanliness",
+      "aliases": [
+        "street cleaning",
+        "street cleansing",
+        "litter",
+        "broken glass",
+        "syringe",
+        "sharps",
+        "overflowing litter bin",
+        "dog waste bin"
+      ],
+      "serviceLabel": "Waste & cleanliness",
+      "route": {
+        "type": "direct_form",
+        "url": "https://www.lichfielddc.gov.uk/xfp/form/161",
+        "actionLabel": "Report a street cleansing issue",
+        "additionalRoutes": [
+          {
+            "label": "Report a litter or dog bin issue",
+            "url": "https://www.lichfielddc.gov.uk/xfp/form/162"
+          }
+        ]
+      },
+      "guidance": "Use the street-cleansing form for litter, broken glass, sharps and sweeping issues. Use the separate litter/dog-bin route for overflowing or damaged bins. Lichfield District Council says it empties bins it owns or has been commissioned to service; other bins remain with their owner or managing organisation. Street sweeping and weed control also vary by road and estate.",
+      "requiredInformation": [
+        "location",
+        "description"
+      ],
+      "sourceUrls": [
+        "https://www.lichfielddc.gov.uk/xfp/form/161",
+        "https://www.lichfielddc.gov.uk/xfp/form/347",
+        "https://www.lichfielddc.gov.uk/street-cleansing-litter-graffiti/street-cleansing-services/2",
+        "https://www.lichfielddc.gov.uk/street-cleansing-litter-graffiti/street-cleansing-services/3"
+      ],
+      "checkedAt": "2026-12-17",
+      "status": "verified",
+      "confidence": "high",
+      "responsibility": {
+        "authorityType": "shared_or_conditional",
+        "authorityName": "Lichfield District Council for its own cleansing rounds and bins it owns or is commissioned to empty; other asset owners or Staffordshire County Council may be responsible",
+        "status": "conditional",
+        "notes": "The council states that it sweeps defined-kerb roads subject to adoption/management arrangements, and empties bins in town centres, council-managed parks and commissioned parish locations. Other bins and some highway maintenance tasks belong to other organisations.",
+        "sourceUrls": [
+          "https://www.lichfielddc.gov.uk/street-cleansing-litter-graffiti/street-cleansing-services/2",
+          "https://www.lichfielddc.gov.uk/street-cleansing-litter-graffiti/street-cleansing-services/3",
+          "https://www.lichfielddc.gov.uk/xfp/form/347"
+        ]
+      }
+    }
+  ],
+  "sourceMetadata": {
+    "postcodeAuthority": "Postcodes.io returns an administrative-district GSS code for each full postcode. MyCouncil selects this pack only when the returned code is exactly E07000194. postcodeAreas remains empty because outward postcode districts are not authoritative council boundaries.",
+    "postcodeSources": [
+      "https://postcodes.io/docs",
+      "https://geoportal.statistics.gov.uk/"
+    ],
+    "councilIdentitySources": [
+      "https://www.ons.gov.uk/explore-local-statistics/areas/E07000194-lichfield",
+      "https://www.lichfielddc.gov.uk/"
+    ]
+  }
+}
