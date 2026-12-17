@@ -47,6 +47,7 @@ The Vite configuration is prepared for the repository path `/MyCouncil/` on GitH
 - [Cannock Chase service directory](docs/CANNOCK_CHASE_SERVICE_DIRECTORY.md)
 - [South Staffordshire service directory](docs/SOUTH_STAFFORDSHIRE_SERVICE_DIRECTORY.md)
 - [Stafford Borough service directory](docs/STAFFORD_BOROUGH_SERVICE_DIRECTORY.md)
+- [Lichfield District service directory](docs/LICHFIELD_SERVICE_DIRECTORY.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Architecture decision](docs/decisions/0001-static-first-architecture.md)
 
