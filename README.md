@@ -6,7 +6,7 @@ A low-cost, client-side-first council services helper. The first pilot is Walsal
 
 The initial React + TypeScript + Vite app is in place. It currently includes:
 
-- Search and category filtering over the Walsall, Sandwell, Wolverhampton, Dudley, Cannock Chase, South Staffordshire and Stafford Borough service directories
+- Search and category filtering over the Walsall, Sandwell, Wolverhampton, Dudley, Cannock Chase, South Staffordshire, Stafford Borough and Lichfield District service directories
 - Postcode-based service-pack selection using the exact administrative-district GSS code returned for each postcode
 - Guided report preparation for the starter issue types
 - A report preview with copy-to-clipboard
