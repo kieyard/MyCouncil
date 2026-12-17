@@ -23,6 +23,10 @@ jobs:
         run: npm ci
       - name: Validate council data
         run: npm run validate:data
+      - name: Validate roadworks data (if present)
+        run: npm run validate:roadworks
+      - name: Test the roadworks data build
+        run: python3 -m unittest discover -s scripts/roadworks
       - name: Type-check
         run: npm run typecheck
       - name: Build
