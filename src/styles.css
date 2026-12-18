@@ -347,3 +347,16 @@ footer>a:last-child{color:#536e61;text-decoration:none;font-weight:600}
 .report-inline-phone{display:inline-flex;gap:6px;align-items:baseline;text-decoration:none}
 .report-inline-phone strong{text-decoration:underline}
 .report-inline-phone small{color:#7d8d80;font-weight:400}
+.bin-lookup{margin-top:30px;background:#fff;border:1px solid #e3e7df;border-radius:10px;padding:23px}
+.bin-lookup h3{font-family:Manrope,sans-serif;font-size:17px;margin:0 0 6px}
+.bin-lookup>p{margin:0;color:#6e7c73;font-size:12px;line-height:1.6}
+.bin-lookup-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.bin-lookup-row .bin-submit{width:auto;margin:0 0 14px;padding-inline:20px}
+.bin-lookup-row .bin-submit:disabled{opacity:.55;cursor:default}
+.bin-lookup-message{margin:4px 0 0;padding:10px 12px;border-radius:7px;background:#fffaf3;border:1px solid #e8c9a8;color:#5b4a3a;font-size:12px;line-height:1.5}
+.bin-address{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:14px 16px;border-radius:10px;background:#edf2e9;font-size:12px;color:#33493f}
+.bin-address div{display:flex;flex-wrap:wrap;gap:12px}
+.bin-address button{border:0;background:none;padding:0;color:#17483d;font-size:11px;font-weight:700;text-decoration:underline;cursor:pointer}
+.bin-address small{flex-basis:100%;color:#6e7c73;font-size:11px}
+.bin-schedule-card .bin-change{color:#9a5b1e;font-weight:700}
+@media(max-width:560px){.bin-lookup{padding:18px}.bin-lookup-row{grid-template-columns:1fr}.bin-lookup-row .bin-submit{width:100%}}

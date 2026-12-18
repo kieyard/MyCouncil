@@ -18,6 +18,9 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const UK_PHONE = /^(0\d{2,4} ?\d{3,4} ?\d{3,4}|0\d{4} ?\d{6})$/
 const REQUIRED_INFORMATION = new Set(['location', 'description', 'dateTime', 'hazard', 'approximateSize', 'wasteType', 'obstruction', 'assetReference', 'address', 'binType', 'collectionDate', 'landType'])
 const STALE_AFTER_DAYS = 180
+const BIN_LOOKUP_TYPES = new Set(['external', 'manual', 'api'])
+// Lookups the app can call from the browser; each needs code in src/binLookup.ts.
+const BIN_LOOKUP_PROVIDERS = new Set(['cannock-chase'])
 
 const errors = []
 const warnings = []
@@ -78,7 +81,15 @@ for (const file of packFiles) {
   checkDate(`${where} council.lastReviewed`, council.lastReviewed)
   if (!isUrl(pack.defaultReportHub)) fail(where, 'defaultReportHub must be an https URL')
   const lookup = pack.binCollection?.lookup
+  if (lookup && !BIN_LOOKUP_TYPES.has(lookup.type)) fail(where, `unknown binCollection.lookup.type ${JSON.stringify(lookup.type)}`)
   if (lookup?.type === 'external' && !isUrl(lookup.url)) fail(where, 'binCollection.lookup.url must be an https URL')
+  if (lookup?.type === 'api') {
+    if (!BIN_LOOKUP_PROVIDERS.has(lookup.provider)) fail(where, `binCollection.lookup.provider ${JSON.stringify(lookup.provider)} has no code in src/binLookup.ts`)
+    if (!isUrl(lookup.endpoint)) fail(where, 'binCollection.lookup.endpoint must be an https URL')
+    if (lookup.url !== undefined && !isUrl(lookup.url)) fail(where, 'binCollection.lookup.url must be an https URL')
+    checkDate(`${where} binCollection.lookup.checkedAt`, lookup.checkedAt)
+    checkUrlList(`${where} binCollection.lookup.sourceUrls`, lookup.sourceUrls)
+  }
 
   if (!Array.isArray(pack.services) || pack.services.length === 0) { fail(where, 'services must be a non-empty array'); continue }
   for (const service of pack.services) {

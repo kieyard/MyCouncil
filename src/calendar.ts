@@ -19,6 +19,10 @@ export type CalendarEvent = {
   endDate?: string
   /** RFC 5545 RRULE value, e.g. FREQ=WEEKLY;INTERVAL=2 */
   recurrence?: string
+  /** Dates (YYYY-MM-DD) the recurrence skips, e.g. a collection moved for a bank holiday. */
+  exceptDates?: string[]
+  /** Extra dates (YYYY-MM-DD) on top of the recurrence, e.g. where that collection moved to. */
+  extraDates?: string[]
   alarm?: CalendarAlarm
 }
 
@@ -86,6 +90,8 @@ export function buildCalendar(name: string, events: CalendarEvent[], now = new D
     if (event.description) lines.push(`DESCRIPTION:${escapeText(event.description)}`)
     if (event.location) lines.push(`LOCATION:${escapeText(event.location)}`)
     if (event.recurrence) lines.push(`RRULE:${event.recurrence}`)
+    if (event.exceptDates?.length) lines.push(`EXDATE;VALUE=DATE:${event.exceptDates.map(compactDate).join(',')}`)
+    if (event.extraDates?.length) lines.push(`RDATE;VALUE=DATE:${event.extraDates.map(compactDate).join(',')}`)
     lines.push('TRANSP:TRANSPARENT') // reminders, not meetings: don't show as busy
     if (event.alarm) {
       lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${escapeText(event.alarm.description)}`, `TRIGGER:${event.alarm.trigger}`, 'END:VALARM')

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GetCollectionByUprnAndDateResponse xmlns="http://webservices.whitespacews.com/">
+  <GetCollectionByUprnAndDateResult>
+    <ErrorCode>0</ErrorCode>
+    <ErrorDescription>Success</ErrorDescription>
+    <SuccessFlag>true</SuccessFlag>
+    <Collections>
+      <Collection>
+        <Service>Food Waste Collection Service</Service>
+        <Round>FW2</Round>
+        <Schedule>Mon</Schedule>
+        <Day>Monday</Day>
+        <Date>19/12/2026 00:00:00</Date>
+      </Collection>
+      <Collection>
+        <Service>Refuse Collection Service</Service>
+        <Round>DW1</Round>
+        <Schedule>MonFort2</Schedule>
+        <Day>Monday</Day>
+        <Date>19/12/2026 00:00:00</Date>
+      </Collection>
+      <Collection>
+        <Service>Food Waste Collection Service</Service>
+        <Round>FW2</Round>
+        <Schedule>Mon</Schedule>
+        <Day>Monday</Day>
+        <Date>28/12/2026 00:00:00</Date>
+      </Collection>
+      <Collection>
+        <Service>Garden Collection Service</Service>        <Round>OG3</Round>
+        <Schedule>MonFort1</Schedule>
+        <Day>Monday</Day>
+        <Date>28/12/2026 00:00:00</Date>
+      </Collection>
+      <Collection>
+        <Service>Recycle Collection Service</Service>
+        <Round>RY1</Round>
+        <Schedule>MonFort1</Schedule>
+        <Day>Monday</Day>
+        <Date>28/12/2026 00:00:00</Date>
+      </Collection>
+      <Collection>
+        <Service>Food Waste Collection Service</Service>
+        <Round>FW2</Round>
+        <Schedule>Mon</Schedule>
+        <Day>Monday</Day>
+        <Date>04/01/2027 00:00:00</Date>
+      </Collection>
+      <Collection>
+        <Service>Refuse Collection Service</Service>
+        <Round>DW1</Round>
+        <Schedule>MonFort2</Schedule>
+        <Day>Monday</Day>
+        <Date>04/01/2027 00:00:00</Date>
+      </Collection>
+      <Collection>
+        <Service>Food Waste Collection Service</Service>
+        <Round>FW2</Round>
+        <Schedule>Mon</Schedule>
+        <Day>Monday</Day>
+        <Date>11/01/2027 00:00:00</Date></Collection>
+      <Collection>
+        <Service>Recycle Collection Service</Service>
+        <Round>RY1</Round>
+        <Schedule>MonFort1</Schedule>
+        <Day>Monday</Day>
+        <Date>11/01/2027 00:00:00</Date>
+      </Collection>
+      <Collection>
+        <Service>Food Waste Collection Service</Service>
+        <Round>FW2</Round>
+        <Schedule>Mon</Schedule>
+        <Day>Monday</Day>
+        <Date>18/01/2027 00:00:00</Date>
+      </Collection>
+      <Collection>
+        <Service>Refuse Collection Service</Service>
+        <Round>DW1</Round>
+        <Schedule>MonFort2</Schedule>
+        <Day>Monday</Day>
+        <Date>18/01/2027 00:00:00</Date>
+      </Collection>
+    </Collections>
+  </GetCollectionByUprnAndDateResult>
+</GetCollectionByUprnAndDateResponse>

@@ -20,10 +20,17 @@
       "Garden waste"
     ],
     "lookup": {
-      "type": "external",
+      "type": "api",
+      "provider": "cannock-chase",
+      "endpoint": "https://ccdc.opendata.onl/DynamicCall.dll",
       "url": "https://www.cannockchasedc.gov.uk/residents/welcome-our-waste-and-recycling-service",
       "label": "Cannock Chase waste and recycling information",
-      "instructions": "Use the council's waste pages and property-specific collection information. Check current arrangements and eligibility on the official council site."
+      "instructions": "MyCouncil asks Cannock Chase Council's bin collection service for your dates, so they include bank holiday changes. If the lookup is unavailable, add your dates by hand.",
+      "checkedAt": "2026-12-18",
+      "sourceUrls": [
+        "https://ccdc.opendata.onl/CCDC_WasteCollection",
+        "https://www.cannockchasedc.gov.uk/residents/welcome-our-waste-and-recycling-service"
+      ]
     }
   },
   "services": [

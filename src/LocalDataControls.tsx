@@ -43,6 +43,12 @@ function readSavedItems(): SavedItem[] | null {
           }
         } catch { /* show malformed data as a removable entry */ }
       }
+      if (key.startsWith('mycouncil-bin-address-')) {
+        let detail = 'Address used to look up bin days'
+        try { detail = String((JSON.parse(raw) as { address?: string }).address ?? detail) } catch { /* keep the generic label */ }
+        items.push({ id: key, storageKey: key, title: 'Bin lookup address', detail, kind: 'bin' })
+        continue
+      }
       if (key === 'mycouncil-selected-council') items.push({ id: key, storageKey: key, title: 'Selected council preference', detail: raw === 'none' ? 'No council selected' : raw, kind: 'setting' })
       else items.push({ id: key, storageKey: key, title: key.replace('mycouncil-', '').replace(/-/g, ' '), detail: 'Stored MyCouncil data', kind: 'other' })
     }

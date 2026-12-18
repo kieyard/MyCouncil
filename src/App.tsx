@@ -1,12 +1,12 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react'
-import BinReminders from './BinReminders'
+import BinReminders, { type BinCollectionConfig } from './BinReminders'
 import SavedJourneys from './SavedJourneys'
 import LocalDataControls from './LocalDataControls'
 import ReportPanel, { type Service } from './ReportPanel'
 import { findCouncilByGssCode, findCouncilById } from './councils'
 
 type CouncilPack = {
-  binCollection?: { binTypes?: string[]; lookup?: { type: 'external' | 'manual'; url?: string; label?: string; instructions?: string } }
+  binCollection?: BinCollectionConfig
   council: { id: string; name: string; officialWebsite: string }
   defaultReportHub: string
   services: Service[]
@@ -330,7 +330,7 @@ function App() {
           </> : <div className="area-not-supported"><strong>{areaStatus === 'other' ? `We haven't added ${detectedCouncil} yet.` : 'Find your council to see its services.'}</strong><p>{areaStatus === 'other' ? 'To avoid sending you to the wrong council, council-specific services and bin information are hidden. You can still use the general journey tools while we build support for more councils.' : 'Enter your postcode above, or use your location, so MyCouncil only shows routes for the council that covers your area.'}</p></div>}
         </section>
 
-        {activeCouncilId && pack?.binCollection && <BinReminders key={activeCouncilId} config={pack.binCollection} councilId={activeCouncilId} />}
+        {activeCouncilId && pack?.binCollection && <BinReminders key={activeCouncilId} config={pack.binCollection} councilId={activeCouncilId} councilName={pack.council.name} />}
 
         <SavedJourneys />
 

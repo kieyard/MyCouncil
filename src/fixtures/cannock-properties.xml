@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Properties>
+  <Property>
+    <UPRN>100000000001</UPRN>
+    <Address>1 EXAMPLE DRIVE
+HEDNESFORD
+CANNOCK
+STAFFORDSHIRE
+WS12 0ZZ</Address>
+    <Latitude>52.7</Latitude>
+    <Longitude>-2.0</Longitude>
+  </Property>
+  <Property>
+    <UPRN>100000000002</UPRN>
+    <Address>FLAT 2, O&apos;NEILL &amp; SONS HOUSE
+CANNOCK
+STAFFORDSHIRE
+WS12 0ZZ</Address>
+  </Property>
+  <Property>
+    <UPRN></UPRN>
+    <Address>NO UPRN</Address>
+  </Property>
+</Properties>
