@@ -1,0 +1,10 @@
+{
+  "description": "Settings for scripts/roadworks/build.py. The region box covers the West Midlands metropolitan area and Staffordshire, with margin for journeys that leave the supported councils.",
+  "archiveBaseUrl": "https://opendata.manage-roadworks.service.gov.uk",
+  "monthsToRead": 4,
+  "region": { "west": -2.75, "south": 52.25, "east": -1.25, "north": 53.25 },
+  "tileSizeDegrees": 0.1,
+  "dropEndedMoreThanDaysAgo": 1,
+  "dropInProgressEndedMoreThanDaysAgo": 14,
+  "simplifyToleranceMetres": 5
+}

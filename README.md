@@ -34,7 +34,18 @@ npm run preview
 
 `npm run build` first runs `npm run check`, which validates every council data file (`npm run validate:data`) and type-checks the app (`npm run typecheck`). CI runs the same checks on every pull request.
 
-The temporary roadworks test lab (`?page=roadworks-test`) is available in `npm run dev` only and is excluded from production builds.
+## Roadworks data
+
+Roadworks come from the Department for Transport's Street Manager open data archive (Open Government Licence). The **Deploy** workflow rebuilds them on the 3rd of each month: it runs `scripts/roadworks/build.py`, publishes the result to the `roadworks-data` branch and copies it into `public/data/roadworks/` for every deploy. Generated data is not committed to `main`.
+
+To get the data locally, either copy it from the branch:
+
+```bash
+git fetch origin roadworks-data
+mkdir -p public/data/roadworks && git archive FETCH_HEAD | tar -x -C public/data/roadworks
+```
+
+or build it yourself with `npm run roadworks:build` (Python 3.10+; downloads about 4 GB). See [ADR 0002](docs/decisions/0002-roadworks-data-source.md) for the source, its limits and the alternatives considered. Run the pipeline's tests with `python3 -m unittest discover -s scripts/roadworks`.
 
 ## Adding a council
 
@@ -61,7 +72,8 @@ The Vite configuration is prepared for the repository path `/MyCouncil/` on GitH
 - [Stafford Borough service directory](docs/STAFFORD_BOROUGH_SERVICE_DIRECTORY.md)
 - [Lichfield District service directory](docs/LICHFIELD_SERVICE_DIRECTORY.md)
 - [Roadmap](docs/ROADMAP.md)
-- [Architecture decision](docs/decisions/0001-static-first-architecture.md)
+- [ADR 0001: Static-first architecture](docs/decisions/0001-static-first-architecture.md)
+- [ADR 0002: Roadworks data source](docs/decisions/0002-roadworks-data-source.md)
 
 ## Data quality
 

@@ -4,22 +4,75 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      refresh_roadworks:
+        description: Rebuild roadworks data from the Street Manager archive before deploying
+        type: boolean
+        default: false
+  schedule:
+    # The DfT Street Manager archive publishes each month's permit notifications on the 1st of the next month.
+    - cron: '41 4 3 * *'
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Never cancel a roadworks refresh part-way through; queued deploys wait their turn.
+  cancel-in-progress: false
 
 jobs:
+  roadworks-data:
+    if: github.event_name == 'schedule' || inputs.refresh_roadworks
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build roadworks data from the Street Manager archive
+        run: python3 scripts/roadworks/build.py
+      - name: Validate roadworks data
+        run: node scripts/validate-roadworks.mjs --require
+      - name: Publish to the roadworks-data branch
+        # The branch holds only the latest data in a single commit, so main's history stays small.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          complete_until=$(node -p "require('./public/data/roadworks/manifest.json').dataCompleteUntil")
+          cd public/data/roadworks
+          git init -q -b roadworks-data
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -qm "Roadworks data complete until ${complete_until}"
+          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" roadworks-data
+
   build:
+    needs: roadworks-data
+    # Runs after a successful refresh, and on ordinary deploys where the refresh job is skipped.
+    if: ${{ !cancelled() && needs.roadworks-data.result != 'failure' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Add the latest roadworks data
+        run: |
+          if git ls-remote --exit-code --heads origin roadworks-data > /dev/null; then
+            git fetch --depth 1 origin roadworks-data
+            mkdir -p public/data/roadworks
+            git archive FETCH_HEAD | tar -x -C public/data/roadworks
+          else
+            echo "::warning::No roadworks-data branch yet. Run this workflow with 'Rebuild roadworks data' ticked to create it."
+          fi
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -27,7 +80,7 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Build (validates council data and type-checks first)
+      - name: Build (validates council and roadworks data and type-checks first)
         run: npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -35,11 +88,15 @@ jobs:
           path: dist
 
   deploy:
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
