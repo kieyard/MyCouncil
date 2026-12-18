@@ -298,3 +298,20 @@ footer>a:last-child{color:#536e61;text-decoration:none;font-weight:600}
 .route-roadworks-recalculate{background:none;color:#557567;padding:4px 0;border-radius:0}
 .route-roadworks button:disabled{opacity:.6;cursor:wait}
 @media(max-width:560px){.route-roadworks{padding:10px}.route-roadworks-periods{width:100%}.route-roadworks-periods button{flex:1}}
+.route-roadworks-calendar{display:grid;gap:4px;margin-top:10px}
+.route-roadworks-calendar button{justify-self:start;border:1px solid #17483d;border-radius:7px;background:#fff;color:#17483d;padding:8px 12px;font-size:11px;font-weight:700;cursor:pointer}
+.route-roadworks-calendar span{color:#7c887f;font-size:11px}
+
+/* New roadworks on saved journeys since they were last checked */
+.journey-updates{margin:0 0 12px;padding:12px 14px;border:1px solid #e8c9a8;border-left:4px solid #c7782f;border-radius:8px;background:#fffaf3;color:#5b4a3a;font-size:12px;line-height:1.5}
+.journey-updates strong{display:block;color:#7a4a1f;font-size:13px}
+.journey-updates ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.journey-updates li{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.journey-updates button{flex:none;border:0;border-radius:6px;background:#c7782f;color:#fff;padding:6px 11px;font-size:11px;font-weight:700;cursor:pointer}
+.reminder-help{margin-top:12px;border:1px solid #e3e7df;border-radius:8px;background:#fff;padding:0 14px;font-size:12px;line-height:1.6;color:#4d5d55}
+.reminder-help summary{cursor:pointer;padding:10px 0;color:#17483d;font-weight:700}
+.reminder-help summary:focus-visible{outline:2px solid #17483d;outline-offset:2px}
+.reminder-help dl{margin:0 0 8px;display:grid;gap:2px}
+.reminder-help dt{font-weight:700;color:#18352f;margin-top:6px}
+.reminder-help dd{margin:0}
+.reminder-help p{margin:6px 0 12px}

@@ -62,7 +62,8 @@ Each route includes stable ID, council ID, issue category, aliases, service labe
 - Email: user-initiated mailto only; no silent sending.
 - Maps/geolocation: permission-based, HTTPS, optional, with an accessible text alternative.
 - Journey routes: calculated once per saved journey by FOSSGIS OSRM from the two map positions, stored on the device, and matched to roadworks tiles locally (ADR 0003).
-- Bin reminders: begin with user-entered schedule and .ics calendar export; browser notifications are best-effort only.
+- Reminders: no server sends notifications. Bins and journey roadworks export to .ics files with alarms, and the app checks saved journeys for unseen roadworks when it opens (ADR 0004).
+- Offline: `public/sw.js` caches the app shell, council data and roadworks tiles from MyCouncil's own origin only; requests to other sites go straight to the network.
 - Roadworks: DfT Street Manager open data archive, processed monthly by a scheduled GitHub Action into static tiles (`public/data/roadworks/`). The browser loads only the tiles along a journey and matches locally (ADR 0002). Data can lag up to a month for short-notice works, so keep one.network and the optional LiveRoad embed as live checks.
 
 ## Security and privacy
