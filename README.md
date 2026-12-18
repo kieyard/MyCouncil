@@ -10,7 +10,7 @@ The initial React + TypeScript + Vite app is in place. It currently includes:
 - Postcode-based service-pack selection using the exact administrative-district GSS code returned for each postcode (no council is assumed until a postcode is checked)
 - Reporting by the best route the council offers: a short form that opens a ready-to-send email where the council publishes an address for that issue; otherwise a call button or a link to the council's own form, each with a checklist of what to have ready (see [DATA_MODEL.md](docs/DATA_MODEL.md#reporting-route-coverage) for coverage)
 - Local browser draft saving, with per-item and clear-all deletion controls
-- Bin collection schedules entered by the resident, with `.ics` calendar export and a reminder the day before
+- Bin collection days: looked up automatically from the council where its lookup allows it (Cannock Chase so far, including bank holiday changes), otherwise entered by the resident; `.ics` calendar export with a reminder the day before
 - Saved journeys checked for roadworks along the route itself (Department for Transport open data, matched on the device), with a calendar file of works on the route and a "new roadworks" notice when the app opens
 - Installable on a phone's home screen and usable offline (a service worker caches the app and its public data only)
 - Direct hand-off links to official council services

@@ -31,6 +31,9 @@
 
 ## Phase 2 — Reminders and local information
 - [x] Add user-entered bin collection schedules stored locally in the browser.
+- [x] Look up bin days automatically where the council's lookup allows browser requests: Cannock Chase (ADR 0005, issue #4).
+- [ ] Ask the other councils to allow cross-origin requests to their bin lookups, or to publish calendar files.
+- [ ] Future: bin days for councils whose lookups block browsers. Options are a small stateless relay (e.g. a Cloudflare Worker) or an installed phone app that scrapes on the device; see ADR 0005, "Scraping in the browser".
 - [x] Add recurring .ics calendar export with a reminder the day before collection.
 - [ ] Test calendar imports and recurrence behaviour across Apple Calendar, Google Calendar and Outlook. (Files are validated against RFC 5545 in tests; Google Calendar is known to drop imported alarms, and the app tells residents.)
 - [x] Investigate roadworks feed, licensing and CORS. (Street Manager open data archive, processed monthly into static tiles; see ADR 0002.)

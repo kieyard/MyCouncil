@@ -110,6 +110,22 @@ Checked 18 December 2026 against each council's current pages. "Website" counts 
 
 Not yet checked: Wolverhampton's and South Staffordshire's pages refuse automated requests, so their services keep their website routes until someone checks them by hand. Dudley and Lichfield publish no team email or issue-specific number on the pages checked.
 
+## Bin collection lookups
+
+`binCollection.lookup.type` is one of:
+
+- `external`: a link to the council's own lookup; the resident types their dates in.
+- `manual`: no link; the resident types their dates in.
+- `api`: MyCouncil fetches the dates in the browser. Needs `provider` (code in `src/binLookup.ts`), `endpoint`, `checkedAt` and `sourceUrls`; `url`, `label` and `instructions` are optional. Only for lookups that allow cross-origin requests (ADR 0005).
+
+    "lookup": {
+      "type": "api",
+      "provider": "cannock-chase",
+      "endpoint": "https://ccdc.opendata.onl/DynamicCall.dll",
+      "checkedAt": "2026-12-18",
+      "sourceUrls": ["https://ccdc.opendata.onl/CCDC_WasteCollection"]
+    }
+
 ## Local browser storage entities (planned shape)
 ResidentProfile: id, postcode, councilId, optional displayName/email, updatedAt.
 
