@@ -48,6 +48,16 @@ How the lookups were found: the open-source [UKBinCollectionData](https://github
 - **We could not confirm the council's own pages link to this service.** The council's bin-day page sits behind a bot check. The service is titled "Cannock Chase Council - Bin Collection Dates" and returns data from the council's waste system, so it is treated as official, but this is worth confirming with the council.
 - **Privacy:** the postcode and address go to the council's service, as they would on the council's own site. The app says so next to the lookup. Nothing is sent to MyCouncil.
 
+## Scraping in the browser
+
+Reading the councils' bin pages from the browser and scraping them there was also tested (18 December 2026). A script on a page served from `kieyard.github.io` could read Cannock Chase's service but was blocked by the browser for Lichfield, Stafford and Walsall, because their pages send no `Access-Control-Allow-Origin` header. Wolverhampton, South Staffordshire, Sandwell and Dudley also refuse automated requests outright. Browser-side scraping is therefore not possible for these councils, whatever the scraping code does.
+
+Ways round it, for a future decision:
+
+1. **A small relay** (for example a Cloudflare Worker that stores nothing) fetches the council page and returns it with a cross-origin header. Cheap, but it is a server, and residents' postcodes and addresses would pass through it. Public CORS proxies do the same but put residents' data through a third party and are unreliable.
+2. **An installed phone app** (for example the site wrapped with Capacitor) is not bound by the browser's cross-origin rule, so it could scrape on the resident's own device. Needs app store releases.
+3. **Ask councils** to allow cross-origin requests on their bin lookups or publish per-address calendar files.
+
 ## Next steps
 
 - Ask the other councils whether their lookups could allow cross-origin requests, or publish per-address calendar files. Either would let them use the same approach.
