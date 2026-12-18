@@ -30,9 +30,13 @@
       "route": {
         "type": "council_service_page",
         "url": "https://staffordbc.gov.uk/recycling-and-waste-what-do-i-do-if",
-        "actionLabel": "Check and report a missed collection"
+        "actionLabel": "Check and report a missed collection",
+        "phone": {
+          "label": "Waste Management team",
+          "number": "01785 619402"
+        }
       },
-      "guidance": "Check that the container was presented correctly and that the collection was genuinely missed. Stafford Borough Council says residents can report missed green, blue and brown bin/bag collections and grey food-waste caddies online or by phone. Check the current council instructions and eligibility before reporting.",
+      "guidance": "Check that the container was presented correctly and that the collection was genuinely missed. Stafford Borough Council asks residents to call its Waste Management team on 01785 619402 about a genuinely missed green, blue or brown bin, blue bag or grey food-waste caddy. You can also report it online.",
       "requiredInformation": [
         "location",
         "dateTime",
@@ -43,7 +47,7 @@
         "https://staffordbc.gov.uk/faq",
         "https://staffordbc.gov.uk/waste-management-service-online-forms"
       ],
-      "checkedAt": "2026-12-13",
+      "checkedAt": "2026-12-18",
       "status": "verified",
       "confidence": "high",
       "responsibility": {
@@ -55,7 +59,11 @@
           "https://staffordbc.gov.uk/recycling-and-waste-what-do-i-do-if",
           "https://staffordbc.gov.uk/waste-management-service-online-forms"
         ]
-      }
+      },
+      "checklist": [
+        "Your address and postcode",
+        "Which bin, bag or caddy was missed, and the collection day"
+      ]
     },
     {
       "id": "stafford-street-cleanliness",
@@ -74,9 +82,14 @@
       "route": {
         "type": "council_service_page",
         "url": "https://www.staffordbc.gov.uk/streetscene-to-report-a-problem-make-a-comment-or-complaint",
-        "actionLabel": "Open Streetscene reporting options"
+        "actionLabel": "Email Stafford Borough Council",
+        "emailTo": "info@staffordbc.gov.uk",
+        "phone": {
+          "label": "Streetscene",
+          "number": "01785 619401"
+        }
       },
-      "guidance": "Stafford Borough Council lists grounds maintenance and street-cleansing work including road sweeping, dog-mess removal and emptying litter bins, with reports through its customer portal. Confirm the exact site or asset before reporting: roads, pavements and street lighting are Staffordshire County Council responsibilities, not the borough council's.",
+      "guidance": "Stafford Borough Council handles road sweeping, litter picks, dog mess and litter bins, and asks residents to email info@staffordbc.gov.uk to report them (or call 01785 619401). Roads, pavements and street lighting are Staffordshire County Council's responsibility, not the borough council's.",
       "requiredInformation": [
         "location",
         "description"
@@ -85,7 +98,7 @@
         "https://www.staffordbc.gov.uk/streetscene-to-report-a-problem-make-a-comment-or-complaint",
         "https://www.staffordbc.gov.uk/streetscene-frequently-asked-questions"
       ],
-      "checkedAt": "2026-12-13",
+      "checkedAt": "2026-12-18",
       "status": "verified",
       "confidence": "high",
       "responsibility": {
@@ -112,9 +125,14 @@
       "route": {
         "type": "council_service_page",
         "url": "https://staffordbc.gov.uk/dumping-of-waste-and-fly-tipping",
-        "actionLabel": "Report fly-tipping to Stafford Borough Council"
+        "actionLabel": "Email Stafford Borough Council",
+        "emailTo": "info@staffordbc.gov.uk",
+        "phone": {
+          "label": "Environmental crime team",
+          "number": "01785 619000"
+        }
       },
-      "guidance": "The borough investigates fly-tipping across the borough, including on private land, and provides an online reporting form. It does not remove fly-tipping from private land: removal is the responsibility of the landowner or occupier, although the council may require them to remove it. For a fly-tip obstructing or causing a problem on a road, check the county highway reporting route. Do not approach suspected offenders or handle unknown waste.",
+      "guidance": "Stafford Borough Council investigates fly-tipping across the borough, including on private land. It lists fly-tipping under environmental crime, which residents can report by emailing info@staffordbc.gov.uk or calling 01785 619000. It does not remove fly-tipping from private land: that is the landowner's job, although the council may require them to. If a vehicle was involved, the council will need a signed statement from you before it can trace the keeper. Do not approach anyone you see dumping waste, and do not touch unknown or hazardous waste.",
       "requiredInformation": [
         "location",
         "dateTime",
@@ -125,7 +143,7 @@
         "https://staffordbc.gov.uk/dumping-of-waste-and-fly-tipping",
         "https://www.staffordbc.gov.uk/streetscene-to-report-a-problem-make-a-comment-or-complaint"
       ],
-      "checkedAt": "2026-12-13",
+      "checkedAt": "2026-12-18",
       "status": "verified",
       "confidence": "high",
       "responsibility": {
@@ -137,7 +155,10 @@
           "https://staffordbc.gov.uk/dumping-of-waste-and-fly-tipping",
           "https://www.staffordbc.gov.uk/streetscene-to-report-a-problem-make-a-comment-or-complaint"
         ]
-      }
+      },
+      "checklist": [
+        "Vehicle registration and a description of the vehicle, if you saw it being dumped"
+      ]
     }
   ],
   "sourceMetadata": {

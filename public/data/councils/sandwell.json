@@ -44,10 +44,6 @@
         "actionLabel": "View Sandwell stray dog guidance",
         "additionalRoutes": [
           {
-            "label": "Call Noah's Ark (Mon–Fri, 9am–5pm): 0333 577 5070",
-            "url": "tel:03335775070"
-          },
-          {
             "label": "Call out of hours, weekends and bank holidays: 01733 740426",
             "url": "tel:01733740426"
           },
@@ -55,7 +51,12 @@
             "label": "Report a lost or found dog online",
             "url": "https://my.sandwell.gov.uk/en/AchieveForms/?cancelRedirectLink=http%3A%2F%2Fwww.sandwell.gov.uk%2Fstraydogs&category=AF-Category-c0d5a0c9-fd1f-4ba2-8149-5ba95554133f&form_uri=sandbox-publish%3A%2F%2FAF-Process-870a53f0-cb4b-4a07-bb27-91aff6d8cd96%2FAF-Stage-fb1b49b8-2444-4179-9568-76448a5e2d83%2Fdefinition.json&redirectlink=%2FService%2FServiceRating%3Fserviceid%3DAF-Process-870a53f0-cb4b-4a07-bb27-91aff6d8cd96%26service%3DR4%26postRatingRedirectUrl%3D%2Fmodule%2Fservices"
           }
-        ]
+        ],
+        "phone": {
+          "label": "Noah's Ark, Sandwell's dog warden service",
+          "number": "0333 577 5070",
+          "hours": "Monday to Friday, 9am to 5pm"
+        }
       },
       "guidance": "Sandwell's dog warden contractor, Noah's Ark, handles stray dogs found within Sandwell. Call 0333 577 5070 Monday to Friday, 9am–5pm, or 01733 740426 outside those hours, at weekends and on bank holidays. The online form is for dogs you have lost or found and want to keep. Sandwell does not collect dogs found outside its boundary.",
       "requiredInformation": [
@@ -66,7 +67,7 @@
       "sourceUrls": [
         "https://www.sandwell.gov.uk/straydogs"
       ],
-      "checkedAt": "2026-12-06",
+      "checkedAt": "2026-12-18",
       "status": "verified",
       "confidence": "high",
       "responsibility": {
@@ -77,7 +78,11 @@
         "sourceUrls": [
           "https://www.sandwell.gov.uk/straydogs"
         ]
-      }
+      },
+      "checklist": [
+        "The dog's size, colour, breed if you know it, and whether it has a collar or tag",
+        "Whether you have the dog with you now"
+      ]
     },
     {
       "id": "sandwell-dangerous-dog",
@@ -143,7 +148,22 @@
       "route": {
         "type": "direct_form",
         "url": "https://my.sandwell.gov.uk/en/AchieveForms/?cancelRedirectLink=http://www.sandwell.gov.uk/flytipping&category=AF-Category-c0d5a0c9-fd1f-4ba2-8149-5ba95554133f&form_uri=sandbox-publish://AF-Process-d90b1a36-8085-4a17-9317-327d5fc95401/AF-Stage-33b00811-3628-4e0e-b809-d7d5eb68c470/definition.json&redirectlink=/Service/ServiceRating?serviceid%3DAF-Process-48ce42c8-c333-47c2-a8bc-b521077cae62%26service%3DR4%26postRatingRedirectUrl%3D/module/services",
-        "actionLabel": "Report fly-tipping to Sandwell"
+        "actionLabel": "Report fly-tipping to Sandwell",
+        "urgent": {
+          "when": "If the fly-tipping could be a risk to the public, Sandwell asks you to call straight away rather than use the form.",
+          "contacts": [
+            {
+              "label": "Sandwell Council",
+              "number": "0121 569 7474",
+              "hours": "Monday to Friday, 8am to 5.30pm"
+            },
+            {
+              "label": "Emergency street cleaning",
+              "number": "07889 117913",
+              "hours": "Outside those hours"
+            }
+          ]
+        }
       },
       "guidance": "Use Sandwell's online form for fly-tipping that is not dangerous or an emergency. If the waste could pose a risk to the public, call 0121 569 7474 during office hours or 07889 117913 outside those hours. Do not touch unknown or hazardous waste.",
       "requiredInformation": [
@@ -152,9 +172,10 @@
         "description"
       ],
       "sourceUrls": [
-        "https://www.sandwell.gov.uk/bins-recycling/report-fly-tipping"
+        "https://www.sandwell.gov.uk/bins-recycling/report-fly-tipping",
+        "https://www.sandwell.gov.uk/emergency"
       ],
-      "checkedAt": "2026-12-06",
+      "checkedAt": "2026-12-18",
       "status": "verified",
       "confidence": "high",
       "responsibility": {

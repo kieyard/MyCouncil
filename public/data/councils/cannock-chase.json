@@ -41,9 +41,13 @@
       "route": {
         "type": "council_service_page",
         "url": "https://www.cannockchasedc.gov.uk/online/request-report",
-        "actionLabel": "Report fly-tipping to Cannock Chase Council"
+        "actionLabel": "Report fly-tipping to Cannock Chase Council",
+        "phone": {
+          "label": "Street Cleansing",
+          "number": "01543 462621"
+        }
       },
-      "guidance": "Use the council's Request / Report service and select Fly Tipping. The street-care page describes its fly-tipping response. Do not approach suspected offenders or handle unknown or hazardous waste. A report does not establish that the council owns the land.",
+      "guidance": "Cannock Chase Council asks people who see fly-tipping to call Street Cleansing on 01543 462621 with where it happened and, if you saw it, the vehicle registration and a description of the vehicle and person. Calls are confidential. You can also use the council's Request / Report service online and choose Fly Tipping. Do not approach anyone you see dumping waste, and do not handle unknown or hazardous waste.",
       "requiredInformation": [
         "location",
         "dateTime",
@@ -54,7 +58,7 @@
         "https://www.cannockchasedc.gov.uk/online/request-report",
         "https://www.cannockchasedc.gov.uk/residents/recycling-waste/street-care-and-street-cleaning"
       ],
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-18",
       "status": "verified",
       "confidence": "high",
       "responsibility": {
@@ -65,7 +69,10 @@
         "sourceUrls": [
           "https://www.cannockchasedc.gov.uk/residents/recycling-waste/street-care-and-street-cleaning"
         ]
-      }
+      },
+      "checklist": [
+        "Vehicle registration and a description of the vehicle and person, if you saw it being dumped"
+      ]
     },
     {
       "id": "cannock-chase-street-cleanliness",

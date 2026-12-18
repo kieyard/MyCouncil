@@ -43,9 +43,24 @@
       "route": {
         "type": "council_report_hub",
         "url": "https://dudley.gov.uk/residents/parking-and-roads/street-care-and-maintenance/report-a-pothole/",
-        "actionLabel": "View Dudley pothole reporting guidance"
+        "actionLabel": "View Dudley pothole reporting guidance",
+        "urgent": {
+          "when": "If the pothole is unsafe, Dudley asks you not to use the online form but to call so it can be dealt with as a priority.",
+          "contacts": [
+            {
+              "label": "Dudley Council Plus",
+              "number": "0300 555 2345",
+              "hours": "Monday to Friday, 8.30am to 5pm"
+            },
+            {
+              "label": "Emergency line (choose option 2)",
+              "number": "0300 555 8283",
+              "hours": "Outside those hours"
+            }
+          ]
+        }
       },
-      "guidance": "Dudley Council directs residents to report potholes through its MyStreet Dudley service. The council repairs potholes on public roads but explicitly excludes private roads. For a pothole believed to be unsafe, use the urgent telephone instructions on the council page rather than relying on the online form.",
+      "guidance": "Dudley Council directs residents to report potholes through its MyStreet Dudley service. The council repairs potholes on public roads but explicitly excludes private roads. If you think the pothole is unsafe, call Dudley instead of using the online form.",
       "requiredInformation": [
         "location",
         "description",
@@ -55,7 +70,7 @@
         "https://dudley.gov.uk/residents/parking-and-roads/street-care-and-maintenance/report-a-pothole/",
         "https://councilnews.dudley.gov.uk/news/leader-thanks-residents-for-reporting-potholes-through-new-platform"
       ],
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-18",
       "status": "verified",
       "confidence": "high",
       "responsibility": {

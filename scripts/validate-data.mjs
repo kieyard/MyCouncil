@@ -15,6 +15,8 @@ const RESPONSIBILITY_STATUSES = new Set(['verified', 'conditional', 'unknown'])
 const AUTHORITY_TYPES = new Set(['local_authority', 'county_council', 'parish_or_town_council', 'police', 'highway_authority', 'landowner_or_housing_provider', 'shared_or_conditional', 'other', 'unknown'])
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const UK_PHONE = /^(0\d{2,4} ?\d{3,4} ?\d{3,4}|0\d{4} ?\d{6})$/
+const REQUIRED_INFORMATION = new Set(['location', 'description', 'dateTime', 'hazard', 'approximateSize', 'wasteType', 'obstruction', 'assetReference', 'address', 'binType', 'collectionDate', 'landType'])
 const STALE_AFTER_DAYS = 180
 
 const errors = []
@@ -88,6 +90,8 @@ for (const file of packFiles) {
     if (!CATEGORIES.has(service.category)) fail(at, `unknown category ${JSON.stringify(service.category)}`)
     if (!Array.isArray(service.aliases)) fail(at, 'aliases must be an array')
     if (!Array.isArray(service.requiredInformation)) fail(at, 'requiredInformation must be an array')
+    else for (const key of service.requiredInformation) if (!REQUIRED_INFORMATION.has(key)) fail(at, `unknown requiredInformation ${JSON.stringify(key)} (add it to the checklist wording in src/reportRoute.ts)`)
+    if (service.checklist !== undefined && (!Array.isArray(service.checklist) || service.checklist.some((item) => typeof item !== 'string' || !item.trim()))) fail(at, 'checklist must be a list of non-empty strings')
     if (!STATUSES.has(service.status)) fail(at, `unknown status ${JSON.stringify(service.status)}`)
     if (!CONFIDENCE.has(service.confidence)) fail(at, `unknown confidence ${JSON.stringify(service.confidence)}`)
     checkDate(`${at} checkedAt`, service.checkedAt)
@@ -98,6 +102,17 @@ for (const file of packFiles) {
     if (!isUrl(route.url, ['https:', 'tel:'])) fail(at, `route.url must be an https or tel URL, got ${JSON.stringify(route.url)}`)
     if (route.emailTo !== undefined && !EMAIL.test(route.emailTo)) fail(at, `route.emailTo is not an email address: ${route.emailTo}`)
     if (route.type === 'email' && !route.emailTo) fail(at, 'route.type is email but route.emailTo is missing')
+    const checkContact = (contactAt, contact) => {
+      if (!contact || typeof contact.label !== 'string' || !contact.label.trim()) fail(contactAt, 'missing label')
+      if (!contact || !UK_PHONE.test(contact.number ?? '')) fail(contactAt, `number should be a UK phone number like "01922 653344", got ${JSON.stringify(contact?.number)}`)
+      if (contact?.hours !== undefined && (typeof contact.hours !== 'string' || !contact.hours.trim())) fail(contactAt, 'hours must be text')
+    }
+    if (route.phone !== undefined) checkContact(`${at} route.phone`, route.phone)
+    if (route.urgent !== undefined) {
+      if (typeof route.urgent.when !== 'string' || !route.urgent.when.trim()) fail(`${at} route.urgent`, 'missing when (what counts as dangerous)')
+      if (!Array.isArray(route.urgent.contacts) || !route.urgent.contacts.length) fail(`${at} route.urgent`, 'needs at least one contact')
+      else route.urgent.contacts.forEach((contact, index) => checkContact(`${at} route.urgent.contacts[${index}]`, contact))
+    }
     for (const [index, extra] of (route.additionalRoutes ?? []).entries()) {
       if (!extra.label) fail(`${at} additionalRoutes[${index}]`, 'missing label')
       if (!isUrl(extra.url, ['https:', 'tel:'])) fail(`${at} additionalRoutes[${index}]`, `url must be https or tel, got ${extra.url}`)
