@@ -162,8 +162,6 @@ footer>a:last-child{color:#536e61;text-decoration:none;font-weight:600}
 .journey-alerts{display:flex;flex-wrap:wrap;gap:8px 13px;align-items:center;margin-top:14px}
 .journey-alerts a{color:#b56847;font-size:11px;font-weight:700}
 .journey-alerts span{color:#7c8a80;font-size:10px}
-.journey-status{margin:12px 0 0;padding-top:11px;border-top:1px solid #edf0e9;color:#7c887f;font-size:10px;line-height:1.6}
-.journey-status strong{color:#5b6e62}
 .journey-clear{align-self:flex-start;margin-top:2px}
 .journey-feedback{color:#426b54;font-size:11px;margin:12px 0 0}
 @media(max-width:800px){.journeys-layout{grid-template-columns:1fr}.journeys-heading{display:block}.journeys-heading>p{margin-top:14px}}
@@ -263,11 +261,40 @@ footer>a:last-child{color:#536e61;text-decoration:none;font-weight:600}
 .saved-data-empty{padding:18px;border:1px solid #e3e7df;border-radius:8px;color:#78857d;background:#fff;font-size:12px}
 
 /* LiveRoad public map hand-off */
-.liveroad-panel{margin-top:14px;padding:13px;border:1px solid #dfe7dc;border-radius:8px;background:#f7f9f5}
-.liveroad-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-.liveroad-heading>div{display:grid;gap:4px}
-.liveroad-heading strong{color:#365246;font-size:12px}
-.liveroad-heading span{color:#7c8a80;font-size:10px;line-height:1.5}
-.liveroad-heading a{flex:none;color:#557567;font-size:10px;font-weight:700}
-.liveroad-panel>p{margin:9px 0 0;color:#7c887f;font-size:10px;line-height:1.6}
-@media(max-width:560px){.liveroad-panel{padding:9px}.liveroad-heading{align-items:flex-start;flex-direction:column}}
+
+/* Roadworks on a saved journey's route */
+.route-roadworks{margin-top:14px;padding:14px;border:1px solid #dfe7dc;border-radius:8px;background:#f7f9f5;color:#5b6e62;font-size:12px;line-height:1.55}
+.route-roadworks>p{margin:8px 0 0}
+.route-roadworks-heading{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px}
+.route-roadworks-heading>div:first-child{display:grid;gap:3px}
+.route-roadworks-heading strong{color:#365246;font-size:13px}
+.route-roadworks-heading span{color:#7c8a80;font-size:11px}
+.route-roadworks-periods{display:flex;gap:4px}
+.route-roadworks-periods button{border:1px solid #cfdacd;border-radius:999px;background:#fff;color:#365246;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer}
+.route-roadworks-periods button.active{background:#17483d;border-color:#17483d;color:#fff}
+.route-roadworks-summary{color:#365246;font-weight:700}
+.route-sketch{display:block;width:100%;max-width:420px;height:auto;margin:10px 0 4px;border-radius:8px;background:#fff;border:1px solid #e3e9e1}
+.route-sketch-line{fill:none;stroke:#557567;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.route-sketch-start,.route-sketch-end{fill:#17483d}
+.route-sketch-work{stroke:#fff;stroke-width:1.5}
+.route-sketch-label{fill:#fff;font-size:8px;font-weight:700;text-anchor:middle;pointer-events:none}
+.impact-high.route-sketch-work{fill:#b3412e}
+.impact-medium.route-sketch-work{fill:#c7782f}
+.impact-low.route-sketch-work{fill:#6f8a7b}
+.route-roadworks-list{margin:10px 0 0;padding-left:22px;display:grid;gap:8px}
+.route-roadworks-list li{padding:9px 11px;border-radius:7px;background:#fff;border-left:3px solid #6f8a7b}
+.route-roadworks-list li.impact-high{border-left-color:#b3412e}
+.route-roadworks-list li.impact-medium{border-left-color:#c7782f}
+.route-roadworks-list li>span{display:block;margin-top:2px}
+.route-work-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px}
+.route-work-top strong{color:#365246}
+.route-work-top span{color:#7c8a80;font-size:11px}
+.route-work-traffic{font-weight:700;color:#365246}
+.route-work-detail{color:#7c8a80;font-size:11px}
+.route-roadworks-note,.route-roadworks-attribution{color:#7c887f;font-size:11px}
+.route-roadworks-note a{color:#557567;font-weight:700}
+.route-roadworks-error{color:#a23b2a;font-weight:700}
+.route-roadworks-action,.route-roadworks-recalculate{margin-top:10px;border:0;border-radius:7px;background:#17483d;color:#fff;padding:9px 13px;font-size:11px;font-weight:700;cursor:pointer}
+.route-roadworks-recalculate{background:none;color:#557567;padding:4px 0;border-radius:0}
+.route-roadworks button:disabled{opacity:.6;cursor:wait}
+@media(max-width:560px){.route-roadworks{padding:10px}.route-roadworks-periods{width:100%}.route-roadworks-periods button{flex:1}}
