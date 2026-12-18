@@ -22,6 +22,8 @@
 - [x] Build guided service/report flows for the initial issue types.
 - [x] Add typed location/details to report drafts.
 - [x] Add review, copy and official hand-off options.
+- [x] Report by the best route per service: email with a ready-to-send draft, otherwise phone or the council's site with a checklist and no form (issue #5).
+- [ ] Check Wolverhampton and South Staffordshire pages by hand for team emails and numbers (their sites refuse automated checks).
 - [x] Add locally saved report drafts in browser storage.
 - [x] Add privacy information, local-data deletion and emergency signposting.
 - [ ] Add automated routing/report-generation tests.

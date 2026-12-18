@@ -2,29 +2,15 @@ import { FormEvent, useEffect, useMemo, useState } from 'react'
 import BinReminders from './BinReminders'
 import SavedJourneys from './SavedJourneys'
 import LocalDataControls from './LocalDataControls'
+import ReportPanel, { type Service } from './ReportPanel'
 import { findCouncilByGssCode, findCouncilById } from './councils'
 
-type Service = {
-  id: string
-  title: string
-  category: string
-  aliases: string[]
-  serviceLabel: string
-  route: { type: string; url: string; actionLabel?: string; emailTo?: string; additionalRoutes?: { label: string; url: string }[] }
-  guidance: string
-  requiredInformation: string[]
-  sourceUrls: string[]
-  status: string
-  confidence: string
-  responsibility?: { authorityType: string; authorityName: string; status: 'verified' | 'conditional' | 'unknown'; notes: string; sourceUrls: string[] }
-}
 type CouncilPack = {
   binCollection?: { binTypes?: string[]; lookup?: { type: 'external' | 'manual'; url?: string; label?: string; instructions?: string } }
   council: { id: string; name: string; officialWebsite: string }
   defaultReportHub: string
   services: Service[]
 }
-type Draft = { location: string; description: string; when: string; extra: string }
 type AreaStatus = 'supported' | 'other' | 'unknown'
 type PostcodeArea = {
   postcode: string
@@ -40,7 +26,6 @@ type PostcodeArea = {
   structure: 'single-tier' | 'two-tier' | 'unknown'
 }
 
-const emptyDraft: Draft = { location: '', description: '', when: '', extra: '' }
 const categories: Record<string, string> = {
   animals: 'Animals',
   trees_and_parks: 'Parks & trees',
@@ -50,65 +35,12 @@ const categories: Record<string, string> = {
   travel_and_roadworks: 'Travel & roadworks',
 }
 
-const routeTypeLabels: Record<string, string> = {
-  email: 'Email the council team',
-  direct_form: 'Direct official reporting form',
-  council_report_hub: 'Official council reporting hub',
-  council_service_page: 'Official council service page',
-  portal: 'Official council online portal',
-  official_guidance: 'Official guidance and contact',
-  phone: 'Call the council service',
-  information: 'Official service information',
-}
-// These routes give guidance or a phone number rather than somewhere to paste a written report.
-const contactOnlyRouteTypes = new Set(['official_guidance', 'phone', 'information'])
-
-function draftStorageKey(serviceId: string) {
-  return `mycouncil-draft-${serviceId}`
-}
-
-function persistDraft(serviceId: string, draft: Draft) {
-  try {
-    const hasContent = Object.values(draft).some((value) => value.trim())
-    // Only keep drafts the resident has actually started, so opening a service leaves nothing behind.
-    if (hasContent) localStorage.setItem(draftStorageKey(serviceId), JSON.stringify(draft))
-    else localStorage.removeItem(draftStorageKey(serviceId))
-    window.dispatchEvent(new Event('mycouncil-storage-change'))
-  } catch {
-    // Storage is optional; the report can still be prepared in this session.
-  }
-}
-
-function loadDraft(serviceId: string): Draft {
-  try {
-    const saved = localStorage.getItem(draftStorageKey(serviceId))
-    return saved ? { ...emptyDraft, ...JSON.parse(saved) as Partial<Draft> } : emptyDraft
-  } catch {
-    return emptyDraft
-  }
-}
-
-function buildReportText(title: string, draft: Draft) {
-  const lines = [
-    `Issue: ${title}`,
-    `Location: ${draft.location.trim() || 'Please add the location'}`,
-    `When noticed: ${draft.when.trim() || 'Not specified'}`,
-    '',
-    'Description:',
-    draft.description.trim() || 'Please add a description.',
-  ]
-  if (draft.extra.trim()) lines.push('', 'Additional details:', draft.extra.trim())
-  return lines.join('\n')
-}
-
 function App() {
   const [pack, setPack] = useState<CouncilPack | null>(null)
   const [loadError, setLoadError] = useState('')
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('all')
   const [selected, setSelected] = useState<Service | null>(null)
-  const [draft, setDraft] = useState<Draft>(emptyDraft)
-  const [copied, setCopied] = useState(false)
   const [postcode, setPostcode] = useState('')
   const [activeCouncilId, setActiveCouncilId] = useState<string | null>(() => {
     try {
@@ -144,7 +76,7 @@ function App() {
     }
     setPack(null)
     setLoadError('')
-    fetch(`${import.meta.env.BASE_URL}data/councils/${activeCouncilId}.json?v=20261217-1`)
+    fetch(`${import.meta.env.BASE_URL}data/councils/${activeCouncilId}.json?v=20261218-1`)
       .then((response) => {
         if (!response.ok) throw new Error(`Could not load the ${activeCouncilId} service directory.`)
         return response.json() as Promise<CouncilPack>
@@ -171,16 +103,6 @@ function App() {
       return categoryMatch && (!term || searchable.includes(term))
     })
   }, [pack, query, category, activeCouncilId])
-
-  const reportText = selected ? buildReportText(selected.title, draft) : ''
-
-  const canPrepareReport = Boolean(selected && (selected.route.emailTo || !contactOnlyRouteTypes.has(selected.route.type)))
-
-  const officialRouteUrl = selected
-    ? selected.route.emailTo
-      ? `mailto:${selected.route.emailTo}?subject=${encodeURIComponent(`MyCouncil report: ${selected.title}`)}&body=${encodeURIComponent(reportText)}`
-      : selected.route.url
-    : '#'
 
   async function lookupPostcodeValue(value: string) {
     const cleaned = value.trim().toUpperCase().replace(/\s+/g, '')
@@ -290,29 +212,8 @@ function App() {
   }
 
 
-  async function copyReport() {
-    try {
-      await navigator.clipboard.writeText(reportText)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2200)
-    } catch {
-      setCopied(false)
-      window.prompt('Copy your report text:', reportText)
-    }
-  }
-
   function openService(service: Service) {
-    // Load the draft in the same update as the selection so the panel never shows another service's text.
-    setDraft(loadDraft(service.id))
-    setCopied(false)
     setSelected(service)
-  }
-
-  function updateDraft(field: keyof Draft, value: string) {
-    if (!selected) return
-    const next = { ...draft, [field]: value }
-    setDraft(next)
-    persistDraft(selected.id, next)
   }
 
   return (
@@ -450,25 +351,7 @@ function App() {
 
       {selected && activeCouncilId && (
         <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}>
-          <section className="report-panel" role="dialog" aria-modal="true" aria-labelledby="report-title">
-            <div className="panel-top"><button className="back-button" onClick={() => setSelected(null)}>← Back to services</button><button className="close-button" onClick={() => setSelected(null)} aria-label="Close">×</button></div>
-            <p className="eyebrow">REPORT PREPARATION · {selected.serviceLabel.toUpperCase()}</p>
-            <h2 id="report-title">{selected.title}</h2>
-            <p className="guidance">{selected.guidance}</p>
-            {selected.responsibility && <section className={`responsibility-panel responsibility-${selected.responsibility.status}`} aria-label="Who is responsible for this service?"><div className="responsibility-heading"><span>WHO HANDLES THIS?</span><strong>{selected.responsibility.authorityName}</strong></div><p>{selected.responsibility.notes}</p><span className="responsibility-status">{selected.responsibility.status === 'verified' ? 'Responsibility checked against official guidance' : selected.responsibility.status === 'conditional' ? 'Depends on location, asset ownership or land management' : 'Responsibility not yet confirmed'}</span></section>}
-            <div className="official-route"><div><span className="route-label">OFFICIAL COUNCIL ROUTE</span><strong>{selected.route.emailTo ? routeTypeLabels.email : routeTypeLabels[selected.route.type] ?? 'Official service information'}</strong>{selected.route.emailTo && <span className="route-email">{selected.route.emailTo}</span>}</div><a href={officialRouteUrl} target={selected.route.emailTo || selected.route.type === 'phone' ? undefined : '_blank'} rel="noreferrer">{selected.route.actionLabel ?? 'Open official service'} ↗</a>{selected.route.emailTo && <a className="route-secondary" href={selected.route.url} target="_blank" rel="noreferrer">View council guidance ↗</a>}{selected.route.additionalRoutes?.map((route) => <a className="route-secondary" key={route.url} href={route.url} target={route.url.startsWith('tel:') ? undefined : '_blank'} rel="noreferrer">{route.label} ↗</a>)}</div>
-            {canPrepareReport ? <>
-              <div className="form-heading"><h3>Prepare your report</h3><span>Saved on this device</span></div>
-              <label className="field-label">Where is the issue? <span>Required</span><input value={draft.location} onChange={(e) => updateDraft('location', e.target.value)} placeholder="Street, nearby landmark or postcode" /></label>
-              <label className="field-label">When did you notice it?<input value={draft.when} onChange={(e) => updateDraft('when', e.target.value)} placeholder="e.g. This morning, or 12 June" /></label>
-              <label className="field-label">Describe what happened <span>Required</span><textarea value={draft.description} onChange={(e) => updateDraft('description', e.target.value)} rows={4} placeholder="Explain what you saw, where it is, and why it needs attention…" /></label>
-              <label className="field-label">Anything else the council should know?<textarea value={draft.extra} onChange={(e) => updateDraft('extra', e.target.value)} rows={3} placeholder="Optional details, hazards, access issues…" /></label>
-              <div className="report-preview"><div className="preview-head"><strong>Your report summary</strong><span>Preview</span></div><pre>{reportText}</pre><button className="copy-button" onClick={copyReport}>{copied ? 'Copied to clipboard ✓' : 'Copy report text'}</button></div>
-              <p className="privacy-note">Your draft is stored only in this browser on this device. MyCouncil does not submit reports or send your information to the council. Review the details and use the official council service to complete your report.</p>
-              <a className="primary-button" href={officialRouteUrl} target={selected.route.emailTo ? undefined : '_blank'} rel="noreferrer">{selected.route.actionLabel ?? 'Continue to official council service'} <span>↗</span></a>
-              <button className="delete-draft" onClick={() => { setDraft(emptyDraft); persistDraft(selected.id, emptyDraft) }}>Clear this saved draft</button>
-            </> : <div className="contact-only-note"><p><strong>No report form is provided here.</strong></p><p>Use the official contact or guidance links above to report this issue directly. MyCouncil has not asked you to enter details that cannot be handed on.</p></div>}
-          </section>
+          <ReportPanel key={selected.id} service={selected} councilName={pack?.council.name ?? activeCouncil?.name ?? 'The council'} onClose={() => setSelected(null)} />
         </div>
       )}
     </div>

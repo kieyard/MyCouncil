@@ -58,18 +58,57 @@ Example:
 This example links to the report hub, not a specific deep-linked form. The interface must explain that the resident needs to select the relevant option.
 
 ## Route types
-These are the values `scripts/validate-data.mjs` accepts and the UI understands.
+These are the values `scripts/validate-data.mjs` accepts.
 
-- email: a verified public mailbox (`route.emailTo`); the app prepares a `mailto:` draft
+- email: a verified public mailbox (`route.emailTo`)
 - direct_form: a specific official online form for this issue
 - council_report_hub: a general council reporting page where the resident picks the issue
 - council_service_page: an official service landing page that leads to the form
 - portal: a council online account or portal (sign-in may be needed)
-- official_guidance: guidance and contact details only (no report form is offered)
-- phone: telephone only (no report form is offered)
-- information: information only, such as a link to a live map (no report form is offered)
+- official_guidance: guidance and contact details only
+- phone: telephone only (`route.url` is a `tel:` link, or `route.phone` is set)
+- information: information only, such as a link to a live map
 
-For every type except the last three, MyCouncil offers report preparation so the resident can copy their text into the council's form.
+## How the app reports each service
+
+The app picks one way to report, in this order (`contactMethod` in `src/reportRoute.ts`):
+
+1. **Email**, when `route.emailTo` is set. The resident fills in a short form; the app opens a ready-to-send email (subject includes the location) in their mail app. Location and description are required. Long reports, which some mail apps cut off, fall back to copy and paste, and there is always a "no email app" copy option.
+2. **Phone**, when `route.phone` is set. No form: a large call button and a "Before you call, have ready" checklist.
+3. **Council website** for the form and page types. No form, since the resident would have to type it all again on the council's site: a "Before you start, have ready" checklist and a button to the council's page.
+4. **Information** for `official_guidance` and `information` without a phone number: links only.
+
+Optional route fields:
+
+    "route": {
+      "emailTo": "team@council.gov.uk",
+      "phone": { "label": "Street Cleansing", "number": "01543 462621", "hours": "Monday to Friday, 9am to 5pm" },
+      "urgent": {
+        "when": "If the pothole is unsafe, the council asks you to call rather than use the form.",
+        "contacts": [{ "label": "Customer services", "number": "0300 555 2345", "hours": "Monday to Friday, 8.30am to 5pm" }]
+      }
+    }
+
+- Only record an email address or number that the council's current page gives **for this issue**. A general switchboard is not enough, and addresses must never be guessed from naming patterns.
+- `urgent` is shown above everything else, whatever the reporting method.
+- `checklist` (on the service) adds service-specific items, such as a vehicle registration for fly-tipping, to the checklist built from `requiredInformation`. Each `requiredInformation` key needs wording in `CHECKLIST_ITEMS` in `src/reportRoute.ts`; the validator rejects unknown keys.
+
+## Reporting route coverage
+
+Checked 18 December 2026 against each council's current pages. "Website" counts services reported through the council's own form or page; "Info" counts guidance-only services, such as police matters and live roadworks maps.
+
+| Council | Services | Email | Phone | Website | Info | With "if dangerous" numbers |
+|---|---|---|---|---|---|---|
+| Walsall | 11 | Lost or found stray dog, Tree on public land / fallen tree | — | 6 | 3 | 2 |
+| Sandwell | 10 | — | Stray dog | 7 | 2 | 1 |
+| City of Wolverhampton | 5 | — | — | 5 | 0 | 0 |
+| Dudley | 5 | — | — | 5 | 0 | 1 |
+| Cannock Chase | 3 | — | Fly-tipping | 2 | 0 | 0 |
+| South Staffordshire | 3 | — | — | 3 | 0 | 0 |
+| Stafford Borough | 3 | Street cleanliness, litter or overflowing litter bin, Fly-tipping | Missed bin, bag or food waste collection | 0 | 0 | 0 |
+| Lichfield District | 3 | — | — | 3 | 0 | 0 |
+
+Not yet checked: Wolverhampton's and South Staffordshire's pages refuse automated requests, so their services keep their website routes until someone checks them by hand. Dudley and Lichfield publish no team email or issue-specific number on the pages checked.
 
 ## Local browser storage entities (planned shape)
 ResidentProfile: id, postcode, councilId, optional displayName/email, updatedAt.
