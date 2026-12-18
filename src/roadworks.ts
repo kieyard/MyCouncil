@@ -89,21 +89,30 @@ function loadTile(key: string, version: string): Promise<Roadwork[]> {
   return tile
 }
 
+/** Returns every work in the given tiles, each once. Tiles the manifest doesn't list (no works) are skipped. */
+export async function loadRoadworksInTiles(manifest: RoadworksManifest, keys: string[]): Promise<Roadwork[]> {
+  const tiles = await Promise.all(keys.filter((key) => manifest.tiles[key]).map((key) => loadTile(key, manifest.generatedAt)))
+  const unique = new Map<string, Roadwork>()
+  for (const work of tiles.flat()) unique.set(work.id, work)
+  return [...unique.values()]
+}
+
 /** Returns every work whose bounding box overlaps `bbox`, each once. */
 export async function loadRoadworksInBbox(manifest: RoadworksManifest, bbox: Bbox): Promise<Roadwork[]> {
-  const tiles = await Promise.all(tileKeysForBbox(manifest, bbox).map((key) => loadTile(key, manifest.generatedAt)))
   const [west, south, east, north] = bbox
-  const unique = new Map<string, Roadwork>()
-  for (const work of tiles.flat()) {
-    const [w, s, e, n] = work.bbox
-    if (e >= west && w <= east && n >= south && s <= north) unique.set(work.id, work)
-  }
-  return [...unique.values()]
+  return (await loadRoadworksInTiles(manifest, tileKeysForBbox(manifest, bbox))).filter(({ bbox: [w, s, e, n] }) =>
+    e >= west && w <= east && n >= south && s <= north)
+}
+
+/** End of the works in milliseconds. A date with no time (midnight exactly) means the works run until the end of that day. */
+export function workEndTime(work: Roadwork): number {
+  if (!work.end) return Number.POSITIVE_INFINITY
+  const end = Date.parse(work.end)
+  return work.end.includes('T00:00:00') ? end + 86_399_999 : end
 }
 
 /** True when the work overlaps the period from `from` to `to` (inclusive), using its published dates. */
 export function isWorkActiveBetween(work: Roadwork, from: Date, to: Date = from): boolean {
   const start = work.start ? Date.parse(work.start) : Number.NEGATIVE_INFINITY
-  const end = work.end ? Date.parse(work.end) + 86_399_999 : Number.POSITIVE_INFINITY
-  return start <= to.getTime() && end >= from.getTime()
+  return start <= to.getTime() && workEndTime(work) >= from.getTime()
 }
