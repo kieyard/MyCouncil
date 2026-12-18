@@ -29,5 +29,7 @@ jobs:
         run: python3 -m unittest discover -s scripts/roadworks
       - name: Type-check
         run: npm run typecheck
+      - name: Unit tests
+        run: npm test
       - name: Build
         run: npx vite build

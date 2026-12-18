@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent, KeyboardEvent } from 'react'
+import JourneyRoadworks from './JourneyRoadworks'
+import { fetchRoute, ROUTING_PROVIDER, type StoredRoute } from './routing'
 
 type Journey = {
   id: string
@@ -9,11 +11,12 @@ type Journey = {
   originPoint?: Suggestion
   destinationPoint?: Suggestion
   mode: 'driving' | 'cycling' | 'walking' | 'public transport'
+  /** Route line from the routing service, stored on this device to match roadworks against. */
+  route?: StoredRoute
 }
 type Suggestion = { label: string; lat: number; lon: number }
 
 const STORAGE_KEY = 'mycouncil-saved-journeys'
-const ROADWORKS_URL = 'https://one.network/'
 
 function AddressAutocomplete({ label, value, onChange, onSelect, required = false }: {
   label: string
@@ -108,7 +111,7 @@ function SavedJourneys() {
   const [destinationPoint, setDestinationPoint] = useState<Suggestion | null>(null)
   const [mode, setMode] = useState<Journey['mode']>('driving')
   const [privacyMessage, setPrivacyMessage] = useState('')
-  const [liveRoadOpenId, setLiveRoadOpenId] = useState<string | null>(null)
+  const [roadworksOpenId, setRoadworksOpenId] = useState<string | null>(null)
 
   useEffect(() => {
     try {
@@ -133,7 +136,18 @@ function SavedJourneys() {
     const id = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : `journey-${Date.now()}`
     setJourneys((current) => [...current, { id, name: name.trim() || `${origin.trim()} to ${destination.trim()}`, origin: origin.trim(), destination: destination.trim(), originPoint: originPoint ?? undefined, destinationPoint: destinationPoint ?? undefined, mode }])
     setName(''); setOrigin(''); setDestination(''); setOriginPoint(null); setDestinationPoint(null)
-    setPrivacyMessage('Journey saved on this device.')
+    if (originPoint && destinationPoint) {
+      setPrivacyMessage('Journey saved on this device. Working out its route…')
+      fetchRoute([originPoint.lon, originPoint.lat], [destinationPoint.lon, destinationPoint.lat], mode)
+        .then((route) => { setRoute(id, route); setPrivacyMessage('Journey and route saved on this device.') })
+        .catch(() => setPrivacyMessage('Journey saved on this device. Its route could not be worked out yet; you can try again from "Check roadworks on this route".'))
+    } else {
+      setPrivacyMessage('Journey saved on this device. Choose both addresses from the suggestions to check it for roadworks.')
+    }
+  }
+
+  function setRoute(id: string, route: StoredRoute) {
+    setJourneys((current) => current.map((journey) => journey.id === id ? { ...journey, route } : journey))
   }
 
   function removeJourney(id: string) { setJourneys((current) => current.filter((journey) => journey.id !== id)) }
@@ -141,13 +155,6 @@ function SavedJourneys() {
     setJourneys([])
     try { localStorage.removeItem(STORAGE_KEY) } catch { /* storage is optional */ }
     setPrivacyMessage('All saved journeys have been cleared from this browser.')
-  }
-
-  function checkInLiveRoad(journey: Journey) {
-    setLiveRoadOpenId((current) => current === journey.id ? null : journey.id)
-    setPrivacyMessage(journey.originPoint && journey.destinationPoint
-      ? 'Nearby LiveRoad map opened for this journey. It shows the selected map radius around the midpoint, not a verified match to the route.'
-      : 'This saved journey has no stored address coordinates yet. Re-add it and select both addresses from the suggestions to centre the nearby map.')
   }
 
   function googleMapsUrl(journey: Journey) {
@@ -165,22 +172,21 @@ function SavedJourneys() {
         <AddressAutocomplete label="Destination address" value={destination} onChange={(value) => { setDestination(value); setDestinationPoint(null) }} onSelect={setDestinationPoint} required />
         <label className="journey-field">Travel mode<select value={mode} onChange={(event) => setMode(event.target.value as Journey['mode'])}><option value="driving">Driving</option><option value="cycling">Cycling</option><option value="walking">Walking</option><option value="public transport">Public transport</option></select></label>
         <button className="journey-submit" type="submit">Save this journey</button>
-        <p className="journey-privacy">Saved locally in this browser only. Address suggestions are provided by Photon using OpenStreetMap data; the text you type is sent to that service to return matches. Manual entry remains available if suggestions are unavailable.</p>
+        <p className="journey-privacy">Saved locally in this browser only. Address suggestions are provided by Photon using OpenStreetMap data; the text you type is sent to that service to return matches. When you choose both addresses from the suggestions, their map positions (not the addresses) are sent once to {ROUTING_PROVIDER.name} to work out the route, which is then stored in this browser to check for roadworks.</p>
       </form>
       <div className="journey-list"><div className="journey-list-heading"><h3>Your saved journeys</h3><span>{journeys.length} saved</span></div>
         {journeys.length === 0 ? <div className="journey-empty">No journeys saved yet. Add the routes you make regularly.</div> : journeys.map((journey) => <article className="journey-card" key={journey.id}>
           <div className="journey-card-top"><strong>{journey.name}</strong><button type="button" className="journey-remove" onClick={() => removeJourney(journey.id)}>Remove</button></div>
           <div className="journey-stops"><span><i />{journey.origin}</span><span><i />{journey.destination}</span></div>
           <span className="journey-mode">{journey.mode}</span>
-          <div className="journey-alerts"><button type="button" onClick={() => void checkInLiveRoad(journey)}>{liveRoadOpenId === journey.id ? "Hide nearby roadworks map" : "Show nearby roadworks map"}</button><a href={ROADWORKS_URL} target="_blank" rel="noreferrer">Open one.network ↗</a><a href={googleMapsUrl(journey)} target="_blank" rel="noreferrer">View full route in Google Maps ↗</a></div>
-          <p className="journey-status"><strong>Possible travel disruption:</strong> open the nearby map to see LiveRoad markers around the middle of this journey. These are indicators to investigate, not a confirmed route match or a prediction of delay. Selecting both addresses from the suggestions stores their coordinates on this device so MyCouncil can centre the map; manually typed addresses can still be saved but will not have a map centre.</p>
-          {liveRoadOpenId === journey.id && <div className="liveroad-panel"><div className="liveroad-heading"><div><strong>LiveRoad public roadworks map</strong><span>Nearby map markers from LiveRoad; no account needed to browse</span></div><a href="https://liveroad.app/app" target="_blank" rel="noreferrer">Open LiveRoad map ↗</a></div>{journey.originPoint && journey.destinationPoint ? <><p>This map is centred approximately halfway between your saved start and destination, using LiveRoad's radius setting of 5. It helps you spot possible nearby disruption, but it does <strong>not</strong> follow your exact route or confirm that a work will affect your journey.</p><div style={{ width: '100%', overflow: 'hidden', borderRadius: '8px', border: '1px solid #dfe7dc', background: '#f3f4f6' }}><iframe title={`LiveRoad map near ${journey.name}`} src={`https://liveroad.app/embed?lat=${((journey.originPoint.lat + journey.destinationPoint.lat) / 2).toFixed(6)}&lng=${((journey.originPoint.lon + journey.destinationPoint.lon) / 2).toFixed(6)}&radius=5`} width="100%" height="360" style={{ border: 0, display: 'block' }} loading="lazy" /></div></> : <p>This saved journey was added before MyCouncil stored address coordinates. Remove and add it again, selecting both addresses from the suggestions, to show a nearby LiveRoad map here. You can still <a href="https://liveroad.app/app" target="_blank" rel="noreferrer">open LiveRoad</a> and enter the two locations manually.</p>}</div>}
+          <div className="journey-alerts"><button type="button" aria-expanded={roadworksOpenId === journey.id} onClick={() => setRoadworksOpenId((current) => current === journey.id ? null : journey.id)}>{roadworksOpenId === journey.id ? 'Hide roadworks' : 'Check roadworks on this route'}</button><a href={googleMapsUrl(journey)} target="_blank" rel="noreferrer">View route in Google Maps ↗</a></div>
+          {roadworksOpenId === journey.id && <JourneyRoadworks journey={journey} onRoute={(route) => setRoute(journey.id, route)} />}
         </article>)}
         {journeys.length > 0 && <button type="button" className="journey-clear" onClick={clearJourneys}>Clear all saved journeys</button>}
       </div>
     </div>
     {privacyMessage && <p className="journey-feedback" role="status">{privacyMessage}</p>}
-    <p className="journey-footnote">MyCouncil does not send your saved journeys to one.network automatically. When you choose to open an external map or geocoder, those providers receive the information you enter or search for. LiveRoad is an external service. MyCouncil does not receive its map data or verify whether a reported work affects your exact route. Address suggestions © OpenStreetMap contributors, via Photon.</p>
+    <p className="journey-footnote">Roadworks are checked on this device against Department for Transport open data, refreshed monthly. When you open an external map or use address search, those providers receive what you enter or search for. Address suggestions © OpenStreetMap contributors, via Photon. {ROUTING_PROVIDER.attribution}</p>
   </section>
 }
 

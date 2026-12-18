@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc -b",
+    "test": "vitest run",
     "validate:data": "node scripts/validate-data.mjs",
     "validate:roadworks": "node scripts/validate-roadworks.mjs",
     "roadworks:build": "python3 scripts/roadworks/build.py",
@@ -26,6 +27,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "rollup": "4.70.0",
     "typescript": "~5.7.2",
-    "vite": "^6.0.7"
+    "vite": "^6.0.7",
+    "vitest": "^5.1.2"
   }
 }
