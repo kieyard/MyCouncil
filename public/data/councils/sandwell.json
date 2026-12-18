@@ -8,7 +8,8 @@
     "councilType": "metropolitan_borough",
     "officialWebsite": "https://www.sandwell.gov.uk/",
     "servicePackVersion": "0.1.0",
-    "lastReviewed": "2026-12-06"
+    "lastReviewed": "2026-12-06",
+    "gssCode": "E08000028"
   },
   "defaultReportHub": "https://www.sandwell.gov.uk/reportit",
   "binCollection": {

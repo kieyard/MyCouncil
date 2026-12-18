@@ -1,0 +1,10 @@
+[
+  { "id": "walsall", "name": "Walsall", "directoryName": "Walsall", "gssCode": "E08000030" },
+  { "id": "sandwell", "name": "Sandwell", "directoryName": "Sandwell", "gssCode": "E08000028" },
+  { "id": "wolverhampton", "name": "Wolverhampton", "directoryName": "City of Wolverhampton", "gssCode": "E08000031" },
+  { "id": "dudley", "name": "Dudley", "directoryName": "Dudley", "gssCode": "E08000027" },
+  { "id": "cannock-chase", "name": "Cannock Chase", "directoryName": "Cannock Chase", "gssCode": "E07000192" },
+  { "id": "south-staffordshire", "name": "South Staffordshire", "directoryName": "South Staffordshire", "gssCode": "E07000196" },
+  { "id": "stafford", "name": "Stafford Borough", "directoryName": "Stafford Borough", "gssCode": "E07000197" },
+  { "id": "lichfield", "name": "Lichfield", "directoryName": "Lichfield District", "gssCode": "E07000194" }
+]

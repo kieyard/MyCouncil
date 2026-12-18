@@ -6,7 +6,7 @@
 - [x] Define council/service data model.
 - [x] Create initial Walsall service/source directory.
 - [x] Scaffold Vite + React + TypeScript.
-- [ ] Add lint, formatting, type-check and test scripts.
+- [ ] Add lint, formatting, type-check and test scripts. (Type-check and data validation done; lint, formatting and tests outstanding.)
 - [x] Configure GitHub Pages deployment.
 
 ## Phase 1 — Walsall reporting MVP
@@ -34,14 +34,14 @@
 - [ ] Investigate roadworks feed, licensing and CORS.
 - [x] Add locally saved named journeys with typed origin/destination addresses and travel mode.
 - [x] Add a one.network hand-off for manual roadworks checks and external route/area alert setup.
-- [ ] Connect a reliable roadworks feed and perform route matching for in-app alerts; do not enable until data coverage and privacy are verified.
+- [ ] Connect a reliable roadworks feed and perform route matching for in-app alerts; do not enable until data coverage and privacy are verified. The current LiveRoad embed is centred on the journey midpoint and does not follow the route.
 - [x] Link directly to one.network's live map, as recommended by Walsall Council.
 - [ ] Add saved areas and watch list only if data is reliable.
 
 ## Phase 3 — Reliability, feedback and maintenance
 - [x] Add a GitHub-hosted bug report template and link from MyCouncil (GitHub sign-in required to submit).
 - [ ] Set up a Cloudflare Worker to accept unauthenticated bug reports and create GitHub issues securely; keep GitHub credentials server-side, add spam protection and avoid collecting unnecessary personal data.
-- [ ] Add linting, formatting, type-checking and automated build/test checks.
+- [ ] Add linting, formatting, type-checking and automated build/test checks. (CI now validates data, type-checks and builds on pull requests.)
 - [ ] Establish a regular review process for council service links and routing accuracy.
 
 ## Phase 4 — Neighbouring councils

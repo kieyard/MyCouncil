@@ -1,16 +1,17 @@
 # MyCouncil
 
-A low-cost, client-side-first council services helper. The first pilot is Walsall.
+A low-cost, client-side-only council services helper: report local issues, keep an eye on roadworks on your regular journeys and remember bin days, without leaving the app and without a MyCouncil backend storing anyone's data.
 
 ## Current status
 
 The initial React + TypeScript + Vite app is in place. It currently includes:
 
 - Search and category filtering over the Walsall, Sandwell, Wolverhampton, Dudley, Cannock Chase, South Staffordshire, Stafford Borough and Lichfield District service directories
-- Postcode-based service-pack selection using the exact administrative-district GSS code returned for each postcode
-- Guided report preparation for the starter issue types
-- A report preview with copy-to-clipboard
-- Local browser draft saving, with a clear-draft control
+- Postcode-based service-pack selection using the exact administrative-district GSS code returned for each postcode (no council is assumed until a postcode is checked)
+- Guided report preparation, a report preview with copy-to-clipboard, and a `mailto:` draft where a verified council email address exists
+- Local browser draft saving, with per-item and clear-all deletion controls
+- Bin collection schedules entered by the resident, with `.ics` calendar export
+- Saved journeys with an opt-in LiveRoad roadworks map (currently centred on the journey midpoint; see the open issues for route-based matching)
 - Direct hand-off links to official council services
 
 MyCouncil does **not** submit reports, represent the council, or send resident information to a MyCouncil server. Residents complete submissions through the official council route.
@@ -31,9 +32,20 @@ npm run build
 npm run preview
 ```
 
+`npm run build` first runs `npm run check`, which validates every council data file (`npm run validate:data`) and type-checks the app (`npm run typecheck`). CI runs the same checks on every pull request.
+
+The temporary roadworks test lab (`?page=roadworks-test`) is available in `npm run dev` only and is excluded from production builds.
+
+## Adding a council
+
+1. Add the council to `src/councils.json` with its ONS GSS administrative-district code.
+2. Add `public/data/councils/<id>.json` using the same `id` and `gssCode`.
+3. Run `npm run validate:data` and fix any errors.
+4. Add a `docs/<COUNCIL>_SERVICE_DIRECTORY.md` page recording the sources checked.
+
 ## Hosting
 
-The Vite configuration is prepared for the repository path `/MyCouncil/` on GitHub Pages. The repository is currently private. On GitHub Free, Pages hosting for a private repository may not be available; do not make the repository public without first reviewing the contents and deciding that public source code is acceptable. Once Pages is enabled for this repository, add the deployment job to the GitHub Actions workflow.
+The Vite configuration is prepared for the repository path `/MyCouncil/` on GitHub Pages. `.github/workflows/deploy.yml` builds and deploys every push to `main`; `.github/workflows/ci.yml` runs the checks on pull requests and other branches.
 
 ## Project documentation
 
@@ -53,4 +65,4 @@ The Vite configuration is prepared for the repository path `/MyCouncil/` on GitH
 
 ## Data quality
 
-Council service routes can change. The Walsall pack records source URLs, review dates, and confidence. Check official council pages before relying on a route, especially where sign-in or a specialist form may be required.
+Council service routes can change. Every pack records source URLs, review dates and confidence, and `npm run validate:data` warns when a route has not been checked for over 180 days. Check official council pages before relying on a route, especially where sign-in or a specialist form may be required.
