@@ -30,12 +30,14 @@
 ## Phase 2 — Reminders and local information
 - [x] Add user-entered bin collection schedules stored locally in the browser.
 - [x] Add recurring .ics calendar export with a reminder the day before collection.
-- [ ] Test calendar imports and recurrence behaviour across Apple Calendar, Google Calendar and Outlook.
+- [ ] Test calendar imports and recurrence behaviour across Apple Calendar, Google Calendar and Outlook. (Files are validated against RFC 5545 in tests; Google Calendar is known to drop imported alarms, and the app tells residents.)
 - [x] Investigate roadworks feed, licensing and CORS. (Street Manager open data archive, processed monthly into static tiles; see ADR 0002.)
 - [x] Add locally saved named journeys with typed origin/destination addresses and travel mode.
 - [x] Add a one.network hand-off for manual roadworks checks and external route/area alert setup.
 - [x] Connect a reliable roadworks feed and match it to each saved journey's route (ADR 0002, ADR 0003).
-- [ ] In-app alerts for new works on saved journeys (see the notifications issue).
+- [x] In-app alerts for new works on saved journeys, and a calendar file of works on the route (ADR 0004).
+- [x] Installable app with offline support (web manifest and service worker).
+- [ ] Background checks for new roadworks while the app is closed (Periodic Background Sync; needs journeys in IndexedDB). See ADR 0004.
 - [x] Link directly to one.network's live map, as recommended by Walsall Council.
 - [ ] Add saved areas and watch list only if data is reliable.
 

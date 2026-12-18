@@ -50,6 +50,22 @@ export type RoadworksManifest = {
   totalWorks: number
 }
 
+/** Plain-English labels and impact for Street Manager traffic management types. */
+export const TRAFFIC_MANAGEMENT: Record<string, { label: string; impact: 'high' | 'medium' | 'low' }> = {
+  road_closure: { label: 'Road closure', impact: 'high' },
+  contra_flow: { label: 'Contraflow', impact: 'medium' },
+  convoy_workings: { label: 'Convoy working', impact: 'medium' },
+  lane_closure: { label: 'Lane closure', impact: 'medium' },
+  multi_way_signals: { label: 'Temporary traffic lights (multi-way)', impact: 'medium' },
+  two_way_signals: { label: 'Temporary traffic lights (two-way)', impact: 'medium' },
+  stop_go_boards: { label: 'Stop/go boards', impact: 'medium' },
+  priority_working: { label: 'Priority working', impact: 'low' },
+  give_and_take: { label: 'Narrowed road (give and take)', impact: 'low' },
+  temp_obstruction_15_minute_delay: { label: 'Temporary obstruction (short delays)', impact: 'low' },
+  some_carriageway_incursion: { label: 'Works partly in the road', impact: 'low' },
+  no_carriageway_incursion: { label: 'Pavement or verge works', impact: 'low' },
+}
+
 const baseUrl = `${import.meta.env.BASE_URL}data/roadworks`
 const tileCache = new Map<string, Promise<Roadwork[]>>()
 let manifestPromise: Promise<RoadworksManifest | null> | null = null

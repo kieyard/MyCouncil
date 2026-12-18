@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { FormEvent, KeyboardEvent } from 'react'
 import JourneyRoadworks from './JourneyRoadworks'
 import { fetchRoute, ROUTING_PROVIDER, type StoredRoute } from './routing'
+import { TRAFFIC_MANAGEMENT } from './roadworks'
+import { UPDATE_WINDOW_DAYS, useUnseenRoadworks } from './journeyAlerts'
 
 type Journey = {
   id: string
@@ -13,6 +15,8 @@ type Journey = {
   mode: 'driving' | 'cycling' | 'walking' | 'public transport'
   /** Route line from the routing service, stored on this device to match roadworks against. */
   route?: StoredRoute
+  /** Roadworks already shown for this journey, so only new ones are flagged. */
+  seenRoadworks?: string[]
 }
 type Suggestion = { label: string; lat: number; lon: number }
 
@@ -150,6 +154,23 @@ function SavedJourneys() {
     setJourneys((current) => current.map((journey) => journey.id === id ? { ...journey, route } : journey))
   }
 
+  const markSeen = useCallback((id: string, workIds: string[]) => {
+    setJourneys((current) => current.map((journey) => {
+      if (journey.id !== id) return journey
+      // Keep the most recent references only; old works drop out of the data anyway.
+      const seenRoadworks = [...new Set([...(journey.seenRoadworks ?? []), ...workIds])].slice(-500)
+      return { ...journey, seenRoadworks }
+    }))
+  }, [])
+
+  const updates = useUnseenRoadworks(journeys, loaded)
+  const unseenCount = (id: string) => updates.find((update) => update.journeyId === id)?.unseen.length ?? 0
+
+  function showJourneyRoadworks(id: string) {
+    setRoadworksOpenId(id)
+    window.setTimeout(() => document.getElementById(`journey-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
+  }
+
   function removeJourney(id: string) { setJourneys((current) => current.filter((journey) => journey.id !== id)) }
   function clearJourneys() {
     setJourneys([])
@@ -175,12 +196,19 @@ function SavedJourneys() {
         <p className="journey-privacy">Saved locally in this browser only. Address suggestions are provided by Photon using OpenStreetMap data; the text you type is sent to that service to return matches. When you choose both addresses from the suggestions, their map positions (not the addresses) are sent once to {ROUTING_PROVIDER.name} to work out the route, which is then stored in this browser to check for roadworks.</p>
       </form>
       <div className="journey-list"><div className="journey-list-heading"><h3>Your saved journeys</h3><span>{journeys.length} saved</span></div>
-        {journeys.length === 0 ? <div className="journey-empty">No journeys saved yet. Add the routes you make regularly.</div> : journeys.map((journey) => <article className="journey-card" key={journey.id}>
+        {updates.length > 0 && <div className="journey-updates" role="status">
+          <strong>New roadworks on your journeys</strong>
+          <ul>{updates.map((update) => {
+            const first = update.unseen[0].work
+            return <li key={update.journeyId}><span><b>{update.journeyName}</b>: {update.unseen.length} new {update.unseen.length === 1 ? 'roadwork' : 'roadworks'} in the next {UPDATE_WINDOW_DAYS} days, including {(TRAFFIC_MANAGEMENT[first.trafficManagement ?? '']?.label ?? 'roadworks').toLowerCase()} on {first.street ?? 'an unnamed street'}.</span><button type="button" onClick={() => showJourneyRoadworks(update.journeyId)}>Show</button></li>
+          })}</ul>
+        </div>}
+        {journeys.length === 0 ? <div className="journey-empty">No journeys saved yet. Add the routes you make regularly.</div> : journeys.map((journey) => <article className="journey-card" key={journey.id} id={`journey-${journey.id}`}>
           <div className="journey-card-top"><strong>{journey.name}</strong><button type="button" className="journey-remove" onClick={() => removeJourney(journey.id)}>Remove</button></div>
           <div className="journey-stops"><span><i />{journey.origin}</span><span><i />{journey.destination}</span></div>
           <span className="journey-mode">{journey.mode}</span>
-          <div className="journey-alerts"><button type="button" aria-expanded={roadworksOpenId === journey.id} onClick={() => setRoadworksOpenId((current) => current === journey.id ? null : journey.id)}>{roadworksOpenId === journey.id ? 'Hide roadworks' : 'Check roadworks on this route'}</button><a href={googleMapsUrl(journey)} target="_blank" rel="noreferrer">View route in Google Maps ↗</a></div>
-          {roadworksOpenId === journey.id && <JourneyRoadworks journey={journey} onRoute={(route) => setRoute(journey.id, route)} />}
+          <div className="journey-alerts"><button type="button" aria-expanded={roadworksOpenId === journey.id} onClick={() => setRoadworksOpenId((current) => current === journey.id ? null : journey.id)}>{roadworksOpenId === journey.id ? 'Hide roadworks' : unseenCount(journey.id) ? `Check roadworks on this route (${unseenCount(journey.id)} new)` : 'Check roadworks on this route'}</button><a href={googleMapsUrl(journey)} target="_blank" rel="noreferrer">View route in Google Maps ↗</a></div>
+          {roadworksOpenId === journey.id && <JourneyRoadworks journey={journey} onRoute={(route) => setRoute(journey.id, route)} onSeen={(ids) => markSeen(journey.id, ids)} />}
         </article>)}
         {journeys.length > 0 && <button type="button" className="journey-clear" onClick={clearJourneys}>Clear all saved journeys</button>}
       </div>

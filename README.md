@@ -10,8 +10,9 @@ The initial React + TypeScript + Vite app is in place. It currently includes:
 - Postcode-based service-pack selection using the exact administrative-district GSS code returned for each postcode (no council is assumed until a postcode is checked)
 - Guided report preparation, a report preview with copy-to-clipboard, and a `mailto:` draft where a verified council email address exists
 - Local browser draft saving, with per-item and clear-all deletion controls
-- Bin collection schedules entered by the resident, with `.ics` calendar export
-- Saved journeys checked for roadworks along the route itself (Department for Transport open data, matched on the device)
+- Bin collection schedules entered by the resident, with `.ics` calendar export and a reminder the day before
+- Saved journeys checked for roadworks along the route itself (Department for Transport open data, matched on the device), with a calendar file of works on the route and a "new roadworks" notice when the app opens
+- Installable on a phone's home screen and usable offline (a service worker caches the app and its public data only)
 - Direct hand-off links to official council services
 
 MyCouncil does **not** submit reports, represent the council, or send resident information to a MyCouncil server. Residents complete submissions through the official council route.

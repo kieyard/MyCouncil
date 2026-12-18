@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
+import { buildCalendar, downloadCalendar } from './calendar'
+import { InstallHelp, ReminderHelp } from './ReminderHelp'
 
 type BinSchedule = {
   id: string
@@ -16,10 +18,6 @@ function formatDate(date: string) {
   return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${date}T12:00:00`))
 }
 
-function escapeIcs(value: string) {
-  return value.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;')
-}
-
 function nextOccurrence(date: string, interval: 1 | 2) {
   const today = new Date()
   const todayUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
@@ -29,10 +27,6 @@ function nextOccurrence(date: string, interval: 1 | 2) {
   const steps = Math.ceil(daysSinceStart / stepDays)
   const next = new Date(startUtc + steps * stepDays * 86400000)
   return next.toISOString().slice(0, 10)
-}
-
-function localDateToIcs(date: string) {
-  return date.replace(/-/g, '')
 }
 
 type BinCollectionConfig = { lookup?: { type: 'external' | 'manual'; url?: string; label?: string; instructions?: string }; binTypes?: string[] }
@@ -84,45 +78,15 @@ function BinReminders({ config, councilId }: { config?: BinCollectionConfig; cou
 
   function exportCalendar() {
     if (!sortedSchedules.length) return
-    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
-    const events = sortedSchedules.map((schedule) => {
-      const intervalRule = schedule.interval === 1 ? '1' : '2'
-      const summary = escapeIcs(`${schedule.binType} bin collection`)
-      const description = escapeIcs('MyCouncil reminder. Check your council collection calendar if your schedule changes.')
-      return [
-        'BEGIN:VEVENT',
-        `UID:${schedule.id}@mycouncil`,
-        `DTSTAMP:${stamp}`,
-        `DTSTART;VALUE=DATE:${localDateToIcs(nextOccurrence(schedule.nextDate, schedule.interval))}`,
-        `SUMMARY:${summary}`,
-        `DESCRIPTION:${description}`,
-        `RRULE:FREQ=WEEKLY;INTERVAL=${intervalRule}`,
-        'BEGIN:VALARM',
-        'ACTION:DISPLAY',
-        'DESCRIPTION:Bin collection tomorrow',
-        'TRIGGER:-PT15H',
-        'END:VALARM',
-        'END:VEVENT',
-      ].join('\r\n')
-    })
-    const calendar = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//MyCouncil//Bin Reminders//EN',
-      'CALSCALE:GREGORIAN',
-      'METHOD:PUBLISH',
-      ...events,
-      'END:VCALENDAR',
-    ].join('\r\n')
-    const blob = new Blob([calendar], { type: 'text/calendar;charset=utf-8' })
-    const url = URL.createObjectURL(blob)
-    const anchor = document.createElement('a')
-    anchor.href = url
-    anchor.download = 'mycouncil-bin-reminders.ics'
-    document.body.appendChild(anchor)
-    anchor.click()
-    anchor.remove()
-    URL.revokeObjectURL(url)
+    const calendar = buildCalendar('MyCouncil bin collections', sortedSchedules.map((schedule) => ({
+      uid: `${schedule.id}@mycouncil`,
+      summary: `${schedule.binType} bin collection`,
+      description: 'MyCouncil reminder. Check your council collection calendar if your schedule changes, for example around bank holidays.',
+      startDate: nextOccurrence(schedule.nextDate, schedule.interval),
+      recurrence: `FREQ=WEEKLY;INTERVAL=${schedule.interval}`,
+      alarm: { trigger: '-PT15H', description: `Put your ${schedule.binType.toLowerCase()} bin out for tomorrow` },
+    })))
+    downloadCalendar('mycouncil-bin-reminders.ics', calendar)
   }
 
   return (
@@ -169,6 +133,8 @@ function BinReminders({ config, councilId }: { config?: BinCollectionConfig; cou
       </div>
       {lookup?.instructions && <p className="bin-note">{lookup.instructions}</p>}
       <p className="bin-note">Calendar export creates recurring all-day events with a reminder the day before. Import the file into your calendar app and check the imported dates. MyCouncil does not send notifications itself; if your collection schedule changes, update it here and export the calendar again.</p>
+      <ReminderHelp />
+      <InstallHelp />
     </section>
   )
 }

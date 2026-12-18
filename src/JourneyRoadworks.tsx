@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
-import { loadRoadworksInTiles, loadRoadworksManifest, type Roadwork, type RoadworksManifest } from './roadworks'
+import { loadRoadworksInTiles, loadRoadworksManifest, TRAFFIC_MANAGEMENT, type Roadwork, type RoadworksManifest } from './roadworks'
 import { matchRoadworksToRoute, tileKeysAlongRoute, type LonLat, type RouteMatch, type TravelMode } from './routeMatching'
 import { fetchRoute, ROUTING_PROVIDER, RoutingError, routeMatchesJourney, type StoredRoute } from './routing'
+import { downloadCalendar } from './calendar'
+import { ReminderHelp } from './ReminderHelp'
+import { roadworksCalendar } from './journeyAlerts'
 
 export type RoutableJourney = {
   id: string
@@ -12,6 +15,7 @@ export type RoutableJourney = {
   originPoint?: { lat: number; lon: number }
   destinationPoint?: { lat: number; lon: number }
   route?: StoredRoute
+  seenRoadworks?: string[]
 }
 
 type Period = 'today' | 'week' | 'month'
@@ -20,21 +24,6 @@ const PERIODS: { id: Period; label: string; days: number }[] = [
   { id: 'week', label: 'Next 7 days', days: 7 },
   { id: 'month', label: 'Next 30 days', days: 30 },
 ]
-
-const TRAFFIC_MANAGEMENT: Record<string, { label: string; impact: 'high' | 'medium' | 'low' }> = {
-  road_closure: { label: 'Road closure', impact: 'high' },
-  contra_flow: { label: 'Contraflow', impact: 'medium' },
-  convoy_workings: { label: 'Convoy working', impact: 'medium' },
-  lane_closure: { label: 'Lane closure', impact: 'medium' },
-  multi_way_signals: { label: 'Temporary traffic lights (multi-way)', impact: 'medium' },
-  two_way_signals: { label: 'Temporary traffic lights (two-way)', impact: 'medium' },
-  stop_go_boards: { label: 'Stop/go boards', impact: 'medium' },
-  priority_working: { label: 'Priority working', impact: 'low' },
-  give_and_take: { label: 'Narrowed road (give and take)', impact: 'low' },
-  temp_obstruction_15_minute_delay: { label: 'Temporary obstruction (short delays)', impact: 'low' },
-  some_carriageway_incursion: { label: 'Works partly in the road', impact: 'low' },
-  no_carriageway_incursion: { label: 'Pavement or verge works', impact: 'low' },
-}
 
 const MODE_WORDS: Record<TravelMode, string> = { driving: 'by car', cycling: 'by bike', walking: 'on foot', 'public transport': 'by road (car route)' }
 
@@ -103,7 +92,7 @@ function RouteSketch({ route, matches }: { route: LonLat[]; matches: RouteMatch[
   )
 }
 
-function JourneyRoadworks({ journey, onRoute }: { journey: RoutableJourney; onRoute: (route: StoredRoute) => void }) {
+function JourneyRoadworks({ journey, onRoute, onSeen }: { journey: RoutableJourney; onRoute: (route: StoredRoute) => void; onSeen: (workIds: string[]) => void }) {
   const from: LonLat | undefined = journey.originPoint ? [journey.originPoint.lon, journey.originPoint.lat] : undefined
   const to: LonLat | undefined = journey.destinationPoint ? [journey.destinationPoint.lon, journey.destinationPoint.lat] : undefined
   const route = routeMatchesJourney(journey.route, from, to, journey.mode) ? journey.route : undefined
@@ -135,6 +124,18 @@ function JourneyRoadworks({ journey, onRoute }: { journey: RoutableJourney; onRo
     const toDate = new Date(fromDate.getTime() + (days + 1) * 86_400_000 - 1)
     return matchRoadworksToRoute(works, route.coordinates, { from: fromDate, to: toDate, mode: journey.mode })
   }, [route, works, period, journey.mode])
+
+  // Works shown here count as seen, so they no longer appear in the "new roadworks" banner.
+  useEffect(() => {
+    const seen = new Set(journey.seenRoadworks ?? [])
+    const fresh = matches.map((match) => match.work.id).filter((id) => !seen.has(id))
+    if (fresh.length) onSeen(fresh)
+  }, [matches, journey.seenRoadworks, onSeen])
+
+  function exportCalendar() {
+    const slug = journey.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'journey'
+    downloadCalendar(`mycouncil-roadworks-${slug}.ics`, roadworksCalendar(journey.name, journey.id, matches))
+  }
 
   async function findRoute() {
     if (!from || !to) return
@@ -192,6 +193,11 @@ function JourneyRoadworks({ journey, onRoute }: { journey: RoutableJourney; onRo
             </li>
           })}
         </ol>}
+        {matches.length > 0 && <div className="route-roadworks-calendar">
+          <button type="button" onClick={exportCalendar}>Add {matches.length === 1 ? 'this roadwork' : `these ${matches.length} roadworks`} to your calendar (.ics)</button>
+          <span>Each works appears on its dates with a reminder at 9am the day before it starts. Download again after the monthly data update to pick up changes.</span>
+          <ReminderHelp />
+        </div>}
         <p className="route-roadworks-note">
           Shows works on or within a few metres of the suggested route. If you usually go a different way, works on your roads may not be listed.
           {' '}Roadworks are known up to {fullDate.format(new Date(manifest.dataCompleteUntil))}: works arranged since then, including most emergency repairs, are not shown yet.
