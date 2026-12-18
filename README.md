@@ -11,7 +11,7 @@ The initial React + TypeScript + Vite app is in place. It currently includes:
 - Guided report preparation, a report preview with copy-to-clipboard, and a `mailto:` draft where a verified council email address exists
 - Local browser draft saving, with per-item and clear-all deletion controls
 - Bin collection schedules entered by the resident, with `.ics` calendar export
-- Saved journeys with an opt-in LiveRoad roadworks map (currently centred on the journey midpoint; see the open issues for route-based matching)
+- Saved journeys checked for roadworks along the route itself (Department for Transport open data, matched on the device)
 - Direct hand-off links to official council services
 
 MyCouncil does **not** submit reports, represent the council, or send resident information to a MyCouncil server. Residents complete submissions through the official council route.
@@ -32,7 +32,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` first runs `npm run check`, which validates every council data file (`npm run validate:data`) and type-checks the app (`npm run typecheck`). CI runs the same checks on every pull request.
+Run the unit tests with `npm test`. `npm run build` first runs `npm run check`, which validates every council data file (`npm run validate:data`) and type-checks the app (`npm run typecheck`). CI runs the same checks on every pull request.
 
 ## Roadworks data
 
@@ -74,6 +74,7 @@ The Vite configuration is prepared for the repository path `/MyCouncil/` on GitH
 - [Roadmap](docs/ROADMAP.md)
 - [ADR 0001: Static-first architecture](docs/decisions/0001-static-first-architecture.md)
 - [ADR 0002: Roadworks data source](docs/decisions/0002-roadworks-data-source.md)
+- [ADR 0003: Journey routing and route matching](docs/decisions/0003-journey-routing.md)
 
 ## Data quality
 
